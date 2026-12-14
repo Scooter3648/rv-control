@@ -58,7 +58,7 @@
 
 <div class="box hide" id="cfgBox">
   <div class="lbl">1. Boron Device ID</div>
-  <input type="text" id="did" placeholder="e.g. e00fce68308343435c76cc42">
+  <input type="text" id="did" placeholder="e.g. e00fce683083435c76cc42">
   <div class="lbl">2. Auto-Fetch Token (One-Time)</div>
   <input type="email" id="em" placeholder="Particle Email">
   <input type="password" id="pw" placeholder="Particle Password">
@@ -142,9 +142,9 @@
 
 <script>
   const HOST = 'https://' + 'api.' + 'particle.io';
-  let did = localStorage.getItem('rv_did') || '';
+  let did = (localStorage.getItem('rv_did') || '').toLowerCase();
   let tk = localStorage.getItem('rv_tk') || '';
-  let ab = null;
+  let es = null;
 
   function toast(s) {
     const m = document.getElementById('msg');
@@ -156,7 +156,7 @@
   function toggleCfg() { document.getElementById('cfgBox').classList.toggle('hide'); }
 
   async function login() {
-    const d = document.getElementById('did').value.trim();
+    const d = document.getElementById('did').value.trim().toLowerCase();
     const e = document.getElementById('em').value.trim();
     const p = document.getElementById('pw').value;
     const o = document.getElementById('otp').value.trim();
@@ -173,17 +173,13 @@
       const j = await r.json();
       if (j.access_token) {
         document.getElementById('tk').value = j.access_token;
-        document.getElementById('pw').value = '';
         save();
-        toast('Token Saved!');
-      } else {
-        toast(j.error_description || j.error || 'Login failed');
-      }
+      } else { toast(j.error_description || 'Login failed'); }
     } catch (err) { toast('Network error'); }
   }
 
   function save() {
-    did = document.getElementById('did').value.trim();
+    did = document.getElementById('did').value.trim().toLowerCase();
     tk = document.getElementById('tk').value.trim();
     localStorage.setItem('rv_did', did);
     localStorage.setItem('rv_tk', tk);
@@ -215,11 +211,11 @@
   }
 
   function parse(t) {
-    const a = t.match(/In:\s*([^\s(]+)\s*\(([^)]+)\)/);
-    const b = t.match(/Out:\s*([^\s(]+)\s*\(([^)]+)\)/);
-    const m = t.match(/Mode:\s*(\d)/);
-    const v = t.match(/Vol:\s*(\d+)/);
-    const p = t.match(/Pwr:\s*([^|]+)/);
+    const a = t.match(/In:\s*([^\s(]+)\s*\(([^)]+)\)/i);
+    const b = t.match(/Out:\s*([^\s(]+)\s*\(([^)]+)\)/i);
+    const m = t.match(/Mode:\s*(\d)/i);
+    const v = t.match(/Vol:\s*(\d+)/i);
+    const p = t.match(/Pwr:\s*([^|]+)/i);
     if (a) { document.getElementById('tin').innerText = a[1]; document.getElementById('oin').innerText = 'Offset: ' + a[2]; }
     if (b) { document.getElementById('tout').innerText = b[1]; document.getElementById('oout').innerText = 'Offset: ' + b[2]; }
     if (v) { document.getElementById('vol').value = v[1]; document.getElementById('vv').innerText = v[1]; }
@@ -233,37 +229,25 @@
     }
   }
 
-  async function listen() {
+  function listen() {
     if (!did || !tk) { document.getElementById('cfgBox').classList.remove('hide'); return; }
     document.getElementById('did').value = did;
     document.getElementById('tk').value = tk;
-    if (ab) ab.abort();
-    ab = new AbortController();
-    document.getElementById('st').innerText = 'Connected • Tap 🔄 to refresh';
-    try {
-      const r = await fetch(HOST + '/v1/devices/' + did + '/events/rv_door_alert?access_token=' + tk, { signal: ab.signal });
-      const rd = r.body.getReader();
-      const dec = new TextDecoder();
-      let buf = '';
-      while (true) {
-        const { value, done } = await rd.read();
-        if (done) break;
-        buf += dec.decode(value, { stream: true });
-        const lines = buf.split('\n');
-        buf = lines.pop();
-        for (const l of lines) {
-          if (l.startsWith('data:')) {
-            try {
-              const d = JSON.parse(l.slice(5).trim()).data;
-              if (d && d.startsWith('In:')) parse(d);
-              else if (d) toast(d);
-            } catch (e) {}
-          }
-        }
-      }
-    } catch (err) {
-      if (err.name !== 'AbortError') setTimeout(listen, 3000);
-    }
+    if (es) es.close();
+    document.getElementById('st').innerText = 'Listening • Tap 🔄 to refresh';
+    es = new EventSource(HOST + '/v1/events/rv_door_alert?access_token=' + encodeURIComponent(tk));
+    es.addEventListener('rv_door_alert', (e) => {
+      try {
+        const payload = JSON.parse(e.data);
+        if (payload.coreid && payload.coreid.toLowerCase() !== did) return;
+        const d = payload.data || '';
+        if (/In:/i.test(d)) parse(d);
+        else if (d) toast(d);
+      } catch (err) {}
+    });
+    es.onerror = () => {
+      document.getElementById('st').innerText = 'Reconnecting stream...';
+    };
   }
 
   listen();

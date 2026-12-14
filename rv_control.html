@@ -9,6 +9,7 @@
     --bg: #090d16; --panel: #111827; --border: #1f2937;
     --text: #f9fafb; --sub: #9ca3af; --cyan: #06b6d4;
     --green: #10b981; --amber: #f59e0b; --red: #ef4444;
+    --heat: #ff6b00;
   }
   * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
   body { margin: 0 auto; padding: 14px; background: var(--bg); color: var(--text); max-width: 460px; }
@@ -21,14 +22,13 @@
   .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
   .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-  .tcard { background: #0b1120; border: 1px solid #1e293b; border-radius: 12px; padding: 12px; text-align: center; }
-  .tnum { font-size: 1.8rem; font-weight: 800; color: var(--cyan); margin: 4px 0; }
   button { background: #1e293b; color: var(--text); border: 1px solid #334155; border-radius: 10px; padding: 12px 6px; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
   button:active { opacity: 0.75; }
   .on-green { background: rgba(16,185,129,0.2); border-color: var(--green); color: #6ee7b7; }
   .on-amber { background: rgba(245,158,11,0.2); border-color: var(--amber); color: #fcd34d; }
   .on-red { background: rgba(239,68,68,0.22); border-color: var(--red); color: #fca5a5; }
   .on-cyan { background: rgba(6,182,212,0.2); border-color: var(--cyan); color: #67e8f9; }
+  .on-heat { background: rgba(255,107,0,0.22); border-color: var(--heat); color: #fdba74; }
   .srow { display: flex; align-items: center; gap: 10px; }
   input[type=range] { flex: 1; accent-color: var(--cyan); }
   .pill { background: #0b1120; padding: 4px 10px; border-radius: 8px; font-weight: 700; color: var(--cyan); min-width: 44px; text-align: center; }
@@ -41,6 +41,31 @@
   .irow button { width: 90px; }
   #msg { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #1e293b; border: 1px solid var(--cyan); padding: 9px 16px; border-radius: 99px; font-size: 0.8rem; display: none; z-index: 99; white-space: nowrap; }
   .hide { display: none; }
+
+  /* Nest Thermostat Dial */
+  .nest-wrap { display: flex; flex-direction: column; align-items: center; padding: 4px 0 6px; }
+  .nest-dial {
+    position: relative; width: 256px; height: 256px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #1e293b 0%, #070b14 75%);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.65), inset 0 2px 4px rgba(255,255,255,0.12);
+    display: flex; align-items: center; justify-content: center;
+    touch-action: none; user-select: none;
+  }
+  .nest-dial.heating {
+    box-shadow: 0 0 32px rgba(255,107,0,0.45), inset 0 0 28px rgba(255,107,0,0.28);
+  }
+  .nest-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .nest-core {
+    position: relative; z-index: 2; text-align: center; pointer-events: none;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .nest-state { font-size: 0.68rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--sub); margin-bottom: 2px; }
+  .nest-dial.heating .nest-state { color: #ff8c38; }
+  .nest-target { font-size: 3.4rem; font-weight: 800; line-height: 1; color: #fff; margin: 2px 0; }
+  .nest-in { font-size: 0.92rem; font-weight: 700; color: var(--cyan); margin-top: 4px; }
+  .nest-out { font-size: 0.76rem; color: var(--sub); margin-top: 3px; }
+  .nest-ctrls { display: grid; grid-template-columns: 56px 1fr 1fr 56px; gap: 8px; width: 100%; margin-top: 14px; }
+  .nest-step { font-size: 1.2rem; font-weight: 800; padding: 10px 0; }
 </style>
 </head>
 <body>
@@ -70,17 +95,22 @@
 </div>
 
 <div class="box">
-  <div class="lbl">Climate Monitor</div>
-  <div class="g2">
-    <div class="tcard">
-      <div class="status">INSIDE RV</div>
-      <div class="tnum" id="tin">--.-°F</div>
-      <div class="status" id="oin">Offset: --</div>
+  <div class="lbl">RV Furnace Thermostat</div>
+  <div class="nest-wrap">
+    <div class="nest-dial" id="nestDial">
+      <svg class="nest-svg" viewBox="0 0 260 260" id="nestSvg"></svg>
+      <div class="nest-core">
+        <div class="nest-state" id="hState">FURNACE OFF</div>
+        <div class="nest-target" id="tSet">68°</div>
+        <div class="nest-in">INSIDE <span id="tin">--.-°F</span></div>
+        <div class="nest-out">OUTSIDE <span id="tout">--.-°F</span></div>
+      </div>
     </div>
-    <div class="tcard">
-      <div class="status">OUTSIDE</div>
-      <div class="tnum" id="tout">--.-°F</div>
-      <div class="status" id="oout">Offset: --</div>
+    <div class="nest-ctrls">
+      <button class="nest-step" onclick="nudgeTemp(-1)">−</button>
+      <button id="hm0" onclick="setHeatMode(0)">OFF</button>
+      <button id="hm1" onclick="setHeatMode(1)">🔥 HEAT</button>
+      <button class="nest-step" onclick="nudgeTemp(1)">+</button>
     </div>
   </div>
 </div>
@@ -127,6 +157,10 @@
 
 <div class="box">
   <div class="lbl">Temperature Offsets (°F)</div>
+  <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--sub);margin-bottom:6px;">
+    <span id="oin">In Offset: --</span>
+    <span id="oout">Out Offset: --</span>
+  </div>
   <div class="irow">
     <input type="number" step="0.1" id="cin" placeholder="In Offset (e.g. 6.9)">
     <button onclick="cmd('CAL:IN:'+document.getElementById('cin').value)">Set In</button>
@@ -145,6 +179,110 @@
   let did = (localStorage.getItem('rv_did') || '').toLowerCase();
   let tk = localStorage.getItem('rv_tk') || '';
   let ab = null;
+
+  // Nest Thermostat State
+  const MIN_T = 50, MAX_T = 85;
+  let targetTemp = parseInt(localStorage.getItem('rv_tset') || '68');
+  let heatMode = parseInt(localStorage.getItem('rv_hmode') || '0');
+  let furnaceOn = false;
+  let inTempVal = null;
+  let sendTimer = null;
+
+  function renderDial() {
+    document.getElementById('tSet').innerText = targetTemp + '°';
+    document.getElementById('hm0').className = heatMode === 0 ? 'on-cyan' : '';
+    document.getElementById('hm1').className = heatMode === 1 ? 'on-heat' : '';
+    const dial = document.getElementById('nestDial');
+    dial.classList.toggle('heating', heatMode === 1 && furnaceOn);
+    document.getElementById('hState').innerText =
+      heatMode === 0 ? 'FURNACE OFF' : (furnaceOn ? 'HEATING NOW' : 'HEAT • IDLE');
+
+    const svg = document.getElementById('nestSvg');
+    const cx = 130, cy = 130, r = 108;
+    const startA = 135, spanA = 270;
+    const pct = Math.max(0, Math.min(1, (targetTemp - MIN_T) / (MAX_T - MIN_T)));
+    const curA = startA + pct * spanA;
+
+    let ticks = '';
+    const totalTicks = 54;
+    for (let i = 0; i <= totalTicks; i++) {
+      const a = startA + (i / totalTicks) * spanA;
+      const rad = a * Math.PI / 180;
+      const active = a <= curA;
+      const len = (i % 6 === 0) ? 14 : 9;
+      const x1 = cx + (r - len) * Math.cos(rad), y1 = cy + (r - len) * Math.sin(rad);
+      const x2 = cx + r * Math.cos(rad), y2 = cy + r * Math.sin(rad);
+      const col = active ? (heatMode === 1 ? '#ff6b00' : '#06b6d4') : '#263244';
+      ticks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="${i % 6 === 0 ? 2.6 : 1.7}" stroke-linecap="round"/>`;
+    }
+
+    // Current Inside Temp Marker on Ring
+    let curPin = '';
+    if (inTempVal !== null && !isNaN(inTempVal)) {
+      const ipct = Math.max(0, Math.min(1, (inTempVal - MIN_T) / (MAX_T - MIN_T)));
+      const ia = (startA + ipct * spanA) * Math.PI / 180;
+      const px = cx + (r - 18) * Math.cos(ia), py = cy + (r - 18) * Math.sin(ia);
+      curPin = `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="#06b6d4"/>`;
+    }
+
+    // Draggable Knob
+    const krad = curA * Math.PI / 180;
+    const kx = cx + (r - 5) * Math.cos(krad), ky = cy + (r - 5) * Math.sin(krad);
+    const kcol = heatMode === 1 ? '#ff6b00' : '#06b6d4';
+    const knob = `<circle cx="${kx.toFixed(1)}" cy="${ky.toFixed(1)}" r="9" fill="#fff" stroke="${kcol}" stroke-width="3.5"/>`;
+
+    svg.innerHTML = ticks + curPin + knob;
+  }
+
+  function updateFromPointer(clientX, clientY) {
+    const rect = document.getElementById('nestDial').getBoundingClientRect();
+    const dx = clientX - (rect.left + rect.width / 2);
+    const dy = clientY - (rect.top + rect.height / 2);
+    let deg = Math.atan2(dy, dx) * 180 / Math.PI;
+    if (deg < 0) deg += 360;
+    let rel = deg - 135;
+    if (rel < 0) rel += 360;
+    if (rel > 315) rel = 0;
+    else if (rel > 270) rel = 270;
+    const newT = Math.round(MIN_T + (rel / 270) * (MAX_T - MIN_T));
+    if (newT !== targetTemp) {
+      targetTemp = newT;
+      localStorage.setItem('rv_tset', String(targetTemp));
+      renderDial();
+      clearTimeout(sendTimer);
+      sendTimer = setTimeout(() => cmd('TARGET:' + targetTemp), 450);
+    }
+  }
+
+  function nudgeTemp(delta) {
+    targetTemp = Math.max(MIN_T, Math.min(MAX_T, targetTemp + delta));
+    localStorage.setItem('rv_tset', String(targetTemp));
+    renderDial();
+    clearTimeout(sendTimer);
+    sendTimer = setTimeout(() => cmd('TARGET:' + targetTemp), 350);
+  }
+
+  function setHeatMode(hm) {
+    heatMode = hm;
+    localStorage.setItem('rv_hmode', String(heatMode));
+    renderDial();
+    cmd('HMODE:' + hm);
+  }
+
+  (function initDialTouch() {
+    const dial = document.getElementById('nestDial');
+    let dragging = false;
+    dial.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      dial.setPointerCapture(e.pointerId);
+      updateFromPointer(e.clientX, e.clientY);
+    });
+    dial.addEventListener('pointermove', (e) => {
+      if (dragging) updateFromPointer(e.clientX, e.clientY);
+    });
+    dial.addEventListener('pointerup', () => { dragging = false; });
+    dial.addEventListener('pointercancel', () => { dragging = false; });
+  })();
 
   function toast(s) {
     const m = document.getElementById('msg');
@@ -229,8 +367,24 @@
     const m = t.match(/Mode:\s*(\d)/i);
     const v = t.match(/Vol:\s*(\d+)/i);
     const w = t.match(/(?:Welcome|Step):\s*(\d)/i);
-    if (a) { document.getElementById('tin').innerText = a[1]; if (a[2]) document.getElementById('oin').innerText = 'Offset: ' + a[2]; }
-    if (b) { document.getElementById('tout').innerText = b[1]; if (b[2]) document.getElementById('oout').innerText = 'Offset: ' + b[2]; }
+    const ts = t.match(/Set:\s*(\d+)/i);
+    const hm = t.match(/HMode:\s*(\d)/i);
+    const ho = t.match(/Heat:\s*(\d)/i);
+
+    if (a) {
+      document.getElementById('tin').innerText = a[1];
+      inTempVal = parseFloat(a[1]);
+      if (a[2]) document.getElementById('oin').innerText = 'In Offset: ' + a[2];
+    }
+    if (b) {
+      document.getElementById('tout').innerText = b[1];
+      if (b[2]) document.getElementById('oout').innerText = 'Out Offset: ' + b[2];
+    }
+    if (ts) { targetTemp = parseInt(ts[1]); localStorage.setItem('rv_tset', String(targetTemp)); }
+    if (hm) { heatMode = parseInt(hm[1]); localStorage.setItem('rv_hmode', String(heatMode)); }
+    if (ho) { furnaceOn = ho[1] === '1'; }
+    renderDial();
+
     if (v) { document.getElementById('vol').value = v[1]; document.getElementById('vv').innerText = v[1]; }
     if (m) {
       const n = parseInt(m[1]);
@@ -304,6 +458,7 @@
     }
   }
 
+  renderDial();
   listen();
   if (did && tk) setTimeout(() => cmd('STATUS'), 1000);
 </script>

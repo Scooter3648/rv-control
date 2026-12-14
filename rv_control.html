@@ -58,7 +58,7 @@
 
 <div class="box hide" id="cfgBox">
   <div class="lbl">1. Boron Device ID</div>
-  <input type="text" id="did" placeholder="e.g. e00fce683083435c76cc42">
+  <input type="text" id="did" placeholder="e.g. e00fce68308343435c76cc42">
   <div class="lbl">2. Auto-Fetch Token (One-Time)</div>
   <input type="email" id="em" placeholder="Particle Email">
   <input type="password" id="pw" placeholder="Particle Password">
@@ -144,13 +144,13 @@
   const HOST = 'https://' + 'api.' + 'particle.io';
   let did = (localStorage.getItem('rv_did') || '').toLowerCase();
   let tk = localStorage.getItem('rv_tk') || '';
-  let es = null;
+  let ab = null;
 
   function toast(s) {
     const m = document.getElementById('msg');
     m.innerText = s; m.style.display = 'block';
     clearTimeout(window._tt);
-    window._tt = setTimeout(() => m.style.display = 'none', 2600);
+    window._tt = setTimeout(() => m.style.display = 'none', 3200);
   }
 
   function toggleCfg() { document.getElementById('cfgBox').classList.toggle('hide'); }
@@ -211,15 +211,13 @@
   }
 
   function parse(t) {
-    const a = t.match(/In:\s*([^\s(]+)\s*\(([^)]+)\)/i);
-    const b = t.match(/Out:\s*([^\s(]+)\s*\(([^)]+)\)/i);
+    const a = t.match(/In:\s*([^\s(|]+)(?:\s*\(([^)]+)\))?/i);
+    const b = t.match(/Out:\s*([^\s(|]+)(?:\s*\(([^)]+)\))?/i);
     const m = t.match(/Mode:\s*(\d)/i);
     const v = t.match(/Vol:\s*(\d+)/i);
-    const p = t.match(/Pwr:\s*([^|]+)/i);
-    if (a) { document.getElementById('tin').innerText = a[1]; document.getElementById('oin').innerText = 'Offset: ' + a[2]; }
-    if (b) { document.getElementById('tout').innerText = b[1]; document.getElementById('oout').innerText = 'Offset: ' + b[2]; }
+    if (a) { document.getElementById('tin').innerText = a[1]; if (a[2]) document.getElementById('oin').innerText = 'Offset: ' + a[2]; }
+    if (b) { document.getElementById('tout').innerText = b[1]; if (b[2]) document.getElementById('oout').innerText = 'Offset: ' + b[2]; }
     if (v) { document.getElementById('vol').value = v[1]; document.getElementById('vv').innerText = v[1]; }
-    if (p) { document.getElementById('st').innerText = 'Online • ' + p[1].trim(); }
     if (m) {
       const n = parseInt(m[1]);
       ['m0','m1','m2'].forEach(id => document.getElementById(id).className = '');
@@ -229,25 +227,51 @@
     }
   }
 
-  function listen() {
+  async function listen() {
     if (!did || !tk) { document.getElementById('cfgBox').classList.remove('hide'); return; }
     document.getElementById('did').value = did;
     document.getElementById('tk').value = tk;
-    if (es) es.close();
-    document.getElementById('st').innerText = 'Listening • Tap 🔄 to refresh';
-    es = new EventSource(HOST + '/v1/events/rv_door_alert?access_token=' + encodeURIComponent(tk));
-    es.addEventListener('rv_door_alert', (e) => {
-      try {
-        const payload = JSON.parse(e.data);
-        if (payload.coreid && payload.coreid.toLowerCase() !== did) return;
-        const d = payload.data || '';
-        if (/In:/i.test(d)) parse(d);
-        else if (d) toast(d);
-      } catch (err) {}
-    });
-    es.onerror = () => {
-      document.getElementById('st').innerText = 'Reconnecting stream...';
-    };
+    if (ab) ab.abort();
+    ab = new AbortController();
+    document.getElementById('st').innerText = 'Connecting stream...';
+    try {
+      const r = await fetch(HOST + '/v1/devices/events', {
+        headers: { 'Authorization': 'Bearer ' + tk, 'Accept': 'text/event-stream' },
+        signal: ab.signal
+      });
+      if (!r.ok) {
+        document.getElementById('st').innerText = 'Auth Error (' + r.status + ') • Check Token';
+        return;
+      }
+      document.getElementById('st').innerText = 'Stream Live • Tap 🔄';
+      const rd = r.body.getReader();
+      const dec = new TextDecoder();
+      let buf = '';
+      while (true) {
+        const { value, done } = await rd.read();
+        if (done) break;
+        buf += dec.decode(value, { stream: true });
+        const lines = buf.split('\n');
+        buf = lines.pop();
+        for (const l of lines) {
+          if (l.startsWith('data:')) {
+            try {
+              const p = JSON.parse(l.slice(5).trim());
+              if (p.coreid && p.coreid.toLowerCase() !== did) continue;
+              const d = p.data || '';
+              document.getElementById('st').innerText = 'RX: ' + d.slice(0, 42);
+              if (/In:/i.test(d) || /Out:/i.test(d)) parse(d);
+              else if (d) toast(d);
+            } catch (e) {}
+          }
+        }
+      }
+    } catch (err) {
+      if (err.name !== 'AbortError') {
+        document.getElementById('st').innerText = 'Stream dropped • Retrying...';
+        setTimeout(listen, 3000);
+      }
+    }
   }
 
   listen();

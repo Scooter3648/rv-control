@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Keystone RV Command</title>
+<style>
+  :root {
+    --bg: #090d16; --panel: #111827; --border: #1f2937;
+    --text: #f9fafb; --sub: #9ca3af; --cyan: #06b6d4;
+    --green: #10b981; --amber: #f59e0b; --red: #ef4444;
+  }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+  body { margin: 0 auto; padding: 14px; background: var(--bg); color: var(--text); max-width: 460px; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  h1 { margin: 0; font-size: 1.1rem; letter-spacing: 0.5px; }
+  .status { font-size: 0.75rem; color: var(--sub); margin-top: 2px; }
+  .ico { background: var(--panel); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 8px 12px; font-size: 1rem; }
+  .box { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+  .lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; color: var(--sub); font-weight: 700; margin-bottom: 10px; }
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .tcard { background: #0b1120; border: 1px solid #1e293b; border-radius: 12px; padding: 12px; text-align: center; }
+  .tnum { font-size: 1.8rem; font-weight: 800; color: var(--cyan); margin: 4px 0; }
+  button { background: #1e293b; color: var(--text); border: 1px solid #334155; border-radius: 10px; padding: 12px 6px; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+  button:active { opacity: 0.75; }
+  .on-green { background: rgba(16,185,129,0.2); border-color: var(--green); color: #6ee7b7; }
+  .on-amber { background: rgba(245,158,11,0.2); border-color: var(--amber); color: #fcd34d; }
+  .on-red { background: rgba(239,68,68,0.22); border-color: var(--red); color: #fca5a5; }
+  .on-cyan { background: rgba(6,182,212,0.2); border-color: var(--cyan); color: #67e8f9; }
+  .srow { display: flex; align-items: center; gap: 10px; }
+  input[type=range] { flex: 1; accent-color: var(--cyan); }
+  .pill { background: #0b1120; padding: 4px 10px; border-radius: 8px; font-weight: 700; color: var(--cyan); min-width: 44px; text-align: center; }
+  input[type=text], input[type=email], input[type=password], input[type=number] {
+    width: 100%; background: #0b1120; border: 1px solid #334155; color: var(--text);
+    padding: 10px; border-radius: 10px; font-size: 0.85rem; margin-bottom: 8px;
+  }
+  .irow { display: flex; gap: 8px; margin-top: 8px; }
+  .irow input { margin-bottom: 0; }
+  .irow button { width: 90px; }
+  #msg { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #1e293b; border: 1px solid var(--cyan); padding: 9px 16px; border-radius: 99px; font-size: 0.8rem; display: none; z-index: 99; white-space: nowrap; }
+  .hide { display: none; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div>
+    <h1>2025 KEYSTONE PASSPORT</h1>
+    <div class="status" id="st">Tap ⚙️ to link Particle Boron</div>
+  </div>
+  <div style="display:flex;gap:6px;">
+    <button class="ico" onclick="cmd('STATUS')">🔄</button>
+    <button class="ico" onclick="toggleCfg()">⚙️</button>
+  </div>
+</div>
+
+<div class="box hide" id="cfgBox">
+  <div class="lbl">1. Boron Device ID</div>
+  <input type="text" id="did" placeholder="e.g. e00fce68308343435c76cc42">
+  <div class="lbl">2. Auto-Fetch Token (One-Time)</div>
+  <input type="email" id="em" placeholder="Particle Email">
+  <input type="password" id="pw" placeholder="Particle Password">
+  <input type="text" id="otp" placeholder="2FA Code (optional)">
+  <button class="on-green" style="width:100%;margin-bottom:12px;" onclick="login()">Fetch & Save Permanent Token</button>
+  <div class="lbl">Or Paste Token Manually</div>
+  <input type="password" id="tk" placeholder="40-Character Access Token">
+  <button class="on-cyan" style="width:100%;" onclick="save()">Save & Connect</button>
+</div>
+
+<div class="box">
+  <div class="lbl">Climate Monitor</div>
+  <div class="g2">
+    <div class="tcard">
+      <div class="status">INSIDE RV</div>
+      <div class="tnum" id="tin">--.-°F</div>
+      <div class="status" id="oin">Offset: --</div>
+    </div>
+    <div class="tcard">
+      <div class="status">OUTSIDE</div>
+      <div class="tnum" id="tout">--.-°F</div>
+      <div class="status" id="oout">Offset: --</div>
+    </div>
+  </div>
+</div>
+
+<div class="box">
+  <div class="lbl">Security Mode</div>
+  <div class="g3">
+    <button id="m0" onclick="mode(0)">DISARMED</button>
+    <button id="m1" onclick="mode(1)">HOME</button>
+    <button id="m2" onclick="mode(2)">ARMED AWAY</button>
+  </div>
+</div>
+
+<div class="box">
+  <div class="lbl">Relays & Lighting</div>
+  <div class="g2">
+    <button onclick="cmd('R1:T')">💡 Step Lights (R1)</button>
+    <button onclick="cmd('R2:T')">🔦 Bay Lights (R2)</button>
+    <button onclick="cmd('R3:T')">🏕️ Awning (R3)</button>
+    <button onclick="cmd('R4:T')">📷 Side Cam (R4)</button>
+    <button onclick="cmd('WELCOME:1')">Auto Step: ON</button>
+    <button onclick="cmd('WELCOME:0')">Auto Step: OFF</button>
+  </div>
+</div>
+
+<div class="box">
+  <div class="lbl">Voice Speaker & Door Tests</div>
+  <div class="srow">
+    <span class="status">VOL</span>
+    <input type="range" id="vol" min="0" max="30" value="20" oninput="document.getElementById('vv').innerText=this.value" onchange="cmd('VOL:'+this.value)">
+    <span class="pill" id="vv">20</span>
+  </div>
+  <div class="g4" style="margin-top:10px;">
+    <button onclick="cmd('PLAY:1')">🔊 Trk 1</button>
+    <button onclick="cmd('PLAY:2')">🔊 Trk 2</button>
+    <button onclick="cmd('PLAY:3')">🔊 Trk 3</button>
+    <button onclick="cmd('PLAY:4')">🔊 Trk 4</button>
+    <button onclick="cmd('TEST:D1')">Test D1</button>
+    <button onclick="cmd('TEST:D2')">Test D2</button>
+    <button onclick="cmd('TEST:D3')">Test D3</button>
+    <button onclick="cmd('TEST:D4')">Test D4</button>
+  </div>
+</div>
+
+<div class="box">
+  <div class="lbl">Temperature Offsets (°F)</div>
+  <div class="irow">
+    <input type="number" step="0.1" id="cin" placeholder="In Offset (e.g. 6.9)">
+    <button onclick="cmd('CAL:IN:'+document.getElementById('cin').value)">Set In</button>
+  </div>
+  <div class="irow">
+    <input type="number" step="0.1" id="cout" placeholder="Out Offset (e.g. 7.0)">
+    <button onclick="cmd('CAL:OUT:'+document.getElementById('cout').value)">Set Out</button>
+  </div>
+  <button style="width:100%;margin-top:8px;" onclick="cmd('TEMP:SWAP')">⇄ Swap Inside / Outside Probes</button>
+</div>
+
+<div id="msg"></div>
+
+<script>
+  const HOST = 'https://' + 'api.' + 'particle.io';
+  let did = localStorage.getItem('rv_did') || '';
+  let tk = localStorage.getItem('rv_tk') || '';
+  let ab = null;
+
+  function toast(s) {
+    const m = document.getElementById('msg');
+    m.innerText = s; m.style.display = 'block';
+    clearTimeout(window._tt);
+    window._tt = setTimeout(() => m.style.display = 'none', 2600);
+  }
+
+  function toggleCfg() { document.getElementById('cfgBox').classList.toggle('hide'); }
+
+  async function login() {
+    const d = document.getElementById('did').value.trim();
+    const e = document.getElementById('em').value.trim();
+    const p = document.getElementById('pw').value;
+    const o = document.getElementById('otp').value.trim();
+    if (!d || !e || !p) { toast('Enter Device ID, Email & Password'); return; }
+    toast('Signing in...');
+    let b = 'grant_type=password&username=' + encodeURIComponent(e) + '&password=' + encodeURIComponent(p) + '&expires_in=0';
+    if (o) b += '&otp=' + encodeURIComponent(o);
+    try {
+      const r = await fetch(HOST + '/oauth/token', {
+        method: 'POST',
+        headers: { 'Authorization': 'Basic ' + btoa('particle:particle'), 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: b
+      });
+      const j = await r.json();
+      if (j.access_token) {
+        document.getElementById('tk').value = j.access_token;
+        document.getElementById('pw').value = '';
+        save();
+        toast('Token Saved!');
+      } else {
+        toast(j.error_description || j.error || 'Login failed');
+      }
+    } catch (err) { toast('Network error'); }
+  }
+
+  function save() {
+    did = document.getElementById('did').value.trim();
+    tk = document.getElementById('tk').value.trim();
+    localStorage.setItem('rv_did', did);
+    localStorage.setItem('rv_tk', tk);
+    document.getElementById('cfgBox').classList.add('hide');
+    listen();
+    setTimeout(() => cmd('STATUS'), 800);
+  }
+
+  function mode(m) {
+    ['m0','m1','m2'].forEach(id => document.getElementById(id).className = '');
+    if (m === 0) document.getElementById('m0').className = 'on-green';
+    if (m === 1) document.getElementById('m1').className = 'on-amber';
+    if (m === 2) document.getElementById('m2').className = 'on-red';
+    cmd('M:' + m);
+  }
+
+  async function cmd(c) {
+    if (!did || !tk) { toggleCfg(); toast('Enter Device ID & Token'); return; }
+    toast('Sending ' + c + '...');
+    try {
+      const r = await fetch(HOST + '/v1/devices/' + did + '/rv_cmd', {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + tk, 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'arg=' + encodeURIComponent(c)
+      });
+      const j = await r.json();
+      toast(j.connected ? 'OK: ' + c + ' (' + j.return_value + ')' : (j.error || 'Device offline'));
+    } catch (err) { toast('Network error'); }
+  }
+
+  function parse(t) {
+    const a = t.match(/In:\s*([^\s(]+)\s*\(([^)]+)\)/);
+    const b = t.match(/Out:\s*([^\s(]+)\s*\(([^)]+)\)/);
+    const m = t.match(/Mode:\s*(\d)/);
+    const v = t.match(/Vol:\s*(\d+)/);
+    const p = t.match(/Pwr:\s*([^|]+)/);
+    if (a) { document.getElementById('tin').innerText = a[1]; document.getElementById('oin').innerText = 'Offset: ' + a[2]; }
+    if (b) { document.getElementById('tout').innerText = b[1]; document.getElementById('oout').innerText = 'Offset: ' + b[2]; }
+    if (v) { document.getElementById('vol').value = v[1]; document.getElementById('vv').innerText = v[1]; }
+    if (p) { document.getElementById('st').innerText = 'Online • ' + p[1].trim(); }
+    if (m) {
+      const n = parseInt(m[1]);
+      ['m0','m1','m2'].forEach(id => document.getElementById(id).className = '');
+      if (n === 0) document.getElementById('m0').className = 'on-green';
+      if (n === 1) document.getElementById('m1').className = 'on-amber';
+      if (n === 2) document.getElementById('m2').className = 'on-red';
+    }
+  }
+
+  async function listen() {
+    if (!did || !tk) { document.getElementById('cfgBox').classList.remove('hide'); return; }
+    document.getElementById('did').value = did;
+    document.getElementById('tk').value = tk;
+    if (ab) ab.abort();
+    ab = new AbortController();
+    document.getElementById('st').innerText = 'Connected • Tap 🔄 to refresh';
+    try {
+      const r = await fetch(HOST + '/v1/devices/' + did + '/events/rv_door_alert?access_token=' + tk, { signal: ab.signal });
+      const rd = r.body.getReader();
+      const dec = new TextDecoder();
+      let buf = '';
+      while (true) {
+        const { value, done } = await rd.read();
+        if (done) break;
+        buf += dec.decode(value, { stream: true });
+        const lines = buf.split('\n');
+        buf = lines.pop();
+        for (const l of lines) {
+          if (l.startsWith('data:')) {
+            try {
+              const d = JSON.parse(l.slice(5).trim()).data;
+              if (d && d.startsWith('In:')) parse(d);
+              else if (d) toast(d);
+            } catch (e) {}
+          }
+        }
+      }
+    } catch (err) {
+      if (err.name !== 'AbortError') setTimeout(listen, 3000);
+    }
+  }
+
+  listen();
+  if (did && tk) setTimeout(() => cmd('STATUS'), 1000);
+</script>
+</body>
+</html>

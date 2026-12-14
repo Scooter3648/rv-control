@@ -97,12 +97,12 @@
 <div class="box">
   <div class="lbl">Relays & Lighting</div>
   <div class="g2">
-    <button onclick="cmd('R1:T')">💡 Step Lights (R1)</button>
-    <button onclick="cmd('R2:T')">🔦 Bay Lights (R2)</button>
-    <button onclick="cmd('R3:T')">🏕️ Awning (R3)</button>
-    <button onclick="cmd('R4:T')">📷 Side Cam (R4)</button>
-    <button onclick="cmd('WELCOME:1')">Auto Step: ON</button>
-    <button onclick="cmd('WELCOME:0')">Auto Step: OFF</button>
+    <button id="r1" onclick="relay(1)">💡 Step Lights (R1)</button>
+    <button id="r2" onclick="relay(2)">🔦 Bay Lights (R2)</button>
+    <button id="r3" onclick="relay(3)">🏕️ Awning (R3)</button>
+    <button id="r4" onclick="relay(4)">📷 Side Cam (R4)</button>
+    <button id="w1" onclick="welcome(1)">Auto Step: ON</button>
+    <button id="w0" onclick="welcome(0)">Auto Step: OFF</button>
   </div>
 </div>
 
@@ -196,6 +196,19 @@
     cmd('M:' + m);
   }
 
+  function welcome(s) {
+    document.getElementById('w1').className = s === 1 ? 'on-green' : '';
+    document.getElementById('w0').className = s === 0 ? 'on-amber' : '';
+    localStorage.setItem('rv_welcome', String(s));
+    cmd('WELCOME:' + s);
+  }
+
+  function relay(n) {
+    const el = document.getElementById('r' + n);
+    el.classList.toggle('on-cyan');
+    cmd('R' + n + ':T');
+  }
+
   async function cmd(c) {
     if (!did || !tk) { toggleCfg(); toast('Enter Device ID & Token'); return; }
     toast('Sending ' + c + '...');
@@ -215,6 +228,7 @@
     const b = t.match(/Out:\s*([^\s(|]+)(?:\s*\(([^)]+)\))?/i);
     const m = t.match(/Mode:\s*(\d)/i);
     const v = t.match(/Vol:\s*(\d+)/i);
+    const w = t.match(/(?:Welcome|Step):\s*(\d)/i);
     if (a) { document.getElementById('tin').innerText = a[1]; if (a[2]) document.getElementById('oin').innerText = 'Offset: ' + a[2]; }
     if (b) { document.getElementById('tout').innerText = b[1]; if (b[2]) document.getElementById('oout').innerText = 'Offset: ' + b[2]; }
     if (v) { document.getElementById('vol').value = v[1]; document.getElementById('vv').innerText = v[1]; }
@@ -225,12 +239,28 @@
       if (n === 1) document.getElementById('m1').className = 'on-amber';
       if (n === 2) document.getElementById('m2').className = 'on-red';
     }
+    if (w) {
+      const wn = parseInt(w[1]);
+      document.getElementById('w1').className = wn === 1 ? 'on-green' : '';
+      document.getElementById('w0').className = wn === 0 ? 'on-amber' : '';
+      localStorage.setItem('rv_welcome', String(wn));
+    }
+    for (let i = 1; i <= 4; i++) {
+      const rm = t.match(new RegExp('R' + i + ':\\s*(\\d|ON|OFF)', 'i'));
+      if (rm) {
+        const on = rm[1] === '1' || rm[1].toUpperCase() === 'ON';
+        document.getElementById('r' + i).className = on ? 'on-cyan' : '';
+      }
+    }
   }
 
   async function listen() {
     if (!did || !tk) { document.getElementById('cfgBox').classList.remove('hide'); return; }
     document.getElementById('did').value = did;
     document.getElementById('tk').value = tk;
+    const savedW = localStorage.getItem('rv_welcome');
+    if (savedW === '1') document.getElementById('w1').className = 'on-green';
+    if (savedW === '0') document.getElementById('w0').className = 'on-amber';
     if (ab) ab.abort();
     ab = new AbortController();
     document.getElementById('st').innerText = 'Connecting stream...';

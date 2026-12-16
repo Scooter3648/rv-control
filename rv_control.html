@@ -565,7 +565,7 @@
     localStorage.setItem('rv_tk', tk);
     document.getElementById('cfgBox').classList.add('hide');
     listen();
-    setTimeout(() => cmd('STATUS'), 800);
+    setTimeout(() => cmd('STATUS'), 1200);
   }
 
   function mode(m) {
@@ -631,6 +631,14 @@
     }
   }
 
+  function handleEventData(raw) {
+    try {
+      const d = JSON.parse(raw).data;
+      if (d && d.startsWith('In:')) parse(d);
+      else if (d) toast(d);
+    } catch (err) {}
+  }
+
   function listen() {
     if (!did || !tk) { document.getElementById('cfgBox').classList.remove('hide'); return; }
     document.getElementById('did').value = did;
@@ -638,13 +646,8 @@
     if (es) es.close();
     document.getElementById('st').innerText = 'Connected • Tap 🔄 to refresh';
     es = new EventSource(HOST + '/v1/devices/' + did + '/events/rv_door_alert?access_token=' + tk);
-    es.addEventListener('rv_door_alert', (e) => {
-      try {
-        const d = JSON.parse(e.data).data;
-        if (d && d.startsWith('In:')) parse(d);
-        else if (d) toast(d);
-      } catch (err) {}
-    });
+    es.onmessage = (e) => handleEventData(e.data);
+    es.addEventListener('rv_door_alert', (e) => handleEventData(e.data));
     es.onerror = () => {
       document.getElementById('st').innerText = 'Reconnecting stream...';
     };
@@ -654,7 +657,7 @@
   renderRelays();
   renderDial();
   listen();
-  if (did && tk) setTimeout(() => cmd('STATUS'), 1000);
+  if (did && tk) setTimeout(() => cmd('STATUS'), 1200);
 </script>
 </body>
 </html>

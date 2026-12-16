@@ -79,7 +79,7 @@
     <div class="status" id="st">Tap ⚙️ to link Particle Boron</div>
   </div>
   <div style="display:flex;gap:6px;">
-    <button class="ico" onclick="cmd('STATUS')">🔄</button>
+    <button class="ico" onclick="refreshAll()">🔄</button>
     <button class="ico" onclick="toggleCfg()">⚙️</button>
   </div>
 </div>
@@ -192,10 +192,9 @@
 
 <script>
   const HOST = 'https://' + 'api.' + 'particle.io';
-  const PRODUCT_ID = '46954';
   let did = localStorage.getItem('rv_did') || '';
   let tk = localStorage.getItem('rv_tk') || '';
-  let ab = null;
+  let pollTimer = null;
   let curTarget = 68;
   let heatOn = false;
   let furnRunning = false;
@@ -320,8 +319,8 @@
     localStorage.setItem('rv_did', did);
     localStorage.setItem('rv_tk', tk);
     document.getElementById('cfgBox').classList.add('hide');
-    listen();
-    setTimeout(() => cmd('STATUS'), 1000);
+    startPolling();
+    refreshAll();
   }
 
   function mode(m) {
@@ -342,8 +341,31 @@
         body: 'arg=' + encodeURIComponent(c)
       });
       const j = await r.json();
-      toast(j.connected ? 'OK: ' + c + ' (' + j.return_value + ')' : (j.error || 'Device offline'));
+      if (j.connected) {
+        toast('OK: ' + c);
+        setTimeout(fetchStatus, 600);
+      } else {
+        toast(j.error || 'Device offline');
+      }
     } catch (err) { toast('Network error'); }
+  }
+
+  async function fetchStatus() {
+    if (!did || !tk) return;
+    try {
+      const r = await fetch(HOST + '/v1/devices/' + did + '/rv_status', {
+        headers: { 'Authorization': 'Bearer ' + tk }
+      });
+      const j = await r.json();
+      if (j && typeof j.result === 'string' && j.result.startsWith('In:')) {
+        parse(j.result);
+      }
+    } catch (err) {}
+  }
+
+  async function refreshAll() {
+    await cmd('STATUS');
+    setTimeout(fetchStatus, 1200);
   }
 
   function parse(t) {
@@ -390,44 +412,17 @@
     }
   }
 
-  async function listen() {
+  function startPolling() {
     if (!did || !tk) { document.getElementById('cfgBox').classList.remove('hide'); return; }
     document.getElementById('did').value = did;
     document.getElementById('tk').value = tk;
-    if (ab) ab.abort();
-    ab = new AbortController();
-    document.getElementById('st').innerText = 'Connected • Tap 🔄 to refresh';
-    try {
-      const r = await fetch(HOST + '/v1/products/' + PRODUCT_ID + '/events/rv_door_alert?access_token=' + tk, { signal: ab.signal });
-      const rd = r.body.getReader();
-      const dec = new TextDecoder();
-      let buf = '';
-      while (true) {
-        const { value, done } = await rd.read();
-        if (done) break;
-        buf += dec.decode(value, { stream: true });
-        const lines = buf.split('\n');
-        buf = lines.pop();
-        for (const l of lines) {
-          if (l.startsWith('data:')) {
-            try {
-              const payload = JSON.parse(l.slice(5).trim());
-              if (payload.coreid && payload.coreid !== did) continue;
-              const d = payload.data;
-              if (d && d.startsWith('In:')) parse(d);
-              else if (d) toast(d);
-            } catch (e) {}
-          }
-        }
-      }
-    } catch (err) {
-      if (err.name !== 'AbortError') setTimeout(listen, 3000);
-    }
+    fetchStatus();
+    if (pollTimer) clearInterval(pollTimer);
+    pollTimer = setInterval(fetchStatus, 15000);
   }
 
   renderDial();
-  listen();
-  if (did && tk) setTimeout(() => cmd('STATUS'), 1200);
+  startPolling();
 </script>
 </body>
 </html>

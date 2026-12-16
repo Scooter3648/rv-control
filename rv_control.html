@@ -149,7 +149,7 @@
     <div class="status" id="st">Tap ⚙️ to link Particle Boron</div>
   </div>
   <div style="display:flex;gap:6px;">
-    <button class="ico" onclick="cmd('STATUS')">🔄</button>
+    <button class="ico" onclick="refreshAll()">🔄</button>
     <button class="ico" onclick="toggleCfg()">⚙️</button>
   </div>
 </div>
@@ -323,7 +323,6 @@
   let relays = [false, false, false, false];
   let welcomeOn = false;
 
-  // Customizable Presets Only (Saved in localStorage)
   let preset1 = parseInt(localStorage.getItem('rv_preset1')) || 42;
   let preset2 = parseInt(localStorage.getItem('rv_preset2')) || 66;
   let holdTimer = null;
@@ -402,7 +401,6 @@
     return Math.round(32 + ((clamped + 135) / 270) * 48);
   }
 
-  // Interactive Dial Touch/Drag Support
   let isDraggingDial = false;
   function handleDialPointer(e) {
     const svg = document.getElementById('nestSvg');
@@ -565,7 +563,7 @@
     localStorage.setItem('rv_tk', tk);
     document.getElementById('cfgBox').classList.add('hide');
     listen();
-    setTimeout(() => cmd('STATUS'), 1200);
+    refreshAll();
   }
 
   function mode(m) {
@@ -576,9 +574,34 @@
     cmd('M:' + m);
   }
 
-  async function cmd(c) {
+  async function fetchStatusVar(silent = false) {
+    if (!did || !tk) return;
+    try {
+      const r = await fetch(HOST + '/v1/devices/' + did + '/rv_status', {
+        headers: { 'Authorization': 'Bearer ' + tk }
+      });
+      const j = await r.json();
+      if (j && typeof j.result === 'string' && j.result.startsWith('In:')) {
+        parse(j.result);
+        if (!silent) toast('Synced Live Status');
+      } else if (!silent && j && j.error) {
+        toast(j.error);
+      }
+    } catch (err) {
+      if (!silent) toast('Sync network error');
+    }
+  }
+
+  async function refreshAll() {
     if (!did || !tk) { toggleCfg(); toast('Enter Device ID & Token'); return; }
-    toast('Sending ' + c + '...');
+    toast('Refreshing sensors...');
+    await cmd('STATUS', true);
+    setTimeout(() => fetchStatusVar(false), 600);
+  }
+
+  async function cmd(c, silent = false) {
+    if (!did || !tk) { toggleCfg(); toast('Enter Device ID & Token'); return; }
+    if (!silent) toast('Sending ' + c + '...');
     try {
       const r = await fetch(HOST + '/v1/devices/' + did + '/rv_cmd', {
         method: 'POST',
@@ -586,8 +609,15 @@
         body: 'arg=' + encodeURIComponent(c)
       });
       const j = await r.json();
-      toast(j.connected ? 'OK: ' + c + ' (' + j.return_value + ')' : (j.error || 'Device offline'));
-    } catch (err) { toast('Network error'); }
+      if (!silent) {
+        toast(j.connected ? 'OK: ' + c + ' (' + j.return_value + ')' : (j.error || 'Device offline'));
+      }
+      if (j.connected && c !== 'STATUS') {
+        setTimeout(() => fetchStatusVar(true), 400);
+      }
+    } catch (err) {
+      if (!silent) toast('Network error');
+    }
   }
 
   function parse(t) {
@@ -645,7 +675,7 @@
     document.getElementById('tk').value = tk;
     if (ab) ab.abort();
     ab = new AbortController();
-    document.getElementById('st').innerText = 'Connected • Tap 🔄 to refresh';
+    document.getElementById('st').innerText = 'Connected • Syncing...';
     try {
       const r = await fetch(HOST + '/v1/devices/' + did + '/events/rv_door_alert?access_token=' + tk, { signal: ab.signal });
       const rd = r.body.getReader();
@@ -672,7 +702,10 @@
   renderRelays();
   renderDial();
   listen();
-  if (did && tk) setTimeout(() => cmd('STATUS'), 1200);
+  if (did && tk) {
+    fetchStatusVar(true);
+    setInterval(() => fetchStatusVar(true), 15000);
+  }
 </script>
 </body>
 </html>

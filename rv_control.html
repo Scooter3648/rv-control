@@ -23,7 +23,7 @@
   .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
   .tcard { background: #0b1120; border: 1px solid #1e293b; border-radius: 12px; padding: 10px; text-align: center; }
   .tnum { font-size: 1.65rem; font-weight: 800; color: var(--cyan); margin: 2px 0; }
-  button { background: #1e293b; color: var(--text); border: 1px solid #334155; border-radius: 10px; padding: 12px 6px; font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: 0.15s; }
+  button { background: #1e293b; color: var(--text); border: 1px solid #334155; border-radius: 10px; padding: 12px 6px; font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: 0.15s; user-select: none; -webkit-user-select: none; }
   button:active { opacity: 0.75; }
   .on-green { background: rgba(16,185,129,0.22); border-color: var(--green); color: #6ee7b7; }
   .on-amber { background: rgba(245,158,11,0.22); border-color: var(--amber); color: #fcd34d; }
@@ -31,31 +31,101 @@
   .on-cyan { background: rgba(6,182,212,0.22); border-color: var(--cyan); color: #67e8f9; }
   .on-heat { background: rgba(249,115,22,0.24); border-color: var(--heat); color: #fdba74; }
 
-  /* Nest-Style Circular Dial */
-  .nest-wrap { display: flex; flex-direction: column; align-items: center; margin: 6px 0 12px 0; }
-  .nest-ring {
-    width: 190px; height: 190px; border-radius: 50%;
-    background: conic-gradient(var(--cyan) 0deg, var(--cyan) var(--deg, 270deg), #1e293b var(--deg, 270deg), #1e293b 360deg);
+  /* Sleek Tactile Relay Rocker Cards */
+  .sw-card {
+    background: linear-gradient(160deg, #161f30, #0c121e);
+    border: 1px solid #263248;
+    border-radius: 13px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .sw-card:active { transform: scale(0.97); }
+  .sw-card.active {
+    background: linear-gradient(160deg, rgba(6,182,212,0.22), rgba(14,116,144,0.14));
+    border-color: var(--cyan);
+    box-shadow: 0 0 16px rgba(6,182,212,0.22), inset 0 1px 0 rgba(255,255,255,0.15);
+  }
+  .sw-card.active-green {
+    background: linear-gradient(160deg, rgba(16,185,129,0.22), rgba(4,120,87,0.14));
+    border-color: var(--green);
+    box-shadow: 0 0 16px rgba(16,185,129,0.22), inset 0 1px 0 rgba(255,255,255,0.15);
+  }
+  .sw-top { display: flex; justify-content: space-between; align-items: center; }
+  .sw-name { font-size: 0.85rem; font-weight: 700; color: var(--text); }
+  .sw-sub { font-size: 0.68rem; color: var(--sub); font-weight: 600; letter-spacing: 0.5px; }
+  .sw-card.active .sw-sub { color: #67e8f9; }
+  .sw-card.active-green .sw-sub { color: #6ee7b7; }
+  .sw-bot { display: flex; justify-content: space-between; align-items: center; }
+  .led {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: #334155;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.8);
+    transition: all 0.22s ease;
+  }
+  .sw-card.active .led {
+    background: #22d3ee;
+    box-shadow: 0 0 8px #22d3ee, 0 0 14px rgba(34,211,238,0.7);
+  }
+  .sw-card.active-green .led {
+    background: #34d399;
+    box-shadow: 0 0 8px #34d399, 0 0 14px rgba(52,211,153,0.7);
+  }
+  .pill-track {
+    width: 44px; height: 24px; border-radius: 99px;
+    background: #090d16;
+    border: 1px solid #334155;
+    padding: 2px;
+    position: relative;
+    transition: all 0.22s ease;
+  }
+  .sw-card.active .pill-track { background: rgba(6,182,212,0.35); border-color: var(--cyan); }
+  .sw-card.active-green .pill-track { background: rgba(16,185,129,0.35); border-color: var(--green); }
+  .pill-thumb {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #64748b;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.22s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  }
+  .sw-card.active .pill-thumb, .sw-card.active-green .pill-thumb {
+    transform: translateX(20px);
+    background: #ffffff;
+  }
+  .sw-wide { grid-column: span 2; flex-direction: row; align-items: center; }
+  .sw-wide .sw-left { display: flex; align-items: center; gap: 10px; }
+  .sw-wide .sw-right { display: flex; align-items: center; gap: 10px; }
+
+  /* Authentic Nest-Style Radial Dial (32°F–80°F) */
+  .nest-wrap { display: flex; flex-direction: column; align-items: center; margin: 4px 0 12px 0; }
+  .nest-bezel {
+    width: 232px; height: 232px; border-radius: 50%;
+    background: linear-gradient(145deg, #2d333b, #11151c);
+    padding: 10px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.65), inset 0 1px 1px rgba(255,255,255,0.18);
     display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 0 24px rgba(6,182,212,0.18); transition: box-shadow 0.2s;
-    touch-action: none; user-select: none; cursor: grab;
   }
-  .nest-ring:active { cursor: grabbing; }
-  .nest-ring.heating {
-    background: conic-gradient(var(--heat) 0deg, var(--heat) var(--deg, 270deg), #1e293b var(--deg, 270deg), #1e293b 360deg);
-    box-shadow: 0 0 28px rgba(249,115,22,0.35);
+  .nest-screen {
+    width: 100%; height: 100%; border-radius: 50%;
+    background: radial-gradient(circle at 50% 42%, #24384d 0%, #121d2b 65%, #090e16 100%);
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: inset 0 0 18px rgba(0,0,0,0.85);
+    transition: background 0.35s ease;
   }
-  .nest-inner {
-    width: 162px; height: 162px; border-radius: 50%; background: #0b1120;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    border: 2px solid #1e293b; pointer-events: none;
+  .nest-screen.heating {
+    background: radial-gradient(circle at 50% 42%, #9a3412 0%, #431407 68%, #1c0a04 100%);
   }
-  .nest-state { font-size: 0.7rem; font-weight: 800; letter-spacing: 1px; color: var(--sub); text-transform: uppercase; }
-  .nest-ring.heating .nest-state { color: var(--heat); }
-  .nest-target { font-size: 2.7rem; font-weight: 800; line-height: 1.05; margin: 4px 0; color: var(--text); }
-  .nest-sub { font-size: 0.75rem; color: var(--sub); }
-  .dial-btns { display: flex; gap: 12px; width: 100%; margin-top: 10px; }
-  .dial-btns button { flex: 1; font-size: 1.1rem; padding: 10px; }
+  .nest-svg { width: 100%; height: 100%; display: block; touch-action: none; cursor: pointer; }
+  .dial-btns { display: flex; gap: 10px; width: 100%; margin-top: 12px; }
+  .dial-btns button { flex: 1; font-size: 1.05rem; padding: 10px; }
+  .preset-hint { font-size: 0.68rem; color: var(--sub); margin-top: 6px; text-align: center; }
 
   .srow { display: flex; align-items: center; gap: 10px; }
   input[type=range] { flex: 1; accent-color: var(--cyan); }
@@ -79,7 +149,7 @@
     <div class="status" id="st">Tap ⚙️ to link Particle Boron</div>
   </div>
   <div style="display:flex;gap:6px;">
-    <button class="ico" onclick="refreshAll()">🔄</button>
+    <button class="ico" onclick="cmd('STATUS')">🔄</button>
     <button class="ico" onclick="toggleCfg()">⚙️</button>
   </div>
 </div>
@@ -99,23 +169,24 @@
 
 <div class="box">
   <div class="lbl">
-    <span>Furnace Thermostat (Max 74°)</span>
+    <span>Furnace Thermostat (32°–80°)</span>
     <span id="furnBadge">FURNACE IDLE</span>
   </div>
   <div class="nest-wrap">
-    <div class="nest-ring" id="nestRing" style="--deg:270deg;">
-      <div class="nest-inner">
-        <div class="nest-state" id="nestState">HEAT OFF</div>
-        <div class="nest-target" id="tSet">68°</div>
-        <div class="nest-sub" id="nestIn">Inside --.-°F</div>
+    <div class="nest-bezel">
+      <div class="nest-screen" id="nestScreen">
+        <svg class="nest-svg" id="nestSvg" viewBox="0 0 220 220"></svg>
       </div>
     </div>
     <div class="dial-btns">
       <button onclick="adjTemp(-1)">− 1°</button>
-      <button onclick="setTarget(62)">62°</button>
-      <button onclick="setTarget(68)">68°</button>
+      <button id="p1Btn"
+        onpointerdown="startPresetHold(1)" onpointerup="endPresetHold(1)" onpointerleave="cancelPresetHold()" oncontextmenu="return false;">42°</button>
+      <button id="p2Btn"
+        onpointerdown="startPresetHold(2)" onpointerup="endPresetHold(2)" onpointerleave="cancelPresetHold()" oncontextmenu="return false;">66°</button>
       <button onclick="adjTemp(1)">+ 1°</button>
     </div>
+    <div class="preset-hint">Slide dial or tap buttons • Press &amp; hold preset to edit</div>
   </div>
   <div class="g2" style="margin-bottom:10px;">
     <button id="hOn" onclick="setHeat(true)">🔥 Heat: ON</button>
@@ -145,33 +216,83 @@
 </div>
 
 <div class="box">
-  <div class="lbl">Relays & Lighting</div>
+  <div class="lbl">Relays &amp; Lighting</div>
   <div class="g2">
-    <button id="r1" onclick="toggleRelay(1)">💡 Step Lights (R1)</button>
-    <button id="r2" onclick="toggleRelay(2)">🔦 Bay Lights (R2)</button>
-    <button id="r3" onclick="toggleRelay(3)">🏕️ Awning (R3)</button>
-    <button id="r4" onclick="toggleRelay(4)">📷 Side Cam (R4)</button>
-    <button id="w1" onclick="setWelcome(true)">Auto Step: ON</button>
-    <button id="w0" onclick="setWelcome(false)">Auto Step: OFF</button>
+    <div class="sw-card" id="r1" onclick="toggleRelay(1)">
+      <div class="sw-top">
+        <span class="sw-name">💡 Step Lights</span>
+        <span class="led"></span>
+      </div>
+      <div class="sw-bot">
+        <span class="sw-sub" id="r1Sub">R1 • OFF</span>
+        <div class="pill-track"><div class="pill-thumb"></div></div>
+      </div>
+    </div>
+
+    <div class="sw-card" id="r2" onclick="toggleRelay(2)">
+      <div class="sw-top">
+        <span class="sw-name">🔦 Bay Lights</span>
+        <span class="led"></span>
+      </div>
+      <div class="sw-bot">
+        <span class="sw-sub" id="r2Sub">R2 • OFF</span>
+        <div class="pill-track"><div class="pill-thumb"></div></div>
+      </div>
+    </div>
+
+    <div class="sw-card" id="r3" onclick="toggleRelay(3)">
+      <div class="sw-top">
+        <span class="sw-name">🏕️ Awning</span>
+        <span class="led"></span>
+      </div>
+      <div class="sw-bot">
+        <span class="sw-sub" id="r3Sub">R3 • OFF</span>
+        <div class="pill-track"><div class="pill-thumb"></div></div>
+      </div>
+    </div>
+
+    <div class="sw-card" id="r4" onclick="toggleRelay(4)">
+      <div class="sw-top">
+        <span class="sw-name">📷 Side Cam</span>
+        <span class="led"></span>
+      </div>
+      <div class="sw-bot">
+        <span class="sw-sub" id="r4Sub">R4 • OFF</span>
+        <div class="pill-track"><div class="pill-thumb"></div></div>
+      </div>
+    </div>
+
+    <div class="sw-card sw-wide" id="wCard" onclick="toggleWelcome()">
+      <div class="sw-left">
+        <span class="led"></span>
+        <div>
+          <div class="sw-name">✨ Auto Entry Step Light</div>
+          <div class="sw-sub" id="wSub">3-MIN WELCOME TIMER • OFF</div>
+        </div>
+      </div>
+      <div class="sw-right">
+        <div class="pill-track"><div class="pill-thumb"></div></div>
+      </div>
+    </div>
   </div>
 </div>
 
 <div class="box">
-  <div class="lbl">Voice Speaker & Door Tests</div>
+  <div class="lbl">Voice Speaker &amp; Door Tests</div>
   <div class="srow">
     <span class="status">VOL</span>
     <input type="range" id="vol" min="0" max="30" value="20" oninput="document.getElementById('vv').innerText=this.value" onchange="cmd('VOL:'+this.value)">
     <span class="pill" id="vv">20</span>
   </div>
   <div class="g4" style="margin-top:10px;">
-    <button onclick="cmd('PLAY:1')">🔊 Trk 1</button>
-    <button onclick="cmd('PLAY:2')">🔊 Trk 2</button>
-    <button onclick="cmd('PLAY:3')">🔊 Trk 3</button>
-    <button onclick="cmd('PLAY:4')">🔊 Trk 4</button>
-    <button onclick="cmd('TEST:D1')">Test D1</button>
-    <button onclick="cmd('TEST:D2')">Test D2</button>
-    <button onclick="cmd('TEST:D3')">Test D3</button>
-    <button onclick="cmd('TEST:D4')">Test D4</button>
+    <button onclick="cmd('PLAY:1')">🔊 Entry</button>
+    <button onclick="cmd('PLAY:2')">🔊 Driver</button>
+    <button onclick="cmd('PLAY:3')">🔊 Pass</button>
+    <button onclick="cmd('PLAY:4')">🔊 Rear</button>
+    <button onclick="cmd('TEST:D1')">Test Entry</button>
+    <button onclick="cmd('TEST:D2')">Test Driver</button>
+    <button onclick="cmd('TEST:D3')">Test Pass</button>
+    <button onclick="cmd('TEST:D4')">Test Rear</button>
   </div>
 </div>
 
@@ -194,12 +315,73 @@
   const HOST = 'https://' + 'api.' + 'particle.io';
   let did = localStorage.getItem('rv_did') || '';
   let tk = localStorage.getItem('rv_tk') || '';
-  let pollTimer = null;
-  let curTarget = 68;
+  let es = null;
+  let curTarget = 66;
+  let curInside = null;
   let heatOn = false;
   let furnRunning = false;
   let relays = [false, false, false, false];
-  let draggingDial = false;
+  let welcomeOn = false;
+
+  // Customizable Presets Only (Saved in localStorage)
+  let preset1 = parseInt(localStorage.getItem('rv_preset1')) || 42;
+  let preset2 = parseInt(localStorage.getItem('rv_preset2')) || 66;
+  let holdTimer = null;
+  let holdTriggered = false;
+
+  function updatePresetButtons() {
+    document.getElementById('p1Btn').innerText = preset1 + '°';
+    document.getElementById('p2Btn').innerText = preset2 + '°';
+  }
+
+  function startPresetHold(num) {
+    holdTriggered = false;
+    clearTimeout(holdTimer);
+    holdTimer = setTimeout(() => {
+      holdTriggered = true;
+      const curVal = num === 1 ? preset1 : preset2;
+      const raw = prompt(`Set Preset ${num} temperature (32°F - 80°F):`, curVal);
+      if (raw !== null) {
+        const parsed = parseInt(raw, 10);
+        if (!isNaN(parsed) && parsed >= 32 && parsed <= 80) {
+          if (num === 1) {
+            preset1 = parsed;
+            localStorage.setItem('rv_preset1', preset1);
+          } else {
+            preset2 = parsed;
+            localStorage.setItem('rv_preset2', preset2);
+          }
+          updatePresetButtons();
+          setTarget(parsed);
+          toast(`Preset ${num} saved as ${parsed}°F`);
+        } else {
+          toast('Enter a number between 32 and 80');
+        }
+      }
+    }, 600);
+  }
+
+  function endPresetHold(num) {
+    clearTimeout(holdTimer);
+    if (!holdTriggered) {
+      setTarget(num === 1 ? preset1 : preset2);
+    }
+  }
+
+  function cancelPresetHold() {
+    clearTimeout(holdTimer);
+  }
+
+  function renderRelays() {
+    for (let i = 0; i < 4; i++) {
+      const num = i + 1;
+      const on = relays[i];
+      document.getElementById('r' + num).className = 'sw-card' + (on ? ' active' : '');
+      document.getElementById('r' + num + 'Sub').innerText = `R${num} • ${on ? 'ON' : 'OFF'}`;
+    }
+    document.getElementById('wCard').className = 'sw-card sw-wide' + (welcomeOn ? ' active-green' : '');
+    document.getElementById('wSub').innerText = `3-MIN WELCOME TIMER • ${welcomeOn ? 'ON' : 'OFF'}`;
+  }
 
   function toast(s) {
     const m = document.getElementById('msg');
@@ -210,54 +392,117 @@
 
   function toggleCfg() { document.getElementById('cfgBox').classList.toggle('hide'); }
 
+  function tempToAngle(t) {
+    const clamped = Math.min(80, Math.max(32, t));
+    return -135 + ((clamped - 32) / 48) * 270;
+  }
+
+  function angleToTemp(deg) {
+    const clamped = Math.min(135, Math.max(-135, deg));
+    return Math.round(32 + ((clamped + 135) / 270) * 48);
+  }
+
+  // Interactive Dial Touch/Drag Support
+  let isDraggingDial = false;
+  function handleDialPointer(e) {
+    const svg = document.getElementById('nestSvg');
+    const rect = svg.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const dx = e.clientX - cx;
+    const dy = e.clientY - cy;
+    let deg = Math.atan2(dy, dx) * (180 / Math.PI) + 90;
+    if (deg > 180) deg -= 360;
+    const newTemp = angleToTemp(deg);
+    if (newTemp !== curTarget) {
+      curTarget = newTemp;
+      renderDial();
+    }
+  }
+
+  const svgEl = document.getElementById('nestSvg');
+  svgEl.addEventListener('pointerdown', (e) => {
+    isDraggingDial = true;
+    svgEl.setPointerCapture(e.pointerId);
+    handleDialPointer(e);
+  });
+  svgEl.addEventListener('pointermove', (e) => {
+    if (isDraggingDial) handleDialPointer(e);
+  });
+  svgEl.addEventListener('pointerup', (e) => {
+    if (isDraggingDial) {
+      isDraggingDial = false;
+      svgEl.releasePointerCapture(e.pointerId);
+      setTarget(curTarget);
+    }
+  });
+
   function renderDial() {
-    const deg = Math.round(((curTarget - 50) / 24) * 360);
-    const ring = document.getElementById('nestRing');
-    ring.style.setProperty('--deg', deg + 'deg');
-    ring.className = 'nest-ring' + (furnRunning ? ' heating' : '');
-    document.getElementById('tSet').innerText = curTarget + '°';
-    document.getElementById('nestState').innerText = !heatOn ? 'HEAT OFF' : (furnRunning ? 'HEATING...' : 'SET TO');
+    const svg = document.getElementById('nestSvg');
+    const screen = document.getElementById('nestScreen');
+    screen.className = 'nest-screen' + (furnRunning ? ' heating' : '');
+
+    const cx = 110, cy = 110;
+    const rOuter = 94, rInner = 76;
+    const startDeg = -135, endDeg = 135;
+    const numTicks = 96;
+
+    const targetDeg = tempToAngle(curTarget);
+    const insideDeg = (curInside !== null && !isNaN(curInside)) ? tempToAngle(curInside) : targetDeg;
+    const minActive = Math.min(targetDeg, insideDeg);
+    const maxActive = Math.max(targetDeg, insideDeg);
+
+    let html = '';
+    for (let i = 0; i <= numTicks; i++) {
+      const deg = startDeg + (i / numTicks) * (endDeg - startDeg);
+      const rad = (deg - 90) * Math.PI / 180;
+      const isTargetTick = Math.abs(deg - targetDeg) < 1.6;
+      const isInsideTick = (curInside !== null && !isNaN(curInside)) && Math.abs(deg - insideDeg) < 1.6;
+      const isBetween = (deg >= minActive && deg <= maxActive);
+
+      let r1 = rInner, r2 = rOuter;
+      let stroke = 'rgba(255,255,255,0.38)';
+      let sw = 1.6;
+
+      if (isBetween) {
+        stroke = 'rgba(255,255,255,0.88)';
+        sw = 1.9;
+      }
+      if (isTargetTick || isInsideTick) {
+        r1 = rInner - 3;
+        r2 = rOuter + 3;
+        stroke = '#ffffff';
+        sw = 3.0;
+      }
+
+      const x1 = (cx + r1 * Math.cos(rad)).toFixed(1);
+      const y1 = (cy + r1 * Math.sin(rad)).toFixed(1);
+      const x2 = (cx + r2 * Math.cos(rad)).toFixed(1);
+      const y2 = (cy + r2 * Math.sin(rad)).toFixed(1);
+      html += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round"/>`;
+    }
+
+    if (curInside !== null && !isNaN(curInside)) {
+      const inRad = (insideDeg - 90) * Math.PI / 180;
+      const labelR = 61;
+      const lx = (cx + labelR * Math.cos(inRad)).toFixed(1);
+      const ly = (cy + labelR * Math.sin(inRad) + 4).toFixed(1);
+      html += `<text x="${lx}" y="${ly}" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">${Math.round(curInside)}</text>`;
+    }
+
+    const modeText = !heatOn ? 'HEAT OFF' : (furnRunning ? 'HEATING' : 'HEAT SET TO');
+    html += `<text x="110" y="84" text-anchor="middle" fill="#e5e7eb" font-size="10" font-weight="800" letter-spacing="0.8">${modeText}</text>`;
+    html += `<text x="110" y="132" text-anchor="middle" fill="#ffffff" font-size="52" font-weight="800">${curTarget}</text>`;
+
+    svg.innerHTML = html;
+
     document.getElementById('furnBadge').innerText = furnRunning ? '🔥 FURNACE RUNNING' : 'FURNACE IDLE';
     document.getElementById('hOn').className = heatOn ? 'on-heat' : '';
     document.getElementById('hOff').className = !heatOn ? 'on-cyan' : '';
   }
 
-  // Circular Drag Handler for Nest Ring (50°F - 74°F)
-  (function initDialDrag() {
-    const ring = document.getElementById('nestRing');
-    function updateFromPoint(clientX, clientY) {
-      const r = ring.getBoundingClientRect();
-      const cx = r.left + r.width / 2;
-      const cy = r.top + r.height / 2;
-      let deg = Math.atan2(clientY - cy, clientX - cx) * (180 / Math.PI) + 90;
-      if (deg < 0) deg += 360;
-      const val = Math.min(74, Math.max(50, Math.round(50 + (deg / 360) * 24)));
-      if (val !== curTarget) {
-        curTarget = val;
-        renderDial();
-      }
-    }
-
-    ring.addEventListener('pointerdown', (e) => {
-      draggingDial = true;
-      ring.setPointerCapture(e.pointerId);
-      updateFromPoint(e.clientX, e.clientY);
-    });
-    ring.addEventListener('pointermove', (e) => {
-      if (!draggingDial) return;
-      updateFromPoint(e.clientX, e.clientY);
-    });
-    function endDrag() {
-      if (!draggingDial) return;
-      draggingDial = false;
-      cmd('TEMP:' + curTarget);
-    }
-    ring.addEventListener('pointerup', endDrag);
-    ring.addEventListener('pointercancel', endDrag);
-  })();
-
   function adjTemp(delta) {
-    setTarget(Math.min(74, Math.max(50, curTarget + delta)));
+    setTarget(Math.min(80, Math.max(32, curTarget + delta)));
   }
 
   function setTarget(val) {
@@ -276,14 +521,14 @@
   function toggleRelay(num) {
     const idx = num - 1;
     relays[idx] = !relays[idx];
-    document.getElementById('r' + num).className = relays[idx] ? 'on-cyan' : '';
+    renderRelays();
     cmd('R' + num + ':T');
   }
 
-  function setWelcome(on) {
-    document.getElementById('w1').className = on ? 'on-green' : '';
-    document.getElementById('w0').className = !on ? 'on-amber' : '';
-    cmd(on ? 'WELCOME:1' : 'WELCOME:0');
+  function toggleWelcome() {
+    welcomeOn = !welcomeOn;
+    renderRelays();
+    cmd(welcomeOn ? 'WELCOME:1' : 'WELCOME:0');
   }
 
   async function login() {
@@ -319,8 +564,8 @@
     localStorage.setItem('rv_did', did);
     localStorage.setItem('rv_tk', tk);
     document.getElementById('cfgBox').classList.add('hide');
-    startPolling();
-    refreshAll();
+    listen();
+    setTimeout(() => cmd('STATUS'), 800);
   }
 
   function mode(m) {
@@ -341,31 +586,8 @@
         body: 'arg=' + encodeURIComponent(c)
       });
       const j = await r.json();
-      if (j.connected) {
-        toast('OK: ' + c);
-        setTimeout(fetchStatus, 600);
-      } else {
-        toast(j.error || 'Device offline');
-      }
+      toast(j.connected ? 'OK: ' + c + ' (' + j.return_value + ')' : (j.error || 'Device offline'));
     } catch (err) { toast('Network error'); }
-  }
-
-  async function fetchStatus() {
-    if (!did || !tk) return;
-    try {
-      const r = await fetch(HOST + '/v1/devices/' + did + '/rv_status', {
-        headers: { 'Authorization': 'Bearer ' + tk }
-      });
-      const j = await r.json();
-      if (j && typeof j.result === 'string' && j.result.startsWith('In:')) {
-        parse(j.result);
-      }
-    } catch (err) {}
-  }
-
-  async function refreshAll() {
-    await cmd('STATUS');
-    setTimeout(fetchStatus, 1200);
   }
 
   function parse(t) {
@@ -383,26 +605,23 @@
     if (a) {
       document.getElementById('tin').innerText = a[1];
       document.getElementById('oin').innerText = 'Offset: ' + a[2];
-      document.getElementById('nestIn').innerText = 'Inside ' + a[1];
+      const parsedIn = parseFloat(a[1]);
+      curInside = isNaN(parsedIn) ? null : parsedIn;
     }
     if (b) { document.getElementById('tout').innerText = b[1]; document.getElementById('oout').innerText = 'Offset: ' + b[2]; }
     if (v) { document.getElementById('vol').value = v[1]; document.getElementById('vv').innerText = v[1]; }
     if (p) { document.getElementById('st').innerText = 'Online • ' + p[1].trim(); }
-    if (w) {
-      const isW = w[1] === 'ON';
-      document.getElementById('w1').className = isW ? 'on-green' : '';
-      document.getElementById('w0').className = !isW ? 'on-amber' : '';
-    }
+    if (w) { welcomeOn = (w[1] === 'ON'); }
     if (h) heatOn = (h[1] === 'ON');
-    if (s && !draggingDial) curTarget = parseInt(s[1]);
+    if (s) curTarget = parseInt(s[1]);
     if (f) furnRunning = (f[1] === 'ON');
-    if (h || s || f) renderDial();
+    renderDial();
     if (rl) {
       for (let i = 0; i < 4; i++) {
         relays[i] = (rl[1][i] === '1');
-        document.getElementById('r' + (i + 1)).className = relays[i] ? 'on-cyan' : '';
       }
     }
+    if (rl || w) renderRelays();
     if (m) {
       const n = parseInt(m[1]);
       ['m0','m1','m2'].forEach(id => document.getElementById(id).className = '');
@@ -412,17 +631,30 @@
     }
   }
 
-  function startPolling() {
+  function listen() {
     if (!did || !tk) { document.getElementById('cfgBox').classList.remove('hide'); return; }
     document.getElementById('did').value = did;
     document.getElementById('tk').value = tk;
-    fetchStatus();
-    if (pollTimer) clearInterval(pollTimer);
-    pollTimer = setInterval(fetchStatus, 15000);
+    if (es) es.close();
+    document.getElementById('st').innerText = 'Connected • Tap 🔄 to refresh';
+    es = new EventSource(HOST + '/v1/devices/' + did + '/events/rv_door_alert?access_token=' + tk);
+    es.addEventListener('rv_door_alert', (e) => {
+      try {
+        const d = JSON.parse(e.data).data;
+        if (d && d.startsWith('In:')) parse(d);
+        else if (d) toast(d);
+      } catch (err) {}
+    });
+    es.onerror = () => {
+      document.getElementById('st').innerText = 'Reconnecting stream...';
+    };
   }
 
+  updatePresetButtons();
+  renderRelays();
   renderDial();
-  startPolling();
+  listen();
+  if (did && tk) setTimeout(() => cmd('STATUS'), 1000);
 </script>
 </body>
 </html>

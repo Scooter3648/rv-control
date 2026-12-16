@@ -315,7 +315,7 @@
   const HOST = 'https://' + 'api.' + 'particle.io';
   let did = localStorage.getItem('rv_did') || '';
   let tk = localStorage.getItem('rv_tk') || '';
-  let es = null;
+  let ab = null;
   let curTarget = 66;
   let curInside = null;
   let heatOn = false;
@@ -639,18 +639,33 @@
     } catch (err) {}
   }
 
-  function listen() {
+  async function listen() {
     if (!did || !tk) { document.getElementById('cfgBox').classList.remove('hide'); return; }
     document.getElementById('did').value = did;
     document.getElementById('tk').value = tk;
-    if (es) es.close();
+    if (ab) ab.abort();
+    ab = new AbortController();
     document.getElementById('st').innerText = 'Connected • Tap 🔄 to refresh';
-    es = new EventSource(HOST + '/v1/devices/' + did + '/events/rv_door_alert?access_token=' + tk);
-    es.onmessage = (e) => handleEventData(e.data);
-    es.addEventListener('rv_door_alert', (e) => handleEventData(e.data));
-    es.onerror = () => {
-      document.getElementById('st').innerText = 'Reconnecting stream...';
-    };
+    try {
+      const r = await fetch(HOST + '/v1/devices/' + did + '/events/rv_door_alert?access_token=' + tk, { signal: ab.signal });
+      const rd = r.body.getReader();
+      const dec = new TextDecoder();
+      let buf = '';
+      while (true) {
+        const { value, done } = await rd.read();
+        if (done) break;
+        buf += dec.decode(value, { stream: true });
+        const lines = buf.split('\n');
+        buf = lines.pop();
+        for (const l of lines) {
+          if (l.startsWith('data:')) {
+            handleEventData(l.slice(5).trim());
+          }
+        }
+      }
+    } catch (err) {
+      if (err.name !== 'AbortError') setTimeout(listen, 3000);
+    }
   }
 
   updatePresetButtons();

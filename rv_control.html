@@ -192,6 +192,7 @@
 
 <script>
   const HOST = 'https://' + 'api.' + 'particle.io';
+  const PRODUCT_ID = '46954';
   let did = localStorage.getItem('rv_did') || '';
   let tk = localStorage.getItem('rv_tk') || '';
   let ab = null;
@@ -397,7 +398,7 @@
     ab = new AbortController();
     document.getElementById('st').innerText = 'Connected • Tap 🔄 to refresh';
     try {
-      const r = await fetch(HOST + '/v1/events/rv_door_alert?access_token=' + tk, { signal: ab.signal });
+      const r = await fetch(HOST + '/v1/products/' + PRODUCT_ID + '/events/rv_door_alert?access_token=' + tk, { signal: ab.signal });
       const rd = r.body.getReader();
       const dec = new TextDecoder();
       let buf = '';

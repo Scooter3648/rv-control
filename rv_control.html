@@ -11,8 +11,9 @@
 body{background:radial-gradient(circle at top,#131e36,#090d16 70%);color:var(--txt);min-height:100vh;padding:12px 12px 92px;}
 .hdr{display:flex;justify-content:space-between;align-items:center;padding:8px 4px 12px;gap:8px;}
 .hdr h1{font-size:18px;font-weight:700;letter-spacing:.3px;}
-.pill{font-size:11px;padding:4px 9px;border-radius:99px;background:rgba(16,185,129,.15);color:var(--grn);border:1px solid rgba(16,185,129,.3);}
+.pill{font-size:11px;padding:4px 9px;border-radius:99px;background:rgba(16,185,129,.15);color:var(--grn);border:1px solid rgba(16,185,129,.3);font-weight:700;}
 .pill.warn{background:rgba(249,115,22,.15);color:var(--org);border-color:rgba(249,115,22,.35);}
+.pill.off{background:rgba(239,68,68,.15);color:#fca5a5;border-color:rgba(239,68,68,.35);}
 .icon-btn{background:var(--card);border:1px solid var(--bdr);color:var(--txt);width:36px;height:36px;border-radius:10px;font-size:16px;cursor:pointer;flex-shrink:0;}
 .card{background:var(--card);border:1px solid var(--bdr);border-radius:20px;padding:14px;margin-bottom:12px;backdrop-filter:blur(12px);}
 .temps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
@@ -54,9 +55,10 @@ body{background:radial-gradient(circle at top,#131e36,#090d16 70%);color:var(--t
 <div class="hdr">
   <div>
     <h1>🚐 RV Command Center</h1>
-    <div style="margin-top:5px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+    <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+      <span id="connBadge" class="pill off">● OFFLINE</span>
+      <span id="pwrBadge" class="pill">🔋 --</span>
       <span id="furnBadge" class="pill">FURNACE IDLE</span>
-      <span id="pwrBadge" class="pill">--</span>
       <button id="gridBtn" class="pill" style="cursor:pointer;" onclick="toggleGridMode()">🌐 On-Grid (Cell)</button>
     </div>
   </div>
@@ -213,6 +215,13 @@ function toast(msg) {
   window._tt = setTimeout(() => t.style.display = 'none', 2600);
 }
 
+function setOnlineBadge(isOnline, label) {
+  const cb = document.getElementById('connBadge');
+  if (!cb) return;
+  cb.textContent = label || (isOnline ? '● ONLINE' : '● OFFLINE');
+  cb.className = isOnline ? 'pill' : 'pill off';
+}
+
 function showPg(n) {
   for (let i = 0; i < 3; i++) {
     document.getElementById('pg' + i).classList.toggle('act', i === n);
@@ -307,6 +316,7 @@ async function ensureBle() {
   bleDev.addEventListener('gattserverdisconnected', () => {
     bleBrgChr = null; bleOtaChr = null;
     updateGridBtn();
+    setOnlineBadge(false, '● BLE LOST');
     toast('BLE Disconnected');
   });
   const srv = await bleDev.gatt.connect();
@@ -316,7 +326,10 @@ async function ensureBle() {
   await bleBrgChr.startNotifications();
   bleBrgChr.addEventListener('characteristicvaluechanged', e => {
     const txt = new TextDecoder().decode(e.target.value);
-    if (txt.startsWith('STAT:')) parseStatus(txt.slice(5));
+    if (txt.startsWith('STAT:')) {
+      setOnlineBadge(true, '● BLE LINKED');
+      parseStatus(txt.slice(5));
+    }
   });
   return true;
 }
@@ -325,7 +338,7 @@ function updateGridBtn() {
   const b = document.getElementById('gridBtn');
   if (!b) return;
   if (offGrid) {
-    b.textContent = (bleDev && bleDev.gatt.connected) ? '🏕️ Off-Grid (BLE OK)' : '🏕️ Off-Grid (Connect)';
+    b.textContent = (bleDev && bleDev.gatt.connected) ? '🏕️ Off-Grid (BLE)' : '🏕️ Off-Grid (Tap)';
     b.className = 'pill warn';
   } else {
     b.textContent = '🌐 On-Grid (Cell)';
@@ -340,6 +353,7 @@ async function toggleGridMode() {
     try {
       await ensureBle();
       updateGridBtn();
+      setOnlineBadge(true, '● BLE LINKED');
       await sendCmd('GETSTAT');
       toast('🏕️ Connected Off-Grid via BLE');
     } catch (e) {
@@ -371,21 +385,36 @@ async function sendCmd(cmd) {
     });
     const j = await r.json();
     if (j.return_value !== undefined) {
+      setOnlineBadge(true, '● ONLINE');
       toast('✓ ' + cmd);
       setTimeout(fetchStatus, 700);
-    } else toast('❌ ' + (j.error || 'Failed'));
-  } catch (e) { toast('❌ Offline — tap On-Grid pill for BLE'); }
+    } else {
+      setOnlineBadge(false, '● OFFLINE');
+      toast('❌ ' + (j.error || 'Failed'));
+    }
+  } catch (e) {
+    setOnlineBadge(false, '● OFFLINE');
+    toast('❌ Offline — tap On-Grid pill for BLE');
+  }
 }
 
 async function fetchStatus() {
   if (offGrid) { await sendCmd('GETSTAT'); return; }
   const dev = localStorage.getItem('rv_dev'), tok = localStorage.getItem('rv_tok');
-  if (!dev || !tok) return;
+  if (!dev || !tok) { setOnlineBadge(false, '● NO TOKEN'); return; }
   try {
     const r = await fetch(`https://particle.io{dev}/rv_status?access_token=${encodeURIComponent(tok)}`);
     const j = await r.json();
-    if (j.result) parseStatus(j.result);
-  } catch (e) {}
+    if (j.result) {
+      const isConn = j.coreInfo && j.coreInfo.connected !== false;
+      setOnlineBadge(isConn, isConn ? '● ONLINE' : '● OFFLINE');
+      parseStatus(j.result);
+    } else {
+      setOnlineBadge(false, '● OFFLINE');
+    }
+  } catch (e) {
+    setOnlineBadge(false, '● OFFLINE');
+  }
 }
 
 function parseStatus(s) {
@@ -406,7 +435,12 @@ function parseStatus(s) {
     curIn = mIn[1] === 'ERR' ? null : parseFloat(mIn[1]);
   }
   if (mOut) { document.getElementById('outTemp').textContent = mOut[1].replace('F', '°'); document.getElementById('outOffLbl').textContent = mOut[2]; }
-  if (mPwr) document.getElementById('pwrBadge').textContent = mPwr[1].trim();
+  if (mPwr) {
+    const pTxt = mPwr[1].trim();
+    const pb = document.getElementById('pwrBadge');
+    pb.textContent = '🔋 ' + pTxt;
+    pb.className = (pTxt === 'BAT') ? 'pill warn' : 'pill';
+  }
   if (mSet) curSet = parseInt(mSet[1]);
   if (mHeat) {
     heatOn = (mHeat[1] === 'ON');

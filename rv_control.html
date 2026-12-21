@@ -7,28 +7,35 @@
 <title>RV Command Center</title>
 <style>
 :root{--bg:#090d16;--card:rgba(19,27,46,.88);--bdr:rgba(148,163,184,.16);--txt:#f1f5f9;--sub:#94a3b8;--cyan:#06b6d4;--org:#f97316;--grn:#10b981;--red:#ef4444;}
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent;}
 body{background:radial-gradient(circle at top,#131e36,#090d16 70%);color:var(--txt);min-height:100vh;padding:12px 12px 92px;}
 .hdr{display:flex;justify-content:space-between;align-items:center;padding:8px 4px 12px;gap:8px;}
 .hdr h1{font-size:18px;font-weight:700;letter-spacing:.3px;}
 .pill{font-size:11px;padding:4px 9px;border-radius:99px;background:rgba(16,185,129,.15);color:var(--grn);border:1px solid rgba(16,185,129,.3);}
 .pill.warn{background:rgba(249,115,22,.15);color:var(--org);border-color:rgba(249,115,22,.35);}
 .icon-btn{background:var(--card);border:1px solid var(--bdr);color:var(--txt);width:36px;height:36px;border-radius:10px;font-size:16px;cursor:pointer;flex-shrink:0;}
-.card{background:var(--card);border:1px solid var(--bdr);border-radius:18px;padding:14px;margin-bottom:12px;backdrop-filter:blur(12px);}
+.card{background:var(--card);border:1px solid var(--bdr);border-radius:20px;padding:14px;margin-bottom:12px;backdrop-filter:blur(12px);}
 .temps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
 .tbox{background:rgba(15,23,42,.75);border:1px solid var(--bdr);border-radius:14px;padding:12px;text-align:center;}
 .tlbl{font-size:11px;color:var(--sub);letter-spacing:.8px;text-transform:uppercase;}
 .tval{font-size:32px;font-weight:800;margin-top:4px;color:var(--cyan);}
 .tbox.out .tval{color:#60a5fa;}
-.dial-wrap{display:flex;flex-direction:column;align-items:center;padding:6px 0 10px;}
-.dial{width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#18233c 58%,#0b1120 100%);border:4px solid #1e293b;box-shadow:0 0 28px rgba(6,182,212,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;}
-.dial.heat{border-color:rgba(249,115,22,.65);box-shadow:0 0 32px rgba(249,115,22,.28);}
-.dial-set{font-size:48px;font-weight:800;line-height:1;}
-.dial-sub{font-size:11px;color:var(--sub);margin-top:6px;letter-spacing:.8px;}
-.dial-btns{display:flex;gap:18px;margin-top:12px;}
-.cbtn{width:48px;height:48px;border-radius:50%;border:1px solid var(--bdr);background:#162038;color:#fff;font-size:24px;font-weight:700;cursor:pointer;}
+.nest-wrap{display:flex;flex-direction:column;align-items:center;padding:4px 0 6px;}
+.nest-bezel{width:246px;height:246px;border-radius:50%;background:linear-gradient(145deg,#2a354d,#0b101d);padding:10px;box-shadow:0 14px 35px rgba(0,0,0,.65),inset 0 1px 1px rgba(255,255,255,.15);position:relative;touch-action:none;cursor:grab;}
+.nest-face{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 42%,#17223b 0%,#090e1a 78%);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:box-shadow .4s;}
+.nest-face.heating{background:radial-gradient(circle at 50% 45%,rgba(249,115,22,.34) 0%,#141624 68%,#090d16 100%);box-shadow:inset 0 0 38px rgba(249,115,22,.42);}
+.nest-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.nest-mode{font-size:11px;font-weight:700;letter-spacing:1.3px;color:var(--sub);text-transform:uppercase;z-index:2;}
+.nest-face.heating .nest-mode{color:#fdba74;}
+.nest-target{font-size:62px;font-weight:800;line-height:1;letter-spacing:-2px;margin:4px 0;z-index:2;text-shadow:0 2px 12px rgba(0,0,0,.5);}
+.nest-in{font-size:12px;color:var(--cyan);font-weight:600;z-index:2;}
+.nest-leaf{font-size:15px;margin-top:4px;z-index:2;opacity:0;transition:opacity .25s;}
+.nest-leaf.show{opacity:1;}
+.dial-btns{display:flex;gap:26px;margin-top:12px;}
+.cbtn{width:48px;height:48px;border-radius:50%;border:1px solid var(--bdr);background:#162038;color:#fff;font-size:24px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.35);}
 .row{display:flex;gap:10px;margin-top:10px;}
-.btn{flex:1;padding:13px 10px;border-radius:12px;border:1px solid var(--bdr);background:#162038;color:var(--txt);font-size:14px;font-weight:700;cursor:pointer;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;}
+.btn{flex:1;padding:13px 10px;border-radius:12px;border:1px solid var(--bdr);background:#162038;color:var(--txt);font-size:13px;font-weight:700;cursor:pointer;text-align:center;}
 .btn.on{background:rgba(249,115,22,.22);border-color:var(--org);color:#fed7aa;}
 .btn.cyan{background:rgba(6,182,212,.2);border-color:var(--cyan);color:#cffafe;}
 .btn.grn{background:rgba(16,185,129,.2);border-color:var(--grn);color:#d1fae5;}
@@ -56,17 +63,22 @@ body{background:radial-gradient(circle at top,#131e36,#090d16 70%);color:var(--t
   <button class="icon-btn" onclick="fetchStatus()" title="Refresh">🔄</button>
 </div>
 
-<!-- PAGE 0: CLIMATE & STEP LIGHTS -->
+<!-- PAGE 0: NEST THERMOSTAT & 4 ZIGBEE 12V RELAYS -->
 <div id="pg0" class="page act">
   <div class="temps">
     <div class="tbox"><div class="tlbl">Inside RV</div><div id="inTemp" class="tval">--°</div></div>
     <div class="tbox out"><div class="tlbl">Outside</div><div id="outTemp" class="tval">--°</div></div>
   </div>
   <div class="card">
-    <div class="dial-wrap">
-      <div id="dialRing" class="dial">
-        <div id="setTemp" class="dial-set">66°</div>
-        <div class="dial-sub">TARGET TEMP</div>
+    <div class="nest-wrap">
+      <div id="nestBezel" class="nest-bezel">
+        <div id="nestFace" class="nest-face">
+          <svg id="nestSvg" class="nest-svg" viewBox="0 0 226 226"></svg>
+          <div id="nestMode" class="nest-mode">HEAT OFF</div>
+          <div id="setTemp" class="nest-target">66</div>
+          <div id="nestInLbl" class="nest-in">INSIDE --°</div>
+          <div id="nestLeaf" class="nest-leaf show">🍃</div>
+        </div>
       </div>
       <div class="dial-btns">
         <button class="cbtn" onclick="adjTemp(-1)">−</button>
@@ -75,12 +87,21 @@ body{background:radial-gradient(circle at top,#131e36,#090d16 70%);color:var(--t
     </div>
     <div class="row">
       <button id="heatBtn" class="btn" onclick="toggleHeat()">❄️ Heat: OFF</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="tlbl">12V Zigbee Relays</div>
+    <div class="grid2">
       <button id="r1Btn" class="btn" onclick="sendCmd('R1:T')">💡 Step Lights</button>
+      <button id="r2Btn" class="btn" onclick="sendCmd('R2:T')">🔦 Porch Light</button>
+      <button id="r3Btn" class="btn" onclick="sendCmd('R3:T')">🧰 Bay Lights</button>
+      <button id="r4Btn" class="btn" onclick="sendCmd('R4:T')">⚡ Aux Power</button>
     </div>
   </div>
 </div>
 
-<!-- PAGE 1: SECURITY & AUDIO -->
+<!-- PAGE 1: SECURITY, DOOR TESTS & AUDIO -->
 <div id="pg1" class="page">
   <div class="card">
     <div class="tlbl">Security Mode</div>
@@ -90,21 +111,36 @@ body{background:radial-gradient(circle at top,#131e36,#090d16 70%);color:var(--t
       <button id="m2Btn" class="btn" onclick="sendCmd('M:2')">🛡️ Away</button>
     </div>
     <div class="row">
-      <button id="welBtn" class="btn" onclick="toggleWelcome()">✨ Welcome Light: OFF</button>
+      <button id="welBtn" class="btn" onclick="toggleWelcome()">✨ Entry Welcome Light: OFF</button>
     </div>
   </div>
+
   <div class="card">
-    <div class="tlbl">DY-HV8F Voice & Alarm Audio</div>
+    <div class="tlbl">Voice & Alarm Chimes</div>
+    <div class="grid2">
+      <button class="btn" onclick="sendCmd('PLAY:1')">🔊 Main Entry Door</button>
+      <button class="btn" onclick="sendCmd('PLAY:2')">🔊 Driver Storage Bay</button>
+      <button class="btn" onclick="sendCmd('PLAY:3')">🔊 Pass. Storage Bay</button>
+      <button class="btn" onclick="sendCmd('PLAY:4')">🔊 Rear Utility Bay</button>
+    </div>
     <div class="row">
-      <button class="btn" onclick="sendCmd('PLAY:1')">🔊 Entry</button>
-      <button class="btn" onclick="sendCmd('PLAY:2')">🔊 Bay 1</button>
-      <button class="btn" onclick="sendCmd('PLAY:3')">🔊 Bay 2</button>
-      <button class="btn red" onclick="sendCmd('STOP')">⏹ Stop</button>
+      <button class="btn red" onclick="sendCmd('STOP')">⏹ Stop Audio</button>
     </div>
     <label class="lbl">Speaker Volume: <span id="volVal">20</span>/30</label>
     <input type="range" min="0" max="30" value="20" id="volSlider" style="width:100%;margin-top:8px;" onchange="sendCmd('VOL:'+this.value)">
   </div>
+
+  <div class="card">
+    <div class="tlbl">Door Sensor Alarm Test</div>
+    <div class="grid2">
+      <button class="btn" onclick="sendCmd('TEST:D1')">🚪 Main Entry Door</button>
+      <button class="btn" onclick="sendCmd('TEST:D2')">🚪 Driver Storage Bay</button>
+      <button class="btn" onclick="sendCmd('TEST:D3')">🚪 Pass. Storage Bay</button>
+      <button class="btn" onclick="sendCmd('TEST:D4')">🚪 Rear Utility Bay</button>
+    </div>
+  </div>
 </div>
+
 <!-- PAGE 2: SETTINGS (PIN LOCKED) -->
 <div id="pg2" class="page">
   <div id="pinGate" class="card">
@@ -168,7 +204,7 @@ const BRG_UUID = '8ec90002-f315-4f60-9fb8-838830daea50';
 
 let offGrid = false;
 let bleDev = null, bleBrgChr = null, bleOtaChr = null;
-let curSet = 66, heatOn = false, welOn = false;
+let curSet = 66, curIn = null, heatOn = false, furnOn = false, welOn = false;
 
 function toast(msg) {
   const t = document.getElementById('toast');
@@ -182,6 +218,70 @@ function showPg(n) {
     document.getElementById('pg' + i).classList.toggle('act', i === n);
     document.getElementById('nb' + i).classList.toggle('act', i === n);
   }
+}
+
+function drawNestDial() {
+  const svg = document.getElementById('nestSvg');
+  if (!svg) return;
+  const cx = 113, cy = 113, r1 = 92, r2 = 104;
+  const minT = 40, maxT = 80;
+  const startA = 135, sweepA = 270;
+  const setFrac = Math.min(1, Math.max(0, (curSet - minT) / (maxT - minT)));
+  const inFrac = (curIn !== null && !isNaN(curIn)) ? Math.min(1, Math.max(0, (curIn - minT) / (maxT - minT))) : null;
+  let html = '';
+  const ticks = 48;
+  for (let i = 0; i <= ticks; i++) {
+    const f = i / ticks;
+    const deg = startA + f * sweepA;
+    const rad = deg * Math.PI / 180;
+    const x1 = cx + r1 * Math.cos(rad), y1 = cy + r1 * Math.sin(rad);
+    const x2 = cx + r2 * Math.cos(rad), y2 = cy + r2 * Math.sin(rad);
+    let col = 'rgba(148,163,184,0.22)';
+    let w = 2;
+    if (heatOn && f <= setFrac) {
+      col = furnOn ? '#fb923c' : '#38bdf8';
+      w = 2.6;
+    }
+    html += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+  }
+  if (inFrac !== null) {
+    const deg = startA + inFrac * sweepA;
+    const rad = deg * Math.PI / 180;
+    const ix1 = cx + (r1 - 5) * Math.cos(rad), iy1 = cy + (r1 - 5) * Math.sin(rad);
+    const ix2 = cx + (r2 + 3) * Math.cos(rad), iy2 = cy + (r2 + 3) * Math.sin(rad);
+    html += `<line x1="${ix1.toFixed(1)}" y1="${iy1.toFixed(1)}" x2="${ix2.toFixed(1)}" y2="${iy2.toFixed(1)}" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>`;
+  }
+  svg.innerHTML = html;
+  document.getElementById('setTemp').textContent = curSet;
+  document.getElementById('nestInLbl').textContent = (curIn !== null && !isNaN(curIn)) ? `INSIDE ${curIn.toFixed(1)}°` : 'INSIDE --°';
+  document.getElementById('nestMode').textContent = !heatOn ? 'HEAT OFF' : (furnOn ? 'HEATING' : 'HEAT ON');
+  document.getElementById('nestFace').classList.toggle('heating', furnOn);
+  document.getElementById('nestLeaf').classList.toggle('show', curSet <= 67);
+}
+
+function setupNestTouch() {
+  const bezel = document.getElementById('nestBezel');
+  let dragging = false, lastSent = curSet;
+  const updateFromEvent = (e) => {
+    const pt = e.touches ? e.touches[0] : e;
+    const rect = bezel.getBoundingClientRect();
+    const dx = pt.clientX - (rect.left + rect.width / 2);
+    const dy = pt.clientY - (rect.top + rect.height / 2);
+    let ang = Math.atan2(dy, dx) * 180 / Math.PI;
+    if (ang < 0) ang += 360;
+    let rel = (ang - 135 + 360) % 360;
+    if (rel > 270) rel = (rel > 315) ? 0 : 270;
+    curSet = Math.round(40 + (rel / 270) * 40);
+    drawNestDial();
+  };
+  bezel.addEventListener('pointerdown', e => { dragging = true; bezel.setPointerCapture(e.pointerId); updateFromEvent(e); });
+  bezel.addEventListener('pointermove', e => { if (dragging) updateFromEvent(e); });
+  bezel.addEventListener('pointerup', () => {
+    if (dragging) {
+      dragging = false;
+      if (curSet !== lastSent) { lastSent = curSet; sendCmd('TEMP:' + curSet); }
+    }
+  });
 }
 
 function unlockPin() {
@@ -300,10 +400,14 @@ function parseStatus(s) {
   const mFurn = s.match(/Furn:\s*(ON|OFF)/);
   const mR = s.match(/R:\s*([01]{4})/);
 
-  if (mIn) { document.getElementById('inTemp').textContent = mIn[1].replace('F', '°'); document.getElementById('inOffLbl').textContent = mIn[2]; }
+  if (mIn) {
+    document.getElementById('inTemp').textContent = mIn[1].replace('F', '°');
+    document.getElementById('inOffLbl').textContent = mIn[2];
+    curIn = mIn[1] === 'ERR' ? null : parseFloat(mIn[1]);
+  }
   if (mOut) { document.getElementById('outTemp').textContent = mOut[1].replace('F', '°'); document.getElementById('outOffLbl').textContent = mOut[2]; }
   if (mPwr) document.getElementById('pwrBadge').textContent = mPwr[1].trim();
-  if (mSet) { curSet = parseInt(mSet[1]); document.getElementById('setTemp').textContent = curSet + '°'; }
+  if (mSet) curSet = parseInt(mSet[1]);
   if (mHeat) {
     heatOn = (mHeat[1] === 'ON');
     const hb = document.getElementById('heatBtn');
@@ -311,16 +415,15 @@ function parseStatus(s) {
     hb.classList.toggle('on', heatOn);
   }
   if (mFurn) {
-    const fOn = (mFurn[1] === 'ON');
+    furnOn = (mFurn[1] === 'ON');
     const fb = document.getElementById('furnBadge');
-    fb.textContent = fOn ? 'FURNACE RUNNING' : 'FURNACE IDLE';
-    fb.className = fOn ? 'pill warn' : 'pill';
-    document.getElementById('dialRing').classList.toggle('heat', fOn);
+    fb.textContent = furnOn ? 'FURNACE RUNNING' : 'FURNACE IDLE';
+    fb.className = furnOn ? 'pill warn' : 'pill';
   }
   if (mWel) {
     welOn = (mWel[1] === 'ON');
     const wb = document.getElementById('welBtn');
-    wb.textContent = welOn ? '✨ Welcome Light: ON' : '✨ Welcome Light: OFF';
+    wb.textContent = welOn ? '✨ Entry Welcome Light: ON' : '✨ Entry Welcome Light: OFF';
     wb.classList.toggle('cyan', welOn);
   }
   if (mMode) {
@@ -331,12 +434,17 @@ function parseStatus(s) {
     document.getElementById('volVal').textContent = mVol[1];
     document.getElementById('volSlider').value = mVol[1];
   }
-  if (mR) document.getElementById('r1Btn').classList.toggle('cyan', mR[1][0] === '1');
+  if (mR) {
+    for (let i = 0; i < 4; i++) {
+      document.getElementById('r' + (i + 1) + 'Btn').classList.toggle('cyan', mR[1][i] === '1');
+    }
+  }
+  drawNestDial();
 }
 
 function adjTemp(d) {
-  curSet = Math.min(80, Math.max(32, curSet + d));
-  document.getElementById('setTemp').textContent = curSet + '°';
+  curSet = Math.min(80, Math.max(40, curSet + d));
+  drawNestDial();
   sendCmd('TEMP:' + curSet);
 }
 
@@ -374,6 +482,8 @@ async function uploadXiaoBin(file) {
 
 window.onload = () => {
   showPg(0);
+  drawNestDial();
+  setupNestTouch();
   document.getElementById('devIdInp').value = localStorage.getItem('rv_dev') || '';
   document.getElementById('tokInp').value = localStorage.getItem('rv_tok') || '';
   document.getElementById('newPinInp').value = localStorage.getItem('rv_pin') || '1234';

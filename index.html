@@ -435,7 +435,7 @@ async function ensureBle() {
     const txt = new TextDecoder().decode(e.target.value);
     if (txt.startsWith('STAT:')) {
       setConn(true, 'BLE Linked');
-      parseStatus(txt.slice(5));
+      parseStatus(txt.slice(5), true);
     }
   });
   return true;
@@ -472,15 +472,19 @@ async function fetchStatus() {
   const dev = localStorage.getItem('rv_dev'), tok = localStorage.getItem('rv_tok');
   if (!dev || !tok) { setConn(false, 'No Token'); return; }
   try {
-    const r = await fetch(API_BASE + encodeURIComponent(dev) + '/rv_status?access_token=' + encodeURIComponent(tok));
+    const url = API_BASE + encodeURIComponent(dev) + '/rv_status?access_token=' + encodeURIComponent(tok) + '&_=' + Date.now();
+    const r = await fetch(url);
     const j = await r.json();
-    if (j.result) {
-      const ok = j.coreInfo && j.coreInfo.connected !== false;
-      parseStatus(j.result, ok);
+    if (j && typeof j.result === 'string' && j.result.length > 0) {
+      parseStatus(j.result, true);
       const now = new Date();
       document.getElementById('updLbl').textContent = 'Updated ' + now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-    } else setConn(false, 'Offline');
-  } catch (e) { setConn(false, 'Offline'); }
+    } else {
+      setConn(false, (j && j.error) ? j.error : 'Offline');
+    }
+  } catch (e) {
+    setConn(false, 'Network Error');
+  }
 }
 
 function parseStatus(s, isOnline = true) {

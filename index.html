@@ -22,16 +22,16 @@ body{background:var(--bg);color:var(--txt);min-height:100vh;padding:14px 14px 48
 .seg button.act{background:var(--org);color:#fff;}
 .upd{font-size:11px;color:var(--sub);margin:8px 2px 12px;}
 .card{background:var(--card);border:1px solid var(--bdr);border-radius:20px;padding:15px;margin-bottom:12px;}
-.sec-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.sec-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;}
 .sec-title{font-size:11px;font-weight:700;letter-spacing:.9px;color:var(--sub);text-transform:uppercase;}
-.sec-sub{font-size:11px;color:var(--sub);}
+.sec-sub{font-size:11px;color:var(--sub);font-weight:600;}
 .nest-wrap{display:flex;flex-direction:column;align-items:center;padding:4px 0 8px;}
 .nest-bezel{width:248px;height:248px;border-radius:50%;background:linear-gradient(145deg,#263042,#0d121c);padding:10px;box-shadow:0 14px 34px rgba(0,0,0,.65),inset 0 1px 1px rgba(255,255,255,.14);position:relative;touch-action:none;cursor:grab;}
 .nest-face{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 45%,#1a2232 0%,#0c1018 80%);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;}
 .nest-face.heating{background:radial-gradient(circle at 50% 42%,rgba(249,115,22,.32) 0%,#151b26 66%,#0c1018 100%);box-shadow:inset 0 0 36px rgba(249,115,22,.38);}
 .nest-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
 .nest-cur{font-size:13px;font-weight:800;color:#fdba74;z-index:2;margin-top:8px;letter-spacing:.3px;}
-.nest-mode{font-size:10px;font-weight:700;letter-spacing:1.2px;color:var(--sub);text-transform:uppercase;z-index:2;margin-top:3px;}
+.nest-mode{font-size:10px;font-weight:700;letter-spacing:1.1px;color:var(--sub);text-transform:uppercase;z-index:2;margin-top:3px;text-align:center;}
 .nest-target{font-size:56px;font-weight:800;line-height:1.02;letter-spacing:-2px;margin:2px 0 6px;z-index:2;}
 .hum-ring{position:relative;width:46px;height:46px;display:flex;align-items:center;justify-content:center;z-index:2;}
 .hum-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);}
@@ -41,6 +41,13 @@ body{background:var(--bg);color:var(--txt);min-height:100vh;padding:14px 14px 48
 .hrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;}
 .hbtn{padding:12px;border-radius:99px;border:1px solid var(--bdr);background:var(--card2);color:var(--sub);font-size:13px;font-weight:700;cursor:pointer;}
 .hbtn.on{border-color:var(--org);color:#fed7aa;background:rgba(249,115,22,.16);}
+.hbtn.cyan{border-color:#38bdf8;color:#e0f2fe;background:rgba(56,189,248,.16);}
+.f3row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;width:100%;}
+.fbtn{padding:10px 6px;border-radius:12px;border:1px solid var(--bdr);background:var(--card2);color:var(--sub);font-size:12px;font-weight:700;cursor:pointer;text-align:center;}
+.fbtn.act{border-color:#38bdf8;color:#e0f2fe;background:rgba(56,189,248,.18);}
+.dreo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.dbtn{padding:12px 6px;border-radius:14px;border:1px solid var(--bdr);background:var(--card2);color:var(--txt);font-size:12px;font-weight:700;cursor:pointer;text-align:center;}
+.dbtn.pwr-on{border-color:#38bdf8;background:rgba(56,189,248,.18);color:#e0f2fe;}
 .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
 .tcard{background:var(--card);border:1px solid var(--bdr);border-radius:18px;padding:13px;display:flex;justify-content:space-between;align-items:center;}
 .tcard .tval{font-size:24px;font-weight:800;margin:3px 0;}
@@ -50,7 +57,7 @@ body{background:var(--bg);color:var(--txt);min-height:100vh;padding:14px 14px 48
 .scbtn strong{display:block;font-size:13px;}
 .scbtn span{font-size:11px;color:var(--sub);}
 .pbar{height:8px;background:#0b0f17;border-radius:99px;overflow:hidden;margin-top:8px;}
-.pbar-fill{height:100%;background:linear-gradient(90deg,#38bdf8,#14b8a6);width:74%;transition:width .4s;}
+.pbar-fill{height:100%;background:linear-gradient(90deg,#38bdf8,#14b8a6);width:100%;transition:width .4s;}
 .sw{position:relative;width:44px;height:24px;background:#334155;border-radius:99px;cursor:pointer;transition:background .2s;border:none;}
 .sw.on{background:#e2e8f0;}
 .sw::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#0f172a;transition:transform .2s;}
@@ -94,7 +101,7 @@ body{background:var(--bg);color:var(--txt);min-height:100vh;padding:14px 14px 48
 </div>
 <div id="updLbl" class="upd">Waiting for sync...</div>
 
-<!-- NEST DIAL CARD -->
+<!-- NEST DIAL & AUTO / MANUAL FUEL SELECTOR -->
 <div class="card">
   <div class="nest-wrap">
     <div id="nestBezel" class="nest-bezel">
@@ -112,16 +119,45 @@ body{background:var(--bg);color:var(--txt);min-height:100vh;padding:14px 14px 48
         </div>
       </div>
     </div>
+
     <div class="qrow" style="width:100%;">
       <button class="qbtn" onclick="adjTemp(-1)">- 1°</button>
       <button class="qbtn" onclick="adjTemp(1)">+ 1°</button>
       <button class="qbtn" onclick="setTempDirect(34)">34°</button>
       <button class="qbtn" onclick="setTempDirect(66)">66°</button>
     </div>
+
     <div class="hrow" style="width:100%;">
       <button id="heatOnBtn" class="hbtn" onclick="sendCmd('HEAT:1')">🔥 Heat: ON</button>
       <button id="heatOffBtn" class="hbtn" onclick="sendCmd('HEAT:0')">❄️ Heat: OFF</button>
     </div>
+
+    <!-- AUTO vs MANUAL HEAT SOURCE TOGGLE -->
+    <div class="hrow" style="width:100%;">
+      <button id="autoFuelBtn" class="hbtn cyan" onclick="setAutoFuel()">🤖 Auto (Shore/Off-Grid)</button>
+      <button id="manFuelBtn" class="hbtn" onclick="openManualFuel()">🖐️ Manual Pick</button>
+    </div>
+    <div id="manualFuelRow" class="f3row" style="display:none;">
+      <button id="fElecBtn" class="fbtn" onclick="sendCmd('FUEL:ELEC')">⚡ Electric</button>
+      <button id="fPropBtn" class="fbtn" onclick="sendCmd('FUEL:PROP')">🔥 Propane</button>
+      <button id="fBothBtn" class="fbtn" onclick="sendCmd('FUEL:BOTH')">⚡+🔥 Both</button>
+    </div>
+  </div>
+</div>
+
+<!-- DREO ELECTRIC HEATER IR REMOTE -->
+<div class="card">
+  <div class="sec-hdr">
+    <span class="sec-title">DREO ELECTRIC HEATER (IR)</span>
+    <span id="dreoStateLbl" class="sec-sub">STANDBY</span>
+  </div>
+  <div class="dreo-grid">
+    <button id="dreoPwrBtn" class="dbtn" onclick="sendCmd('DREO:PWR')">⚡ Power</button>
+    <button class="dbtn" onclick="sendCmd('DREO:MODE')">🔥 Mode</button>
+    <button class="dbtn" onclick="sendCmd('DREO:OSC')">🌀 Oscillate</button>
+    <button class="dbtn" onclick="sendCmd('DREO:UP')">➕ Temp +</button>
+    <button class="dbtn" onclick="sendCmd('DREO:DN')">➖ Temp −</button>
+    <button class="dbtn" onclick="sendCmd('DREO:TMR')">⏱️ Timer</button>
   </div>
 </div>
 
@@ -275,7 +311,8 @@ const OTA_UUID = '8ec90001-f315-4f60-9fb8-838830daea50';
 const BRG_UUID = '8ec90002-f315-4f60-9fb8-838830daea50';
 
 let offGrid = false, bleDev = null, bleBrg = null, bleOta = null;
-let curSet = 66, curIn = null, heatOn = false, furnOn = false, tmrOn = true;
+let curSet = 66, curIn = null, heatOn = false, furnOn = false, dreoOn = false, tmrOn = true;
+let fuelMode = 'AUTO', shoreActive = false;
 
 function toast(m) {
   const t = document.getElementById('toast');
@@ -312,10 +349,29 @@ function drawDial() {
   svg.innerHTML = html;
   document.getElementById('dialSet').textContent = curSet + '°';
   document.getElementById('dialCur').textContent = (curIn !== null && !isNaN(curIn)) ? (Math.round(curIn) + '°') : '--°';
-  document.getElementById('dialMode').textContent = furnOn ? 'FURNACE RUNNING' : (heatOn ? 'HEAT ON • IDLE' : 'FURNACE IDLE');
+
+  let modeTxt = 'HEAT OFF';
+  if (heatOn) {
+    if (furnOn && dreoOn) modeTxt = 'BOTH RUNNING';
+    else if (dreoOn)      modeTxt = 'ELECTRIC RUNNING';
+    else if (furnOn)      modeTxt = 'PROPANE RUNNING';
+    else                  modeTxt = 'IDLE • ' + fuelMode;
+  }
+  document.getElementById('dialMode').textContent = modeTxt;
   document.getElementById('nestFace').classList.toggle('heating', heatOn);
   document.getElementById('heatOnBtn').classList.toggle('on', heatOn);
   document.getElementById('heatOffBtn').classList.toggle('on', !heatOn);
+
+  const isAuto = (fuelMode === 'AUTO');
+  document.getElementById('autoFuelBtn').classList.toggle('cyan', isAuto);
+  document.getElementById('manFuelBtn').classList.toggle('cyan', !isAuto);
+  document.getElementById('manualFuelRow').style.display = isAuto ? 'none' : 'grid';
+  document.getElementById('fElecBtn').classList.toggle('act', fuelMode === 'ELEC');
+  document.getElementById('fPropBtn').classList.toggle('act', fuelMode === 'PROP');
+  document.getElementById('fBothBtn').classList.toggle('act', fuelMode === 'BOTH');
+
+  document.getElementById('dreoPwrBtn').classList.toggle('pwr-on', dreoOn);
+  document.getElementById('dreoStateLbl').textContent = dreoOn ? 'HEATING ON' : 'STANDBY';
 }
 
 function setupTouch() {
@@ -340,6 +396,22 @@ function setupTouch() {
 function adjTemp(d) { curSet = Math.min(80, Math.max(40, curSet + d)); drawDial(); sendCmd('TEMP:' + curSet); }
 function setTempDirect(t) { curSet = t; drawDial(); sendCmd('TEMP:' + curSet); }
 function toggleTimer() { sendCmd('TIMER:' + (tmrOn ? '0' : '1')); }
+
+function setAutoFuel() {
+  fuelMode = 'AUTO';
+  drawDial();
+  sendCmd('FUEL:AUTO');
+}
+
+function openManualFuel() {
+  document.getElementById('manualFuelRow').style.display = 'grid';
+  document.getElementById('autoFuelBtn').classList.remove('cyan');
+  document.getElementById('manFuelBtn').classList.add('cyan');
+  if (fuelMode === 'AUTO') {
+    const pick = shoreActive ? 'ELEC' : 'PROP';
+    sendCmd('FUEL:' + pick);
+  }
+}
 
 async function setGridMode(ble) {
   offGrid = ble;
@@ -418,6 +490,8 @@ function parseStatus(s, isOnline = true) {
   const mHeat = s.match(/Heat:\s*(ON|OFF)/);
   const mSet = s.match(/Set:\s*(\d+)/);
   const mFurn = s.match(/Furn:\s*(ON|OFF)/);
+  const mDreo = s.match(/Dreo:\s*(ON|OFF)/);
+  const mFuel = s.match(/Fuel:\s*(AUTO|ELEC|PROP|BOTH)/);
   const mR = s.match(/R:\s*([01]{4})/);
   const mD = s.match(/D:\s*([01]{4})/);
   const mTmr = s.match(/Tmr:\s*(ON|OFF)/);
@@ -426,8 +500,9 @@ function parseStatus(s, isOnline = true) {
   const mMode = s.match(/Mode:\s*(\d)/);
 
   const pTxt = mPwr ? mPwr[1].trim() : '--V';
-  setConn(isOnline, pTxt + (pTxt.includes('V') ? ' OK' : ''));
   const vNum = parseFloat(pTxt);
+  shoreActive = (!isNaN(vNum) && vNum >= 13.0) || (pTxt === 'USB PWR');
+  setConn(isOnline, pTxt + (shoreActive ? ' SHORE' : (pTxt.includes('V') ? ' BAT' : '')));
   if (!isNaN(vNum)) {
     const vp = Math.min(100, Math.max(5, Math.round(((vNum - 11.4) / 1.6) * 100)));
     document.getElementById('vBarFill').style.width = vp + '%';
@@ -452,6 +527,8 @@ function parseStatus(s, isOnline = true) {
   if (mSet) curSet = parseInt(mSet[1]);
   if (mHeat) heatOn = (mHeat[1] === 'ON');
   if (mFurn) furnOn = (mFurn[1] === 'ON');
+  if (mDreo) dreoOn = (mDreo[1] === 'ON');
+  if (mFuel) fuelMode = mFuel[1];
   if (mTmr) {
     tmrOn = (mTmr[1] === 'ON');
     document.getElementById('tmrSw').classList.toggle('on', tmrOn);

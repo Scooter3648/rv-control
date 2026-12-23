@@ -310,7 +310,7 @@ const SVC_UUID = 0xFE59;
 const OTA_UUID = '8ec90001-f315-4f60-9fb8-838830daea50';
 const BRG_UUID = '8ec90002-f315-4f60-9fb8-838830daea50';
 
-let offGrid = false, bleDev = null, bleBrg = null, bleOta = null;
+let offGrid = false, bleDev = null, bleBrg = null, bleOta = null, sseCtrl = null;
 let curSet = 66, curIn = null, heatOn = false, furnOn = false, dreoOn = false, tmrOn = true;
 let fuelMode = 'AUTO', shoreActive = false;
 
@@ -418,6 +418,7 @@ async function setGridMode(ble) {
   document.getElementById('cellTab').classList.toggle('act', !ble);
   document.getElementById('bleTab').classList.toggle('act', ble);
   if (ble) {
+    if (sseCtrl) sseCtrl.abort();
     try { await ensureBle(); await sendCmd('GETSTAT'); toast('Connected Off-Grid (BLE)'); }
     catch (e) { offGrid = false; document.getElementById('cellTab').classList.add('act'); document.getElementById('bleTab').classList.remove('act'); toast('BLE Error: ' + e.message); }
   } else fetchStatus();
@@ -447,6 +448,41 @@ function setConn(ok, txt) {
   el.className = ok ? 'status-line' : 'status-line off';
 }
 
+function startEventStream() {
+  const dev = localStorage.getItem('rv_dev'), tok = localStorage.getItem('rv_tok');
+  if (!dev || !tok || offGrid) return;
+  if (sseCtrl) sseCtrl.abort();
+  sseCtrl = new AbortController();
+
+  fetch(API_BASE + encodeURIComponent(dev) + '/events/rv_door_alert', {
+    headers: { 'Authorization': 'Bearer ' + tok },
+    signal: sseCtrl.signal
+  }).then(async res => {
+    if (!res.ok || !res.body) return;
+    const reader = res.body.getReader();
+    const dec = new TextDecoder();
+    let buf = '';
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      const lines = buf.split('\n');
+      buf = lines.pop();
+      for (const line of lines) {
+        if (line.startsWith('data:')) {
+          try {
+            const ev = JSON.parse(line.slice(5).trim());
+            if (ev && typeof ev.data === 'string' && ev.data.includes('In:')) {
+              parseStatus(ev.data, true);
+              document.getElementById('updLbl').textContent = 'Live • ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+            }
+          } catch (e) {}
+        }
+      }
+    }
+  }).catch(() => {});
+}
+
 async function sendCmd(cmd) {
   if (offGrid) {
     try { await ensureBle(); await bleBrg.writeValue(new TextEncoder().encode(cmd)); toast('BLE ✓ ' + cmd); }
@@ -465,8 +501,11 @@ async function sendCmd(cmd) {
       body: 'arg=' + encodeURIComponent(cmd)
     });
     const j = await r.json();
-    if (j.return_value !== undefined) { toast('✓ ' + cmd); setTimeout(fetchStatus, 650); }
-    else toast('Error: ' + (j.error || 'Failed'));
+    if (j.return_value !== undefined) {
+      setConn(true, 'Connected');
+      toast('✓ ' + cmd);
+      setTimeout(fetchStatus, 650);
+    } else toast('Error: ' + (j.error || 'Failed'));
   } catch (e) { toast('Offline — switch to Off-Grid (BLE)'); }
 }
 
@@ -474,6 +513,8 @@ async function fetchStatus() {
   if (offGrid) { await sendCmd('GETSTAT'); return; }
   const dev = localStorage.getItem('rv_dev'), tok = localStorage.getItem('rv_tok');
   if (!dev || !tok) { setConn(false, 'No Token'); return; }
+
+  // 1. Try direct rv_status variable lookup first
   try {
     const r = await fetch(API_BASE + encodeURIComponent(dev) + '/rv_status', {
       headers: { 'Authorization': 'Bearer ' + tok }
@@ -481,10 +522,28 @@ async function fetchStatus() {
     const j = await r.json();
     if (j && typeof j.result === 'string' && j.result.length > 0) {
       parseStatus(j.result, true);
-      const now = new Date();
-      document.getElementById('updLbl').textContent = 'Updated ' + now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      document.getElementById('updLbl').textContent = 'Updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      return;
+    }
+  } catch (e) {}
+
+  // 2. Self-healing fallback: trigger STATUS via rv_cmd POST + live event stream
+  try {
+    if (!sseCtrl) startEventStream();
+    const r2 = await fetch(API_BASE + encodeURIComponent(dev) + '/rv_cmd', {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Bearer ' + tok,
+        'Content-Type': 'application/x-www-form-urlencoded'
+      },
+      body: 'arg=STATUS'
+    });
+    const j2 = await r2.json();
+    if (j2 && j2.return_value !== undefined) {
+      setConn(true, 'Connected');
+      document.getElementById('updLbl').textContent = 'Synced ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
     } else {
-      setConn(false, (j && j.error) ? j.error : 'Offline');
+      setConn(false, (j2 && j2.error) ? j2.error : 'Offline');
     }
   } catch (e) {
     setConn(false, 'Network Error');
@@ -585,7 +644,7 @@ function saveCreds() {
   localStorage.setItem('rv_tok', document.getElementById('tokInp').value.trim());
   const np = document.getElementById('newPinInp').value.trim();
   if (np) localStorage.setItem('rv_pin', np);
-  toast('Saved!'); closePinModal(); fetchStatus();
+  toast('Saved!'); closePinModal(); startEventStream(); fetchStatus();
 }
 function applyNames() {
   const def = ['Awning LED', 'Water Pump', 'Tank Heater', 'Porch Light'];
@@ -621,6 +680,7 @@ window.onload = () => {
   applyNames(); drawDial(); setupTouch();
   document.getElementById('devInp').value = localStorage.getItem('rv_dev') || '';
   document.getElementById('tokInp').value = localStorage.getItem('rv_tok') || '';
+  startEventStream();
   fetchStatus();
   setInterval(fetchStatus, 15000);
 };

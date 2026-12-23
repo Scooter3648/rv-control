@@ -458,8 +458,11 @@ async function sendCmd(cmd) {
   try {
     const r = await fetch(API_BASE + encodeURIComponent(dev) + '/rv_cmd', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: 'access_token=' + encodeURIComponent(tok) + '&arg=' + encodeURIComponent(cmd)
+      headers: {
+        'Authorization': 'Bearer ' + tok,
+        'Content-Type': 'application/x-www-form-urlencoded'
+      },
+      body: 'arg=' + encodeURIComponent(cmd)
     });
     const j = await r.json();
     if (j.return_value !== undefined) { toast('✓ ' + cmd); setTimeout(fetchStatus, 650); }
@@ -472,8 +475,9 @@ async function fetchStatus() {
   const dev = localStorage.getItem('rv_dev'), tok = localStorage.getItem('rv_tok');
   if (!dev || !tok) { setConn(false, 'No Token'); return; }
   try {
-    const url = API_BASE + encodeURIComponent(dev) + '/rv_status?access_token=' + encodeURIComponent(tok) + '&_=' + Date.now();
-    const r = await fetch(url);
+    const r = await fetch(API_BASE + encodeURIComponent(dev) + '/rv_status', {
+      headers: { 'Authorization': 'Bearer ' + tok }
+    });
     const j = await r.json();
     if (j && typeof j.result === 'string' && j.result.length > 0) {
       parseStatus(j.result, true);

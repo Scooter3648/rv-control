@@ -4,318 +4,490 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#0b0f17">
-<title>2025 Keystone Passport — RV Command Center</title>
+<title>2025 Keystone Classic Passport</title>
 <style>
-:root{--bg:#0b0f17;--card:#131924;--card2:#18202e;--bdr:rgba(148,163,184,.15);--txt:#f8fafc;--sub:#94a3b8;--cyan:#14b8a6;--org:#f97316;--grn:#22c55e;--red:#ef4444;}
+:root{
+  --bg:#0b0f17;--card:#131924;--card2:#1a2232;--bdr:rgba(148,163,184,.16);
+  --txt:#f8fafc;--sub:#94a3b8;--sky:#bae6fd;--skyTxt:#0f172a;
+  --cyan:#14b8a6;--blue:#38bdf8;--org:#f97316;--grn:#22c55e;--red:#ef4444;
+}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent;}
-body{background:var(--bg);color:var(--txt);min-height:100vh;padding:14px 14px 48px;max-width:480px;margin:0 auto;}
-.hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;}
-.hdr h1{font-size:17px;font-weight:800;letter-spacing:.4px;line-height:1.2;text-transform:uppercase;}
-.status-line{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--grn);margin-top:5px;}
-.status-line.off{color:#f87171;}
-.vbar{height:4px;width:135px;background:#1e293b;border-radius:99px;overflow:hidden;margin-top:5px;}
-.vbar-fill{height:100%;background:var(--grn);width:85%;transition:width .4s;}
-.top-btns{display:flex;gap:8px;flex-shrink:0;}
-.tpill{background:var(--card2);border:1px solid var(--bdr);color:var(--txt);padding:7px 12px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;}
-.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--bdr);border-radius:99px;padding:3px;margin-top:10px;}
-.seg button{padding:9px;border:none;border-radius:99px;background:transparent;color:var(--sub);font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;}
-.seg button.act{background:var(--org);color:#fff;}
-.upd{font-size:11px;color:var(--sub);margin:8px 2px 12px;}
+body{background:var(--bg);color:var(--txt);min-height:100vh;padding:14px 14px 42px;max-width:480px;margin:0 auto;}
+
+/* HEADER */
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;}
+.hdr h1{font-size:17px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;}
+.gear-btn{background:var(--card2);border:1px solid var(--bdr);color:var(--txt);width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.stat-strip{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:700;margin-bottom:12px;background:var(--card);border:1px solid var(--bdr);padding:8px 12px;border-radius:14px;}
+.dot-on{color:var(--grn);border:1px solid rgba(34,197,94,.4);background:rgba(34,197,94,.12);padding:2px 9px;border-radius:99px;}
+.dot-off{color:var(--red);border:1px solid rgba(239,68,68,.4);background:rgba(239,68,68,.12);padding:2px 9px;border-radius:99px;}
+
+/* TOP MENU TABS */
+.menu-tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--bdr);border-radius:99px;padding:4px;margin-bottom:12px;}
+.menu-tabs button{padding:10px;border:none;border-radius:99px;background:transparent;color:var(--sub);font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;}
+.menu-tabs button.act{background:var(--sky);color:var(--skyTxt);}
+
 .card{background:var(--card);border:1px solid var(--bdr);border-radius:20px;padding:15px;margin-bottom:12px;}
-.sec-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
-.sec-title{font-size:11px;font-weight:700;letter-spacing:.9px;color:var(--sub);text-transform:uppercase;}
-.sec-sub{font-size:11px;color:var(--sub);}
-.nest-wrap{display:flex;flex-direction:column;align-items:center;padding:4px 0 8px;}
-.nest-bezel{width:248px;height:248px;border-radius:50%;background:linear-gradient(145deg,#263042,#0d121c);padding:10px;box-shadow:0 14px 34px rgba(0,0,0,.65),inset 0 1px 1px rgba(255,255,255,.14);position:relative;touch-action:none;cursor:grab;}
-.nest-face{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 45%,#1a2232 0%,#0c1018 80%);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;}
-.nest-face.heating{background:radial-gradient(circle at 50% 42%,rgba(249,115,22,.32) 0%,#151b26 66%,#0c1018 100%);box-shadow:inset 0 0 36px rgba(249,115,22,.38);}
+.sec-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;}
+.sec-title{font-size:12px;font-weight:800;letter-spacing:.4px;color:#e2e8f0;}
+.sec-sub{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:99px;background:rgba(56,189,248,.16);color:#7dd3fc;letter-spacing:.5px;}
+.badge{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:99px;background:rgba(20,184,166,.16);color:#5eead4;}
+.badge.warn{background:rgba(249,115,22,.18);color:#fdba74;}
+
+/* MENU 1: HEAT SOURCE & DIAL STAGE */
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;}
+.pill-btn{padding:10px 6px;border-radius:99px;border:1px solid var(--bdr);background:var(--card2);color:var(--txt);font-size:12px;font-weight:700;cursor:pointer;text-align:center;transition:all .2s;}
+.pill-btn.act{background:var(--sky);border-color:var(--sky);color:var(--skyTxt);}
+.pill-btn.grn{background:rgba(34,197,94,.16);border-color:var(--grn);color:#86efac;}
+
+.dial-stage{display:grid;grid-template-columns:76px 1fr 76px;align-items:center;gap:6px;margin:6px 0 14px;}
+.side-pod{background:var(--card2);border:1px solid var(--bdr);border-radius:16px;padding:10px 4px;text-align:center;}
+.side-pod .sp-lbl{font-size:9px;font-weight:800;color:var(--sub);letter-spacing:.5px;text-transform:uppercase;}
+.side-pod .sp-val{font-size:18px;font-weight:800;color:#fff;margin:4px 0;}
+.side-pod .sp-hum{font-size:10.5px;font-weight:700;color:#7dd3fc;}
+
+.nest-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.nest-bezel{
+  width:194px;height:194px;border-radius:50%;
+  background:conic-gradient(from 215deg,#cbd5e1 0deg,#334155 55deg,#94a3b8 120deg,#1e293b 195deg,#cbd5e1 270deg,#334155 325deg,#cbd5e1 360deg);
+  padding:11px;
+  box-shadow:0 16px 36px rgba(0,0,0,.78),inset 0 2px 3px rgba(255,255,255,.55),inset 0 -2px 5px rgba(0,0,0,.8);
+  position:relative;touch-action:none;cursor:grab;
+}
+.nest-face{
+  width:100%;height:100%;border-radius:50%;
+  background:radial-gradient(circle at 50% 45%,#1d2534 0%,#090d14 84%);
+  border:2px solid #06090f;
+  box-shadow:inset 0 6px 18px rgba(0,0,0,.92);
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;
+}
 .nest-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
-.nest-cur{font-size:13px;font-weight:800;color:#fdba74;z-index:2;margin-top:8px;letter-spacing:.3px;}
-.nest-mode{font-size:10px;font-weight:700;letter-spacing:1.2px;color:var(--sub);text-transform:uppercase;z-index:2;margin-top:3px;}
-.nest-target{font-size:56px;font-weight:800;line-height:1.02;letter-spacing:-2px;margin:2px 0 6px;z-index:2;}
-.hum-ring{position:relative;width:46px;height:46px;display:flex;align-items:center;justify-content:center;z-index:2;}
-.hum-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);}
-.hum-txt{font-size:10px;font-weight:800;text-align:center;line-height:1.1;margin-top:4px;}
-.qrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;}
-.qbtn{padding:10px 4px;border-radius:99px;border:1px solid var(--bdr);background:var(--card2);color:var(--txt);font-size:13px;font-weight:700;cursor:pointer;}
-.hrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;}
-.hbtn{padding:12px;border-radius:99px;border:1px solid var(--bdr);background:var(--card2);color:var(--sub);font-size:13px;font-weight:700;cursor:pointer;}
-.hbtn.on{border-color:var(--org);color:#fed7aa;background:rgba(249,115,22,.16);}
-.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
-.tcard{background:var(--card);border:1px solid var(--bdr);border-radius:18px;padding:13px;display:flex;justify-content:space-between;align-items:center;}
-.tcard .tval{font-size:24px;font-weight:800;margin:3px 0;}
-.tcard .toff{font-size:11px;color:var(--sub);}
-.scgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-.scbtn{background:var(--card2);border:1px solid var(--bdr);border-radius:14px;padding:12px;display:flex;align-items:center;gap:10px;color:var(--txt);text-align:left;cursor:pointer;}
-.scbtn strong{display:block;font-size:13px;}
-.scbtn span{font-size:11px;color:var(--sub);}
-.pbar{height:8px;background:#0b0f17;border-radius:99px;overflow:hidden;margin-top:8px;}
-.pbar-fill{height:100%;background:linear-gradient(90deg,#38bdf8,#14b8a6);width:74%;transition:width .4s;}
-.sw{position:relative;width:44px;height:24px;background:#334155;border-radius:99px;cursor:pointer;transition:background .2s;border:none;}
-.sw.on{background:#e2e8f0;}
-.sw::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#0f172a;transition:transform .2s;}
-.sw.on::after{transform:translateX(20px);}
-.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-.rbtn{background:var(--card2);border:1px solid var(--bdr);border-radius:15px;padding:13px 12px;display:flex;align-items:center;gap:10px;color:var(--txt);text-align:left;cursor:pointer;transition:all .2s;}
-.rbtn.on{background:#bae6fd;border-color:#7dd3fc;color:#0f172a;}
-.rbtn strong{display:block;font-size:13px;}
-.rbtn span{font-size:11px;opacity:.75;}
-.drow{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--card2);border:1px solid var(--bdr);border-radius:12px;margin-top:8px;font-size:13px;font-weight:700;}
-.dpill{font-size:11px;padding:3px 9px;border-radius:99px;background:rgba(34,197,94,.16);color:var(--grn);font-weight:800;}
-.dpill.open{background:rgba(239,68,68,.2);color:#fca5a5;}
+.nest-cur{font-size:11px;font-weight:700;color:#94a3b8;z-index:2;margin-top:4px;}
+.nest-mode{font-size:9px;font-weight:800;letter-spacing:1px;color:#38bdf8;text-transform:uppercase;z-index:2;margin-top:2px;margin-bottom:2px;text-align:center;}
+.nest-target{font-size:42px;font-weight:800;line-height:1.05;letter-spacing:-1.5px;margin:1px 0 4px;z-index:2;color:#ffffff;}
+.nest-hum{font-size:10px;font-weight:800;color:#7dd3fc;z-index:2;}
+
+.qrow{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:10px;}
+
+/* DREO & ZIGBEE RELAYS */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.tmr-pill{padding:8px 4px;border-radius:99px;border:1px solid var(--bdr);background:var(--card2);color:var(--sub);font-size:10.5px;font-weight:700;cursor:pointer;text-align:center;}
+.tmr-pill.on{border-color:#38bdf8;color:#e0f2fe;background:rgba(56,189,248,.16);}
+.rbtn{background:var(--card2);border:1px solid var(--bdr);border-radius:14px;padding:12px 10px;color:var(--txt);font-size:12.5px;font-weight:700;cursor:pointer;text-align:center;transition:all .2s;}
+.rbtn.on{background:var(--sky);border-color:var(--sky);color:var(--skyTxt);}
+
+/* BOTTOM SYNC BAR */
+.sync-bar{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center;margin-top:6px;}
+.sync-meta{font-size:11px;color:var(--sub);text-align:center;margin-top:8px;font-weight:600;}
+
+/* EXACT DUAL PROPANE TANKS MATCHING SCREENSHOT */
+.lp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;}
+.lp-col{position:relative;border-radius:18px;padding:12px 8px;transition:all .25s;}
+.lp-col.act{background:radial-gradient(circle at 38% 58%,rgba(249,115,22,.18) 0%,rgba(249,115,22,.05) 55%,transparent 80%);}
+.lp-head{display:flex;align-items:center;gap:6px;margin-bottom:12px;font-size:14px;font-weight:800;color:#f8fafc;}
+.lp-pill{font-size:10px;font-weight:800;padding:3px 9px;border-radius:99px;background:rgba(148,163,184,.14);color:#94a3b8;border:1px solid rgba(148,163,184,.22);letter-spacing:.4px;}
+.lp-col.act .lp-pill{background:rgba(249,115,22,.12);color:#fb923c;border-color:rgba(249,115,22,.6);box-shadow:0 0 10px rgba(249,115,22,.22);}
+.lp-body{display:flex;align-items:center;gap:12px;}
+.lp-svg{width:34px;height:56px;flex-shrink:0;overflow:visible;}
+.lp-col.act .lp-svg{filter:drop-shadow(0 0 6px rgba(249,115,22,.45));}
+.lp-pct{font-size:23px;font-weight:800;color:#ffffff;line-height:1.05;}
+.lp-sub{font-size:11.5px;color:#94a3b8;font-weight:600;margin-top:4px;}
+
+/* DOORS, IR PUCK & SMART PLUG */
+.door-tile{background:var(--card2);border:1px solid var(--bdr);border-radius:14px;padding:11px 12px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;}
+.door-tile.open{background:rgba(249,115,22,.18);border-color:var(--org);color:#fed7aa;}
+.door-st{font-size:10.5px;font-weight:800;color:var(--grn);}
+.door-tile.open .door-st{color:var(--org);}
+
+.plug-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;}
+.pm-box{background:var(--card2);border:1px solid var(--bdr);border-radius:14px;padding:10px 6px;text-align:center;}
+.pm-val{font-size:16px;font-weight:800;color:#fff;}
+.pm-lbl{font-size:9.5px;font-weight:700;color:var(--sub);margin-top:3px;text-transform:uppercase;}
+
+.auto-row{display:flex;justify-content:space-between;align-items:center;padding:9px 11px;background:var(--card2);border:1px solid var(--bdr);border-radius:12px;margin-top:8px;font-size:12px;font-weight:700;}
+.auto-row span{font-size:10.5px;color:var(--sub);display:block;font-weight:600;}
+.sw{position:relative;width:42px;height:23px;background:#334155;border-radius:99px;cursor:pointer;transition:background .2s;border:none;flex-shrink:0;}
+.sw.on{background:var(--sky);}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#0f172a;transition:transform .2s;}
+.sw.on::after{transform:translateX(19px);}
+
+/* MODAL & TOAST */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:90;}
 .modal.open{display:flex;}
 .mbox{background:var(--card);border:1px solid var(--bdr);border-radius:20px;padding:16px;width:100%;max-width:420px;max-height:88vh;overflow-y:auto;}
 .inp{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--bdr);background:#0b0f17;color:#fff;font-size:14px;margin-top:6px;}
 .lbl{font-size:11px;color:var(--sub);margin-top:10px;display:block;font-weight:700;text-transform:uppercase;}
 .mbtn{width:100%;padding:12px;border-radius:12px;border:1px solid var(--bdr);background:var(--card2);color:#fff;font-size:13px;font-weight:700;cursor:pointer;margin-top:10px;}
-.mbtn.org{background:var(--org);border-color:var(--org);}
+.mbtn.act{background:var(--sky);border-color:var(--sky);color:var(--skyTxt);}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1e293b;border:1px solid var(--bdr);color:#fff;padding:9px 16px;border-radius:99px;font-size:12px;font-weight:600;z-index:99;display:none;max-width:92vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.6);}
 </style>
 </head>
 <body>
 <div id="toast" class="toast"></div>
 
+<!-- HEADER -->
 <div class="hdr">
-  <div>
-    <h1>2025 KEYSTONE<br>PASSPORT</h1>
-    <div id="connLine" class="status-line off">● Offline • --V</div>
-    <div class="vbar"><div id="vBarFill" class="vbar-fill"></div></div>
+  <h1>2025 KEYSTONE CLASSIC PASSPORT</h1>
+  <button class="gear-btn" onclick="openModal()">⚙</button>
+</div>
+<div class="stat-strip">
+  <span id="connDot" class="dot-on">Online</span>
+  <span id="houseBat">🔋 House 12.8V OK</span>
+  <span id="boronBat">⚡ Boron 88% 4.02V</span>
+</div>
+
+<!-- MENU TABS -->
+<div class="menu-tabs">
+  <button id="tab1Btn" class="act" onclick="switchMenu(1)">Thermostat</button>
+  <button id="tab2Btn" class="act" style="background:transparent;color:var(--sub);" onclick="switchMenu(2)">RV Controls</button>
+</div>
+
+<!-- MENU 1: THERMOSTAT -->
+<div id="menu1">
+  <div class="card">
+    <div class="sec-hdr">
+      <span class="sec-title">Heat Source</span>
+      <span id="fuelLbl" class="sec-sub">ELECTRIC</span>
+    </div>
+    <div class="seg3">
+      <button id="fElecBtn" class="pill-btn act" onclick="sendCmd('FUEL:ELEC')">Electric</button>
+      <button id="fPropBtn" class="pill-btn" onclick="sendCmd('FUEL:PROP')">Propane</button>
+      <button id="fAutoBtn" class="pill-btn" onclick="sendCmd('FUEL:AUTO')">Auto</button>
+    </div>
+
+    <div class="dial-stage">
+      <div class="side-pod">
+        <div class="sp-lbl">INSIDE RV</div>
+        <div id="inTempVal" class="sp-val">52°F</div>
+        <div id="inHumVal" class="sp-hum">💧 48%</div>
+      </div>
+
+      <div class="nest-wrap">
+        <div id="nestBezel" class="nest-bezel">
+          <div id="nestFace" class="nest-face">
+            <svg id="nestSvg" class="nest-svg" viewBox="0 0 172 172"></svg>
+            <div id="dialCur" class="nest-cur">52°</div>
+            <div id="dialMode" class="nest-mode">READY</div>
+            <div id="dialSet" class="nest-target">50°</div>
+            <div id="dialHumVal" class="nest-hum">💧 48%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-pod">
+        <div class="sp-lbl">OUTSIDE</div>
+        <div id="outTempVal" class="sp-val">46°F</div>
+        <div id="outHumVal" class="sp-hum">💧 62%</div>
+      </div>
+    </div>
+
+    <div class="qrow">
+      <button class="pill-btn" onclick="adjTemp(-1)">- 1°</button>
+      <button id="p34Btn" class="pill-btn" onclick="setTempDirect(34)">34°</button>
+      <button id="p66Btn" class="pill-btn" onclick="setTempDirect(66)">66°</button>
+      <button class="pill-btn" onclick="adjTemp(1)">+ 1°</button>
+    </div>
+
+    <div class="seg3" style="margin-bottom:0;">
+      <button id="m0Btn" class="pill-btn grn" onclick="sendCmd('M:0')">Disarmed</button>
+      <button id="m1Btn" class="pill-btn" onclick="sendCmd('M:1')">Home</button>
+      <button id="m2Btn" class="pill-btn" onclick="sendCmd('M:2')">Away</button>
+    </div>
   </div>
-  <div class="top-btns">
-    <button class="tpill" onclick="fetchStatus()">↻ Sync</button>
-    <button class="tpill" onclick="openPinModal()">⚙ PIN</button>
+
+  <!-- DREO ELECTRIC HEATER (IR) -->
+  <div class="card">
+    <div class="sec-hdr">
+      <span class="sec-title">Dreo Electric Heater (IR)</span>
+      <span id="dreoLbl" class="badge">STANDBY</span>
+    </div>
+    <div class="grid3">
+      <button id="dreoPwrBtn" class="pill-btn" onclick="sendCmd('DREO:PWR')">⚡ Power</button>
+      <button class="pill-btn" onclick="sendCmd('DREO:MODE')">🔥 Mode</button>
+      <button class="pill-btn" onclick="sendCmd('DREO:OSC')">🌀 Oscillate</button>
+      <button class="pill-btn" onclick="sendCmd('DREO:UP')">+ Temp +</button>
+      <button class="pill-btn" onclick="sendCmd('DREO:DN')">- Temp -</button>
+      <button class="pill-btn" onclick="sendCmd('DREO:TMR')">⏱ Timer</button>
+    </div>
+  </div>
+
+  <!-- 12V ZIGBEE RELAYS -->
+  <div class="card">
+    <div class="sec-hdr">
+      <span class="sec-title">12V Zigbee Relays</span>
+      <span class="badge">4 CHANNELS</span>
+    </div>
+    <div class="grid3" style="margin-bottom:9px;">
+      <button id="tStepBtn" class="tmr-pill on" onclick="sendCmd('TMR:R1:5')">⏱ Step 5m: ON</button>
+      <button id="tAwnBtn" class="tmr-pill on" onclick="sendCmd('TMR:R3:5')">⏱ Awning 5m: ON</button>
+      <button id="tCapBtn" class="tmr-pill on" onclick="sendCmd('TMR:R2:5')">⏱ Cap 5m: ON</button>
+    </div>
+    <div class="grid2">
+      <button id="r1Btn" class="rbtn" onclick="sendCmd('R1:T')">Step Lights</button>
+      <button id="r2Btn" class="rbtn" onclick="sendCmd('R2:T')">Front Cap LEDs</button>
+      <button id="r3Btn" class="rbtn" onclick="sendCmd('R3:T')">Awning Lights</button>
+      <button id="r4Btn" class="rbtn" onclick="sendCmd('R4:T')">Rear Backup Cam</button>
+    </div>
   </div>
 </div>
 
-<div class="seg">
-  <button id="cellTab" class="act" onclick="setGridMode(false)">On-Grid (Cell)</button>
-  <button id="bleTab" onclick="setGridMode(true)">Off-Grid (BLE)</button>
-</div>
-<div id="updLbl" class="upd">Waiting for sync...</div>
-
-<!-- NEST DIAL CARD -->
-<div class="card">
-  <div class="nest-wrap">
-    <div id="nestBezel" class="nest-bezel">
-      <div id="nestFace" class="nest-face">
-        <svg id="nestSvg" class="nest-svg" viewBox="0 0 228 228"></svg>
-        <div id="dialCur" class="nest-cur">--°</div>
-        <div id="dialMode" class="nest-mode">FURNACE IDLE</div>
-        <div id="dialSet" class="nest-target">66°</div>
-        <div class="hum-ring">
-          <svg viewBox="0 0 36 36">
-            <circle cx="18" cy="18" r="15" fill="none" stroke="rgba(148,163,184,.2)" stroke-width="3"/>
-            <circle id="dialHumArc" cx="18" cy="18" r="15" fill="none" stroke="#14b8a6" stroke-width="3" stroke-dasharray="94.2" stroke-dashoffset="48" stroke-linecap="round"/>
+<!-- MENU 2: RV CONTROLS -->
+<div id="menu2" style="display:none;">
+  <!-- DUAL PROPANE TANKS (EXACT CYLINDER GRAPHIC MATCH) -->
+  <div class="card">
+    <div class="sec-hdr" style="align-items:flex-start;">
+      <span class="sec-title" style="font-size:13px;line-height:1.35;color:#cbd5e1;">Dual Propane<br>Tanks</span>
+      <span id="autoChgLbl" style="font-size:13px;font-weight:800;color:#fb923c;text-align:right;line-height:1.35;">Auto-Changeover:<br>Tank 1</span>
+    </div>
+    <div class="lp-grid">
+      <!-- TANK 1 -->
+      <div id="lpCol1" class="lp-col act">
+        <div class="lp-head"><span>Tank 1</span><span id="t1State" class="lp-pill">ACTIVE</span></div>
+        <div class="lp-body">
+          <svg class="lp-svg" viewBox="0 0 36 60">
+            <path id="t1Collar" d="M12 8 V4 Q12 2 14 2 H22 Q24 2 24 4 V8" fill="none" stroke="#f97316" stroke-width="2.2"/>
+            <rect id="t1Valve" x="15" y="5" width="6" height="3" rx="1" fill="#f97316"/>
+            <rect id="t1Shell" x="4" y="9" width="28" height="46" rx="9" fill="#0b0f17" stroke="#f97316" stroke-width="2.2"/>
+            <path id="t1Foot" d="M9 55 V58 H27 V55" fill="none" stroke="#f97316" stroke-width="2"/>
+            <clipPath id="clipT1"><rect x="7" y="12" width="22" height="40" rx="6"/></clipPath>
+            <rect id="t1Bar" x="8" y="21" width="20" height="31" rx="4" fill="#f97316" clip-path="url(#clipT1)"/>
           </svg>
-          <div class="hum-txt"><span style="color:#38bdf8;font-size:8px;">💧</span><br><span id="dialHumVal">--%</span></div>
+          <div>
+            <div id="t1Pct" class="lp-pct">78%</div>
+            <div id="t1Sub" class="lp-sub">Auto-draw</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TANK 2 -->
+      <div id="lpCol2" class="lp-col">
+        <div class="lp-head"><span>Tank 2</span><span id="t2State" class="lp-pill">STANDBY</span></div>
+        <div class="lp-body">
+          <svg class="lp-svg" viewBox="0 0 36 60">
+            <path id="t2Collar" d="M12 8 V4 Q12 2 14 2 H22 Q24 2 24 4 V8" fill="none" stroke="#64748b" stroke-width="2.2"/>
+            <rect id="t2Valve" x="15" y="5" width="6" height="3" rx="1" fill="#64748b"/>
+            <rect id="t2Shell" x="4" y="9" width="28" height="46" rx="9" fill="#0b0f17" stroke="#64748b" stroke-width="2.2"/>
+            <path id="t2Foot" d="M9 55 V58 H27 V55" fill="none" stroke="#64748b" stroke-width="2"/>
+            <clipPath id="clipT2"><rect x="7" y="12" width="22" height="40" rx="6"/></clipPath>
+            <rect id="t2Bar" x="8" y="35" width="20" height="17" rx="4" fill="#38bdf8" clip-path="url(#clipT2)"/>
+          </svg>
+          <div>
+            <div id="t2Pct" class="lp-pct">42%</div>
+            <div id="t2Sub" class="lp-sub">Reserve</div>
+          </div>
         </div>
       </div>
     </div>
-    <div class="qrow" style="width:100%;">
-      <button class="qbtn" onclick="adjTemp(-1)">- 1°</button>
-      <button class="qbtn" onclick="adjTemp(1)">+ 1°</button>
-      <button class="qbtn" onclick="setTempDirect(34)">34°</button>
-      <button class="qbtn" onclick="setTempDirect(66)">66°</button>
+  </div>
+
+  <!-- ZIGBEE DOOR SENSORS -->
+  <div class="card">
+    <div class="sec-hdr">
+      <span class="sec-title">Zigbee Door Sensors</span>
+      <span id="doorHdrLbl" class="badge">All Secure</span>
     </div>
-    <div class="hrow" style="width:100%;">
-      <button id="heatOnBtn" class="hbtn" onclick="sendCmd('HEAT:1')">🔥 Heat: ON</button>
-      <button id="heatOffBtn" class="hbtn" onclick="sendCmd('HEAT:0')">❄️ Heat: OFF</button>
+    <div class="grid2">
+      <div id="d1Tile" class="door-tile"><span>Main Entry</span><span id="d1St" class="door-st">CLOSED</span></div>
+      <div id="d2Tile" class="door-tile"><span>Pass-Thru R</span><span id="d2St" class="door-st">CLOSED</span></div>
+      <div id="d3Tile" class="door-tile"><span>Pass-Thru L</span><span id="d3St" class="door-st">CLOSED</span></div>
+      <div id="d4Tile" class="door-tile"><span>Rear Storage</span><span id="d4St" class="door-st">CLOSED</span></div>
+    </div>
+  </div>
+
+  <!-- SEEED IR MATE PUCK + MULTI-DEVICE MACRO TOOLS -->
+  <div class="card">
+    <div class="sec-hdr">
+      <span class="sec-title">Seeed IR Mate Puck</span>
+      <span id="irStatusBadge" class="badge">READY</span>
+    </div>
+    <div class="grid2" style="margin-bottom:8px;">
+      <button class="pill-btn" onclick="sendCmd('IR:LEARN')">Learn IR Code</button>
+      <button class="pill-btn" onclick="sendCmd('IR:PING')">Ping Puck</button>
+      <button class="pill-btn" onclick="sendCmd('IR:CUST1')">Custom IR 1</button>
+      <button class="pill-btn" onclick="sendCmd('IR:CUST2')">Custom IR 2</button>
+    </div>
+    <div class="sec-hdr" style="margin-top:10px;margin-bottom:6px;">
+      <span class="sec-title" style="font-size:10.5px;">Multi-Device RV IR Tools</span>
+      <span class="sec-sub">360° Blaster</span>
+    </div>
+    <div class="grid3">
+      <button class="pill-btn" onclick="sendCmd('IR:TV')">📺 TV / Audio</button>
+      <button class="pill-btn" onclick="sendCmd('IR:AC')">❄️ Roof A/C</button>
+      <button class="pill-btn act" onclick="sendCmd('IR:ALLOFF')">🌙 All Off</button>
+    </div>
+  </div>
+
+  <!-- THIRDREALITY ZIGBEE SMART PLUG + GEN3 AUTOMATION TOOLS -->
+  <div class="card">
+    <div class="sec-hdr">
+      <span class="sec-title">ThirdReality Zigbee Smart Plug</span>
+      <span id="plugStateBadge" class="badge warn">OFF • 15A SAFE</span>
+    </div>
+    <div class="plug-metrics">
+      <div class="pm-box">
+        <div id="plugWatts" class="pm-val">0 W</div>
+        <div class="pm-lbl">Heater Load</div>
+      </div>
+      <div class="pm-box">
+        <div id="plugVolts" class="pm-val">120.4 V</div>
+        <div class="pm-lbl">AC Shore</div>
+      </div>
+      <div class="pm-box">
+        <div id="plugAmps" class="pm-val">0.0 A</div>
+        <div class="pm-lbl">Current</div>
+      </div>
+    </div>
+
+    <div class="grid3">
+      <button id="plugOnBtn" class="pill-btn" onclick="sendCmd('PLUG:1')">🔌 Plug ON</button>
+      <button id="plugOffBtn" class="pill-btn" onclick="sendCmd('PLUG:0')">🛑 Plug OFF</button>
+      <button id="plugSafeBtn" class="pill-btn act" onclick="sendCmd('PLUG:SAFE:T')">🛡 Fail-Safe: ON</button>
+    </div>
+
+    <div class="auto-row">
+      <div>
+        Dreo Wattage Verify & Auto-Retry
+        <span>Confirms &gt;500W draw after IR blast; retries once if 0W</span>
+      </div>
+      <button id="swDreoVerify" class="sw on" onclick="togglePlugRule('PLUG:VERIFY:T', this)"></button>
+    </div>
+    <div class="auto-row">
+      <div>
+        Pedestal Surge / Low-Volt Cutoff
+        <span>Auto-cuts plug outside 105V–132V shore power</span>
+      </div>
+      <button id="swVoltGuard" class="sw on" onclick="togglePlugRule('PLUG:VGUARD:T', this)"></button>
+    </div>
+    <div class="auto-row">
+      <div>
+        13.5A Breaker-Trip Guard
+        <span>Cuts load if draw exceeds 13.5A for &gt;5 seconds</span>
+      </div>
+      <button id="swAmpGuard" class="sw on" onclick="togglePlugRule('PLUG:AGUARD:T', this)"></button>
+    </div>
+
+    <div class="sec-hdr" style="margin-top:11px;margin-bottom:0;">
+      <span style="font-size:10.5px;color:var(--sub);font-weight:700;">Gen3 15A Metering • Auto-Cutout Watchdog</span>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span id="plugKwh" style="font-size:12px;font-weight:800;color:#fff;">0.00 kWh</span>
+        <button class="tmr-pill" style="padding:4px 9px;" onclick="sendCmd('PLUG:RESET_KWH')">Reset</button>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- INSIDE & OUTSIDE TEMP + HUMIDITY CARDS -->
-<div class="tgrid">
-  <div class="tcard">
-    <div>
-      <div class="sec-title">INSIDE RV</div>
-      <div id="inTemp" class="tval">--°F</div>
-      <div id="inOff" class="toff">Offset: +0.0</div>
-    </div>
-    <div class="hum-ring" style="width:52px;height:52px;">
-      <svg viewBox="0 0 36 36">
-        <circle cx="18" cy="18" r="15" fill="none" stroke="rgba(148,163,184,.2)" stroke-width="3"/>
-        <circle id="inHumArc" cx="18" cy="18" r="15" fill="none" stroke="#14b8a6" stroke-width="3" stroke-dasharray="94.2" stroke-dashoffset="48" stroke-linecap="round"/>
-      </svg>
-      <div class="hum-txt"><span style="color:#38bdf8;font-size:8px;">💧</span><br><span id="inHumVal">--%</span></div>
-    </div>
-  </div>
-  <div class="tcard">
-    <div>
-      <div class="sec-title">OUTSIDE</div>
-      <div id="outTemp" class="tval">--°F</div>
-      <div id="outOff" class="toff">Offset: +0.0</div>
-    </div>
-    <div class="hum-ring" style="width:52px;height:52px;">
-      <svg viewBox="0 0 36 36">
-        <circle cx="18" cy="18" r="15" fill="none" stroke="rgba(148,163,184,.2)" stroke-width="3"/>
-        <circle id="outHumArc" cx="18" cy="18" r="15" fill="none" stroke="#14b8a6" stroke-width="3" stroke-dasharray="94.2" stroke-dashoffset="36" stroke-linecap="round"/>
-      </svg>
-      <div class="hum-txt"><span style="color:#38bdf8;font-size:8px;">💧</span><br><span id="outHumVal">--%</span></div>
-    </div>
-  </div>
+<!-- BOTTOM SYNC BAR -->
+<div class="sync-bar">
+  <button id="cellBtn" class="pill-btn act" onclick="setGridMode(false)">On-Grid (Cell)</button>
+  <button id="bleBtn" class="pill-btn" onclick="setGridMode(true)">Off-Grid (BLE)</button>
+  <button class="pill-btn" onclick="fetchStatus()">Sync</button>
 </div>
+<div id="syncLbl" class="sync-meta">LAST SYNCED Just now</div>
 
-<!-- SCHEDULE TARGETS -->
-<div class="card">
-  <div class="sec-hdr">
-    <span class="sec-title">SCHEDULE TARGETS</span>
-    <span class="sec-sub">Tap to apply</span>
-  </div>
-  <div class="scgrid">
-    <button class="scbtn" onclick="sendCmd('SCENE:NIGHT')">
-      <span style="font-size:20px;">🌙</span>
-      <div><strong>Night Mode</strong><span>Target: 60°</span></div>
-    </button>
-    <button class="scbtn" onclick="sendCmd('SCENE:MORN')">
-      <span style="font-size:20px;">☀️</span>
-      <div><strong>Morning Mode</strong><span>Target: 68°</span></div>
-    </button>
-  </div>
-</div>
-
-<!-- PROPANE TANK RESERVE -->
-<div class="card">
-  <div class="sec-hdr">
-    <span style="font-size:13px;font-weight:700;">Propane Tank Reserve</span>
-    <span id="propLbl" style="font-size:12px;color:var(--sub);font-weight:700;">100% • ~22.0h runtime</span>
-  </div>
-  <div class="pbar"><div id="propBar" class="pbar-fill" style="width:100%;"></div></div>
-</div>
-
-<!-- ZIGBEE 12V RELAYS -->
-<div class="card">
-  <div class="sec-hdr">
-    <span class="sec-title">ZIGBEE 12V RELAYS</span>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <span style="font-size:12px;font-weight:700;">30m Auto-Off</span>
-      <button id="tmrSw" class="sw on" onclick="toggleTimer()"></button>
-    </div>
-  </div>
-  <div class="rgrid">
-    <button id="r1Btn" class="rbtn" onclick="sendCmd('R1:T')"><span style="font-size:18px;">☀️</span><div><strong id="r1Lbl">Awning LED</strong><span id="r1Sub">OFF</span></div></button>
-    <button id="r2Btn" class="rbtn" onclick="sendCmd('R2:T')"><span style="font-size:18px;">💧</span><div><strong id="r2Lbl">Water Pump</strong><span id="r2Sub">OFF</span></div></button>
-    <button id="r3Btn" class="rbtn" onclick="sendCmd('R3:T')"><span style="font-size:18px;">🌡️</span><div><strong id="r3Lbl">Tank Heater</strong><span id="r3Sub">OFF</span></div></button>
-    <button id="r4Btn" class="rbtn" onclick="sendCmd('R4:T')"><span style="font-size:18px;">💡</span><div><strong id="r4Lbl">Porch Light</strong><span id="r4Sub">OFF</span></div></button>
-  </div>
-</div>
-
-<!-- SECURITY & LIVE DOORS -->
-<div class="card">
-  <div class="sec-hdr">
-    <span class="sec-title">SECURITY & LIVE DOORS</span>
-    <span id="secModeLbl" class="sec-sub">Disarmed</span>
-  </div>
-  <div class="qrow" style="grid-template-columns:repeat(3,1fr);margin-top:0;">
-    <button id="m0Btn" class="qbtn" onclick="sendCmd('M:0')">🔓 Disarm</button>
-    <button id="m1Btn" class="qbtn" onclick="sendCmd('M:1')">🏠 Home</button>
-    <button id="m2Btn" class="qbtn" onclick="sendCmd('M:2')">🛡️ Away</button>
-  </div>
-  <div class="drow"><span id="d1Lbl">🚪 Main Entry Door</span><span id="d1St" class="dpill">CLOSED</span></div>
-  <div class="drow"><span id="d2Lbl">🚪 Driver Storage Bay</span><span id="d2St" class="dpill">CLOSED</span></div>
-  <div class="drow"><span id="d3Lbl">🚪 Pass. Storage Bay</span><span id="d3St" class="dpill">CLOSED</span></div>
-  <div class="drow"><span id="d4Lbl">🚪 Rear Utility Bay</span><span id="d4St" class="dpill">CLOSED</span></div>
-</div>
-
-<!-- PIN SETTINGS MODAL -->
-<div id="pinModal" class="modal">
+<!-- HARDWARE CONNECTION SETTINGS MODAL -->
+<div id="cfgModal" class="modal">
   <div class="mbox">
     <div class="sec-hdr">
-      <span class="sec-title">⚙ SYSTEM SETTINGS</span>
-      <button class="tpill" onclick="closePinModal()">✕ Close</button>
+      <span class="sec-title">Hardware Connection Settings</span>
+      <button class="gear-btn" onclick="closeModal()">✕</button>
     </div>
-    <div id="pinLockBox">
-      <label class="lbl">Enter 4-Digit PIN (Default 1234)</label>
-      <input type="password" inputmode="numeric" id="pinInp" class="inp" placeholder="1234">
-      <button class="mbtn org" onclick="unlockSettings()">Unlock Settings</button>
-    </div>
-    <div id="settingsBody" style="display:none;">
-      <label class="lbl">Particle Boron Device ID</label>
-      <input type="text" id="devInp" class="inp" placeholder="24-char Device ID">
-      <label class="lbl">Particle Access Token</label>
-      <input type="password" id="tokInp" class="inp" placeholder="Access Token">
-      <label class="lbl">New Dashboard PIN</label>
-      <input type="password" inputmode="numeric" id="newPinInp" class="inp" placeholder="1234">
-      <button class="mbtn org" onclick="saveCreds()">💾 Save Credentials</button>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
-        <button class="mbtn" onclick="sendCmd('ZBJOIN')">📡 Pair Zigbee (180s)</button>
-        <button class="mbtn" onclick="startOta()">📲 Flash XIAO (.bin)</button>
-        <button class="mbtn" onclick="sendCmd('TEMP:SWAP')">🔄 Swap In/Out</button>
-        <button class="mbtn" onclick="sendCmd('RESET:PROP')">⛽ Reset Propane</button>
-      </div>
-      <input type="file" id="otaFile" accept=".bin" style="display:none" onchange="uploadOta(this.files[0])">
-      <div id="otaMsg" style="font-size:11px;color:#38bdf8;margin-top:6px;text-align:center;"></div>
-
-      <label class="lbl">Inside / Outside Calibration (°F)</label>
-      <div style="display:grid;grid-template-columns:1fr auto 1fr auto;gap:6px;align-items:center;">
-        <input type="number" step="0.5" id="calIn" class="inp" placeholder="In ±">
-        <button class="tpill" style="margin-top:6px;" onclick="sendCmd('CAL:IN:'+document.getElementById('calIn').value)">Set</button>
-        <input type="number" step="0.5" id="calOut" class="inp" placeholder="Out ±">
-        <button class="tpill" style="margin-top:6px;" onclick="sendCmd('CAL:OUT:'+document.getElementById('calOut').value)">Set</button>
-      </div>
-
-      <label class="lbl">Custom Relay Names (R1–R4)</label>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-        <input type="text" id="r1Name" class="inp" value="Awning LED">
-        <input type="text" id="r2Name" class="inp" value="Water Pump">
-        <input type="text" id="r3Name" class="inp" value="Tank Heater">
-        <input type="text" id="r4Name" class="inp" value="Porch Light">
-      </div>
-      <button class="mbtn" onclick="saveRelayNames()">Save Relay Names</button>
-    </div>
+    <label class="lbl">Particle Boron Device ID</label>
+    <input type="text" id="devInp" class="inp" placeholder="24-char Device ID">
+    <label class="lbl">Particle Access Token</label>
+    <input type="password" id="tokInp" class="inp" placeholder="Access Token">
+    <button class="mbtn act" onclick="saveCreds()">Save Credentials</button>
+    <button class="mbtn" onclick="sendCmd('ZBJOIN')">Permit Zigbee Join</button>
+    <button class="mbtn" onclick="pairBle()">Pair XIAO ESP32-C6 (BLE)</button>
   </div>
 </div>
 
 <script>
 const API_BASE = ['https:', '', 'api.particle.io', 'v1', 'devices', ''].join('/');
 const SVC_UUID = 0xFE59;
-const OTA_UUID = '8ec90001-f315-4f60-9fb8-838830daea50';
 const BRG_UUID = '8ec90002-f315-4f60-9fb8-838830daea50';
 
-let offGrid = false, bleDev = null, bleBrg = null, bleOta = null;
-let curSet = 66, curIn = null, heatOn = false, furnOn = false, tmrOn = true;
+let offGrid = false, bleDev = null, bleBrg = null;
+let curSet = 50, curIn = 52, heatOn = true, fuelMode = 'ELEC', dreoOn = false;
 
-function toast(m) {
+function toast(msg) {
   const t = document.getElementById('toast');
-  t.textContent = m; t.style.display = 'block';
+  t.textContent = msg; t.style.display = 'block';
   clearTimeout(window._tt);
-  window._tt = setTimeout(() => t.style.display = 'none', 2500);
+  window._tt = setTimeout(() => t.style.display = 'none', 2400);
 }
 
-function setArc(id, pct) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const p = isNaN(pct) ? 0 : Math.min(100, Math.max(0, pct));
-  el.style.strokeDashoffset = (94.2 - (p / 100) * 94.2).toFixed(1);
+function switchMenu(m) {
+  document.getElementById('menu1').style.display = m === 1 ? 'block' : 'none';
+  document.getElementById('menu2').style.display = m === 2 ? 'block' : 'none';
+  const b1 = document.getElementById('tab1Btn');
+  const b2 = document.getElementById('tab2Btn');
+  b1.style.background = m === 1 ? 'var(--sky)' : 'transparent';
+  b1.style.color = m === 1 ? 'var(--skyTxt)' : 'var(--sub)';
+  b2.style.background = m === 2 ? 'var(--sky)' : 'transparent';
+  b2.style.color = m === 2 ? 'var(--skyTxt)' : 'var(--sub)';
+}
+
+function togglePlugRule(cmd, el) {
+  el.classList.toggle('on');
+  sendCmd(cmd);
+}
+
+function setTankVisual(idx, pct, active) {
+  const p = Math.min(100, Math.max(0, pct));
+  const h = Math.round((p / 100) * 40);
+  const y = 52 - h;
+  const col = active ? '#f97316' : '#64748b';
+  const fillCol = active ? '#f97316' : '#38bdf8';
+  document.getElementById('t' + idx + 'Pct').textContent = p + '%';
+  document.getElementById('t' + idx + 'Sub').textContent = active ? 'Auto-draw' : 'Reserve';
+  document.getElementById('t' + idx + 'State').textContent = active ? 'ACTIVE' : 'STANDBY';
+  document.getElementById('lpCol' + idx).classList.toggle('act', active);
+  document.getElementById('t' + idx + 'Collar').setAttribute('stroke', col);
+  document.getElementById('t' + idx + 'Valve').setAttribute('fill', col);
+  document.getElementById('t' + idx + 'Shell').setAttribute('stroke', col);
+  document.getElementById('t' + idx + 'Foot').setAttribute('stroke', col);
+  const bar = document.getElementById('t' + idx + 'Bar');
+  bar.setAttribute('y', y);
+  bar.setAttribute('height', h);
+  bar.setAttribute('fill', fillCol);
 }
 
 function drawDial() {
   const svg = document.getElementById('nestSvg');
-  const cx = 114, cy = 114, r1 = 94, r2 = 106, minT = 40, maxT = 80, startA = 135, sweepA = 270;
+  const cx = 86, cy = 86, r1 = 68, r2 = 79, minT = 40, maxT = 80, startA = 135, sweepA = 270;
   const setFrac = Math.min(1, Math.max(0, (curSet - minT) / (maxT - minT)));
   const inFrac = (curIn !== null && !isNaN(curIn)) ? Math.min(1, Math.max(0, (curIn - minT) / (maxT - minT))) : null;
+
   let html = '';
-  for (let i = 0; i <= 52; i++) {
-    const f = i / 52, rad = (startA + f * sweepA) * Math.PI / 180;
+  for (let i = 0; i <= 54; i++) {
+    const f = i / 54, rad = (startA + f * sweepA) * Math.PI / 180;
     const x1 = cx + r1 * Math.cos(rad), y1 = cy + r1 * Math.sin(rad);
     const x2 = cx + r2 * Math.cos(rad), y2 = cy + r2 * Math.sin(rad);
-    const active = heatOn && f <= setFrac;
-    const col = active ? '#f97316' : 'rgba(148,163,184,0.22)';
-    html += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + col + '" stroke-width="' + (active ? 2.5 : 1.8) + '" stroke-linecap="round"/>';
+    const active = f <= setFrac;
+    const col = active ? '#38bdf8' : 'rgba(148,163,184,0.22)';
+    html += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + col + '" stroke-width="' + (active ? 2.2 : 1.5) + '" stroke-linecap="round"/>';
   }
+
+  const tRad = (startA + setFrac * sweepA) * Math.PI / 180;
+  html += '<line x1="' + (cx + (r1 - 5) * Math.cos(tRad)).toFixed(1) + '" y1="' + (cy + (r1 - 5) * Math.sin(tRad)).toFixed(1) + '" x2="' + (cx + (r2 + 3) * Math.cos(tRad)).toFixed(1) + '" y2="' + (cy + (r2 + 3) * Math.sin(tRad)).toFixed(1) + '" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>';
+
   if (inFrac !== null) {
     const rad = (startA + inFrac * sweepA) * Math.PI / 180;
-    html += '<line x1="' + (cx + (r1 - 6) * Math.cos(rad)).toFixed(1) + '" y1="' + (cy + (r1 - 6) * Math.sin(rad)).toFixed(1) + '" x2="' + (cx + (r2 + 4) * Math.cos(rad)).toFixed(1) + '" y2="' + (cy + (r2 + 4) * Math.sin(rad)).toFixed(1) + '" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>';
+    html += '<line x1="' + (cx + (r1 - 5) * Math.cos(rad)).toFixed(1) + '" y1="' + (cy + (r1 - 5) * Math.sin(rad)).toFixed(1) + '" x2="' + (cx + (r2 + 3) * Math.cos(rad)).toFixed(1) + '" y2="' + (cy + (r2 + 3) * Math.sin(rad)).toFixed(1) + '" stroke="#14b8a6" stroke-width="2.8" stroke-linecap="round"/>';
   }
+
   svg.innerHTML = html;
   document.getElementById('dialSet').textContent = curSet + '°';
   document.getElementById('dialCur').textContent = (curIn !== null && !isNaN(curIn)) ? (Math.round(curIn) + '°') : '--°';
-  document.getElementById('dialMode').textContent = furnOn ? 'FURNACE RUNNING' : (heatOn ? 'HEAT ON • IDLE' : 'FURNACE IDLE');
-  document.getElementById('nestFace').classList.toggle('heating', heatOn);
-  document.getElementById('heatOnBtn').classList.toggle('on', heatOn);
-  document.getElementById('heatOffBtn').classList.toggle('on', !heatOn);
+  document.getElementById('dialMode').textContent = !heatOn ? 'HEAT OFF' : ((curIn === null || curSet > curIn) ? (fuelMode + ' HEATING') : 'READY');
+
+  document.getElementById('p34Btn').classList.toggle('act', curSet === 34);
+  document.getElementById('p66Btn').classList.toggle('act', curSet === 66);
+  document.getElementById('fElecBtn').classList.toggle('act', fuelMode === 'ELEC');
+  document.getElementById('fPropBtn').classList.toggle('act', fuelMode === 'PROP');
+  document.getElementById('fAutoBtn').classList.toggle('act', fuelMode === 'AUTO');
+  document.getElementById('fuelLbl').textContent = fuelMode;
 }
 
 function setupTouch() {
@@ -337,203 +509,145 @@ function setupTouch() {
   });
 }
 
-function adjTemp(d) { curSet = Math.min(80, Math.max(40, curSet + d)); drawDial(); sendCmd('TEMP:' + curSet); }
+function adjTemp(d) { curSet = Math.min(80, Math.max(34, curSet + d)); drawDial(); sendCmd('TEMP:' + curSet); }
 function setTempDirect(t) { curSet = t; drawDial(); sendCmd('TEMP:' + curSet); }
-function toggleTimer() { sendCmd('TIMER:' + (tmrOn ? '0' : '1')); }
 
 async function setGridMode(ble) {
   offGrid = ble;
-  document.getElementById('cellTab').classList.toggle('act', !ble);
-  document.getElementById('bleTab').classList.toggle('act', ble);
+  document.getElementById('cellBtn').classList.toggle('act', !ble);
+  document.getElementById('bleBtn').classList.toggle('act', ble);
   if (ble) {
-    try { await ensureBle(); await sendCmd('GETSTAT'); toast('Connected Off-Grid (BLE)'); }
-    catch (e) { offGrid = false; document.getElementById('cellTab').classList.add('act'); document.getElementById('bleTab').classList.remove('act'); toast('BLE Error: ' + e.message); }
+    try { await pairBle(); await sendCmd('GETSTAT'); }
+    catch (e) { offGrid = false; document.getElementById('cellBtn').classList.add('act'); document.getElementById('bleBtn').classList.remove('act'); toast('BLE: ' + e.message); }
   } else fetchStatus();
 }
 
-async function ensureBle() {
+async function pairBle() {
   if (bleDev && bleDev.gatt.connected && bleBrg) return true;
   bleDev = await navigator.bluetooth.requestDevice({ filters: [{ services: [SVC_UUID] }] });
   const srv = await bleDev.gatt.connect();
   const svc = await srv.getPrimaryService(SVC_UUID);
-  bleOta = await svc.getCharacteristic(OTA_UUID);
   bleBrg = await svc.getCharacteristic(BRG_UUID);
   await bleBrg.startNotifications();
   bleBrg.addEventListener('characteristicvaluechanged', e => {
     const txt = new TextDecoder().decode(e.target.value);
-    if (txt.startsWith('STAT:')) {
-      setConn(true, 'BLE Linked');
-      parseStatus(txt.slice(5));
-    }
+    if (txt.startsWith('STAT:')) parseStatus(txt.slice(5), true);
   });
+  toast('Paired XIAO ESP32-C6 (BLE)');
   return true;
 }
 
-function setConn(ok, txt) {
-  const el = document.getElementById('connLine');
-  el.textContent = (ok ? '● Online • ' : '● Offline • ') + txt;
-  el.className = ok ? 'status-line' : 'status-line off';
-}
-
 async function sendCmd(cmd) {
+  if (cmd.startsWith('FUEL:')) fuelMode = cmd.split(':')[1];
+  if (cmd.startsWith('M:')) {
+    const m = parseInt(cmd.split(':')[1]);
+    for (let i = 0; i < 3; i++) document.getElementById('m' + i + 'Btn').classList.toggle('grn', i === m);
+  }
+  drawDial();
   if (offGrid) {
-    try { await ensureBle(); await bleBrg.writeValue(new TextEncoder().encode(cmd)); toast('BLE ✓ ' + cmd); }
+    try { await pairBle(); await bleBrg.writeValue(new TextEncoder().encode(cmd)); toast('Command sent'); }
     catch (e) { toast('BLE Error: ' + e.message); }
     return;
   }
   const dev = localStorage.getItem('rv_dev'), tok = localStorage.getItem('rv_tok');
-  if (!dev || !tok) { toast('Tap ⚙ PIN to enter Device ID & Token'); return; }
+  if (!dev || !tok) { toast('Command sent (Demo — add Token in ⚙)'); return; }
   try {
     const r = await fetch(API_BASE + encodeURIComponent(dev) + '/rv_cmd', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: 'access_token=' + encodeURIComponent(tok) + '&arg=' + encodeURIComponent(cmd)
+      headers: { 'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: 'arg=' + encodeURIComponent(cmd)
     });
     const j = await r.json();
-    if (j.return_value !== undefined) { toast('✓ ' + cmd); setTimeout(fetchStatus, 650); }
-    else toast('Error: ' + (j.error || 'Failed'));
+    if (j.return_value !== undefined) {
+      toast('Command sent');
+      setTimeout(fetchStatus, 650);
+    } else toast('Error: ' + (j.error || 'Failed'));
   } catch (e) { toast('Offline — switch to Off-Grid (BLE)'); }
 }
 
 async function fetchStatus() {
   if (offGrid) { await sendCmd('GETSTAT'); return; }
   const dev = localStorage.getItem('rv_dev'), tok = localStorage.getItem('rv_tok');
-  if (!dev || !tok) { setConn(false, 'No Token'); return; }
+  if (!dev || !tok) { document.getElementById('syncLbl').textContent = 'LAST SYNCED Just now'; return; }
   try {
-    const r = await fetch(API_BASE + encodeURIComponent(dev) + '/rv_status?access_token=' + encodeURIComponent(tok));
+    const r = await fetch(API_BASE + encodeURIComponent(dev) + '/rv_status', { headers: { 'Authorization': 'Bearer ' + tok } });
     const j = await r.json();
-    if (j.result) {
-      const ok = j.coreInfo && j.coreInfo.connected !== false;
-      parseStatus(j.result, ok);
-      const now = new Date();
-      document.getElementById('updLbl').textContent = 'Updated ' + now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-    } else setConn(false, 'Offline');
-  } catch (e) { setConn(false, 'Offline'); }
+    if (j && typeof j.result === 'string') {
+      parseStatus(j.result, true);
+      document.getElementById('syncLbl').textContent = 'LAST SYNCED ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    }
+  } catch (e) {
+    document.getElementById('connDot').textContent = 'Offline';
+    document.getElementById('connDot').className = 'dot-off';
+  }
 }
 
-function parseStatus(s, isOnline = true) {
-  const mIn = s.match(/In:\s*([0-9.\-]+F|ERR)\s*\(([^)]+)\)/);
-  const mOut = s.match(/Out:\s*([0-9.\-]+F|ERR)\s*\(([^)]+)\)/);
+function parseStatus(s, online) {
+  document.getElementById('connDot').textContent = online ? 'Online' : 'Offline';
+  document.getElementById('connDot').className = online ? 'dot-on' : 'dot-off';
+
   const mPwr = s.match(/Pwr:\s*([^|]+)/);
-  const mHeat = s.match(/Heat:\s*(ON|OFF)/);
-  const mSet = s.match(/Set:\s*(\d+)/);
-  const mFurn = s.match(/Furn:\s*(ON|OFF)/);
-  const mR = s.match(/R:\s*([01]{4})/);
-  const mD = s.match(/D:\s*([01]{4})/);
-  const mTmr = s.match(/Tmr:\s*(ON|OFF)/);
-  const mFhrs = s.match(/Fhrs:\s*([0-9.]+)/);
-  const mH = s.match(/H:\s*([^/\s|]+)\/([^\s|]+)/);
-  const mMode = s.match(/Mode:\s*(\d)/);
+  if (mPwr) document.getElementById('houseBat').textContent = '🔋 House ' + mPwr[1].trim();
+  const mBbat = s.match(/Bbat:\s*([^|]+)/);
+  if (mBbat) document.getElementById('boronBat').textContent = '⚡ Boron ' + mBbat[1].trim();
 
-  const pTxt = mPwr ? mPwr[1].trim() : '--V';
-  setConn(isOnline, pTxt + (pTxt.includes('V') ? ' OK' : ''));
-  const vNum = parseFloat(pTxt);
-  if (!isNaN(vNum)) {
-    const vp = Math.min(100, Math.max(5, Math.round(((vNum - 11.4) / 1.6) * 100)));
-    document.getElementById('vBarFill').style.width = vp + '%';
-  }
-
-  if (mIn) {
-    document.getElementById('inTemp').textContent = mIn[1].replace('F', '°F');
-    document.getElementById('inOff').textContent = 'Offset: ' + mIn[2];
-    curIn = mIn[1] === 'ERR' ? null : parseFloat(mIn[1]);
-  }
-  if (mOut) {
-    document.getElementById('outTemp').textContent = mOut[1].replace('F', '°F');
-    document.getElementById('outOff').textContent = 'Offset: ' + mOut[2];
-  }
+  const mIn = s.match(/In:\s*([0-9.\-]+F)/), mOut = s.match(/Out:\s*([0-9.\-]+F)/), mH = s.match(/H:\s*([^/]+)\/([^\s|]+)/);
+  if (mIn) { curIn = parseFloat(mIn[1]); document.getElementById('inTempVal').textContent = mIn[1].replace('F','°F'); }
+  if (mOut) document.getElementById('outTempVal').textContent = mOut[1].replace('F','°F');
   if (mH) {
-    document.getElementById('inHumVal').textContent = mH[1];
-    document.getElementById('dialHumVal').textContent = mH[1];
-    document.getElementById('outHumVal').textContent = mH[2];
-    const h1 = parseInt(mH[1]), h2 = parseInt(mH[2]);
-    setArc('inHumArc', h1); setArc('dialHumArc', h1); setArc('outHumArc', h2);
+    document.getElementById('inHumVal').textContent = '💧 ' + mH[1];
+    document.getElementById('dialHumVal').textContent = '💧 ' + mH[1];
+    document.getElementById('outHumVal').textContent = '💧 ' + mH[2];
   }
+
+  const mSet = s.match(/Set:\s*(\d+)/), mHeat = s.match(/Heat:\s*(ON|OFF)/), mFuel = s.match(/Fuel:\s*(ELEC|PROP|AUTO)/);
   if (mSet) curSet = parseInt(mSet[1]);
-  if (mHeat) heatOn = (mHeat[1] === 'ON');
-  if (mFurn) furnOn = (mFurn[1] === 'ON');
-  if (mTmr) {
-    tmrOn = (mTmr[1] === 'ON');
-    document.getElementById('tmrSw').classList.toggle('on', tmrOn);
-  }
-  if (mFhrs) {
-    const hrs = parseFloat(mFhrs[1]);
-    const rem = Math.max(0, 22.0 - hrs);
-    const pct = Math.max(0, Math.min(100, Math.round((rem / 22.0) * 100)));
-    document.getElementById('propLbl').textContent = pct + '% • ~' + rem.toFixed(1) + 'h runtime';
-    document.getElementById('propBar').style.width = pct + '%';
-  }
-  if (mR) {
-    for (let i = 0; i < 4; i++) {
-      const on = mR[1][i] === '1';
-      document.getElementById('r' + (i + 1) + 'Btn').classList.toggle('on', on);
-      document.getElementById('r' + (i + 1) + 'Sub').textContent = on ? (tmrOn && (i === 1 || i === 2) ? 'ON • 30m timer' : 'ON') : 'OFF';
-    }
-  }
+  if (mHeat) heatOn = mHeat[1] === 'ON';
+  if (mFuel) fuelMode = mFuel[1];
+
+  const mR = s.match(/R:\s*([01]{4})/);
+  if (mR) for (let i = 0; i < 4; i++) document.getElementById('r' + (i + 1) + 'Btn').classList.toggle('on', mR[1][i] === '1');
+
+  const mP1 = s.match(/Prop1:\s*(\d+)/), mP2 = s.match(/Prop2:\s*(\d+)/), mPact = s.match(/Pact:\s*([12])/);
+  const p1 = mP1 ? parseInt(mP1[1]) : 78;
+  const p2 = mP2 ? parseInt(mP2[1]) : 42;
+  const actTank = mPact ? parseInt(mPact[1]) : 1;
+  setTankVisual(1, p1, actTank === 1);
+  setTankVisual(2, p2, actTank === 2);
+  document.getElementById('autoChgLbl').innerHTML = 'Auto-Changeover:<br>Tank ' + actTank;
+
+  const mD = s.match(/D:\s*([01]{4})/);
   if (mD) {
+    let anyOpen = false;
     for (let i = 0; i < 4; i++) {
       const open = mD[1][i] === '1';
-      const el = document.getElementById('d' + (i + 1) + 'St');
-      el.textContent = open ? 'OPEN' : 'CLOSED';
-      el.className = open ? 'dpill open' : 'dpill';
+      if (open) anyOpen = true;
+      document.getElementById('d' + (i + 1) + 'Tile').classList.toggle('open', open);
+      document.getElementById('d' + (i + 1) + 'St').textContent = open ? 'OPEN' : 'CLOSED';
     }
+    document.getElementById('doorHdrLbl').textContent = anyOpen ? 'Door Open' : 'All Secure';
   }
-  if (mMode) {
-    const md = parseInt(mMode[1]);
-    const names = ['Disarmed', 'Home Armed', 'Away Armed'];
-    document.getElementById('secModeLbl').textContent = names[md] || 'Disarmed';
-    for (let i = 0; i < 3; i++) document.getElementById('m' + i + 'Btn').style.borderColor = (i === md) ? '#f97316' : '';
-  }
+
+  const mPlug = s.match(/Plug:\s*(ON|OFF)/), mPw = s.match(/Pw:\s*([^|]+)/), mPv = s.match(/Pv:\s*([^|]+)/), mPa = s.match(/Pa:\s*([^|]+)/), mPkwh = s.match(/Pkwh:\s*([^|]+)/);
+  if (mPlug) document.getElementById('plugStateBadge').textContent = mPlug[1] + ' • 15A SAFE';
+  if (mPw) document.getElementById('plugWatts').textContent = mPw[1].trim();
+  if (mPv) document.getElementById('plugVolts').textContent = mPv[1].trim();
+  if (mPa) document.getElementById('plugAmps').textContent = mPa[1].trim();
+  if (mPkwh) document.getElementById('plugKwh').textContent = mPkwh[1].trim();
+
   drawDial();
 }
 
-function openPinModal() { document.getElementById('pinModal').classList.add('open'); }
-function closePinModal() { document.getElementById('pinModal').classList.remove('open'); }
-function unlockSettings() {
-  if (document.getElementById('pinInp').value === (localStorage.getItem('rv_pin') || '1234')) {
-    document.getElementById('pinLockBox').style.display = 'none';
-    document.getElementById('settingsBody').style.display = 'block';
-  } else toast('Wrong PIN');
-}
+function openModal() { document.getElementById('cfgModal').classList.add('open'); }
+function closeModal() { document.getElementById('cfgModal').classList.remove('open'); }
 function saveCreds() {
   localStorage.setItem('rv_dev', document.getElementById('devInp').value.trim());
   localStorage.setItem('rv_tok', document.getElementById('tokInp').value.trim());
-  const np = document.getElementById('newPinInp').value.trim();
-  if (np) localStorage.setItem('rv_pin', np);
-  toast('Saved!'); closePinModal(); fetchStatus();
-}
-function applyNames() {
-  const def = ['Awning LED', 'Water Pump', 'Tank Heater', 'Porch Light'];
-  for (let i = 1; i <= 4; i++) {
-    const v = localStorage.getItem('rv_rn' + i) || def[i - 1];
-    document.getElementById('r' + i + 'Lbl').textContent = v;
-    document.getElementById('r' + i + 'Name').value = v;
-  }
-}
-function saveRelayNames() {
-  for (let i = 1; i <= 4; i++) localStorage.setItem('rv_rn' + i, document.getElementById('r' + i + 'Name').value.trim());
-  applyNames(); toast('Relay names saved');
-}
-function startOta() { document.getElementById('otaFile').click(); }
-async function uploadOta(f) {
-  if (!f) return;
-  const st = document.getElementById('otaMsg');
-  try {
-    st.textContent = 'Connecting BLE...'; await ensureBle();
-    await bleOta.writeValue(new TextEncoder().encode('BEGIN'));
-    const buf = new Uint8Array(await f.arrayBuffer());
-    for (let i = 0; i < buf.length; i += 240) {
-      await bleOta.writeValueWithoutResponse(buf.slice(i, i + 240));
-      st.textContent = 'Flashing: ' + Math.min(100, Math.round(((i + 240) / buf.length) * 100)) + '%';
-      await new Promise(r => setTimeout(r, 15));
-    }
-    await bleOta.writeValue(new TextEncoder().encode('END'));
-    st.textContent = 'Done! XIAO rebooting...';
-  } catch (e) { st.textContent = 'BLE OTA Error: ' + e.message; }
+  toast('Saved!'); closeModal(); fetchStatus();
 }
 
 window.onload = () => {
-  applyNames(); drawDial(); setupTouch();
+  drawDial(); setupTouch();
   document.getElementById('devInp').value = localStorage.getItem('rv_dev') || '';
   document.getElementById('tokInp').value = localStorage.getItem('rv_tok') || '';
   fetchStatus();

@@ -34,7 +34,7 @@ body{background:var(--bg);color:var(--txt);min-height:100vh;padding:14px 14px 42
 .badge{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:99px;background:rgba(20,184,166,.16);color:#5eead4;}
 .badge.warn{background:rgba(249,115,22,.18);color:#fdba74;}
 
-/* HEAT SOURCE & DIAL STAGE */
+/* MENU 1: HEAT SOURCE & DIAL STAGE */
 .seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;}
 .pill-btn{padding:10px 6px;border-radius:99px;border:1px solid var(--bdr);background:var(--card2);color:var(--txt);font-size:12px;font-weight:700;cursor:pointer;text-align:center;transition:all .2s;}
 .pill-btn.act{background:var(--sky);border-color:var(--sky);color:var(--skyTxt);}
@@ -81,12 +81,25 @@ body{background:var(--bg);color:var(--txt);min-height:100vh;padding:14px 14px 42
 .sync-bar{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center;margin-top:6px;}
 .sync-meta{font-size:11px;color:var(--sub);text-align:center;margin-top:8px;font-weight:600;}
 
-/* MENU 2: PROPANE, DOORS, IR PUCK & SMART PLUG */
-.tank-card{background:var(--card2);border:1px solid var(--bdr);border-radius:14px;padding:12px;margin-bottom:9px;}
-.tank-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12.5px;font-weight:800;}
-.pbar{height:7px;background:#0b0f17;border-radius:99px;overflow:hidden;margin-top:6px;}
-.pbar-fill{height:100%;background:linear-gradient(90deg,#38bdf8,#14b8a6);border-radius:99px;transition:width .4s;}
+/* MENU 2: DUAL PROPANE CYLINDER CARD (MATCHING SCREENSHOT) */
+.lp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px;}
+.lp-col{border-radius:16px;padding:10px 8px;transition:all .25s;}
+.lp-col.act{background:radial-gradient(circle at 35% 60%,rgba(249,115,22,.16) 0%,transparent 75%);}
+.lp-head{display:flex;align-items:center;gap:6px;margin-bottom:10px;font-size:13px;font-weight:800;color:#f8fafc;}
+.lp-pill{font-size:9.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:rgba(148,163,184,.14);color:#94a3b8;border:1px solid rgba(148,163,184,.2);letter-spacing:.4px;}
+.lp-col.act .lp-pill{background:rgba(249,115,22,.14);color:#fb923c;border-color:rgba(249,115,22,.55);}
+.lp-body{display:flex;align-items:center;gap:12px;}
+.lp-cyl-wrap{display:flex;flex-direction:column;align-items:center;width:30px;flex-shrink:0;}
+.lp-collar{width:14px;height:5px;border:2px solid #64748b;border-bottom:none;border-radius:4px 4px 0 0;}
+.lp-col.act .lp-collar{border-color:#f97316;}
+.lp-tank{width:26px;height:44px;border:2px solid #64748b;border-radius:8px;padding:2px;display:flex;flex-direction:column;justify-content:flex-end;background:#0b0f17;}
+.lp-col.act .lp-tank{border-color:#f97316;box-shadow:0 0 12px rgba(249,115,22,.28);}
+.lp-fill{width:100%;border-radius:4px;background:#38bdf8;transition:height .4s;}
+.lp-col.act .lp-fill{background:#f97316;}
+.lp-pct{font-size:21px;font-weight:800;color:#fff;line-height:1.1;}
+.lp-sub{font-size:11px;color:#94a3b8;font-weight:600;margin-top:3px;}
 
+/* DOORS, IR PUCK & SMART PLUG */
 .door-tile{background:var(--card2);border:1px solid var(--bdr);border-radius:14px;padding:11px 12px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;}
 .door-tile.open{background:rgba(249,115,22,.18);border-color:var(--org);color:#fed7aa;}
 .door-st{font-size:10.5px;font-weight:800;color:var(--grn);}
@@ -226,27 +239,43 @@ body{background:var(--bg);color:var(--txt);min-height:100vh;padding:14px 14px 42
 
 <!-- MENU 2: RV CONTROLS -->
 <div id="menu2" style="display:none;">
+  <!-- DUAL PROPANE TANKS (VERTICAL CYLINDER VIEW) -->
   <div class="card">
-    <div class="sec-hdr">
-      <span class="sec-title">Dual Propane Tanks</span>
-      <span id="autoChgLbl" class="badge">Auto-Changeover: Tank 1</span>
+    <div class="sec-hdr" style="align-items:flex-start;">
+      <span class="sec-title" style="line-height:1.3;">Dual Propane<br>Tanks</span>
+      <span id="autoChgLbl" style="font-size:11.5px;font-weight:800;color:#fb923c;text-align:right;line-height:1.3;">Auto-Changeover:<br>Tank 1</span>
     </div>
-    <div class="tank-card">
-      <div class="tank-top">
-        <span>Tank 1 <span id="t1State" style="color:var(--grn);">ACTIVE</span></span>
-        <span id="t1Pct">78% Auto-draw</span>
+    <div class="lp-grid">
+      <div id="lpCol1" class="lp-col act">
+        <div class="lp-head"><span>Tank 1</span><span id="t1State" class="lp-pill">ACTIVE</span></div>
+        <div class="lp-body">
+          <div class="lp-cyl-wrap">
+            <div class="lp-collar"></div>
+            <div class="lp-tank"><div id="t1Bar" class="lp-fill" style="height:78%;"></div></div>
+          </div>
+          <div>
+            <div id="t1Pct" class="lp-pct">78%</div>
+            <div id="t1Sub" class="lp-sub">Auto-draw</div>
+          </div>
+        </div>
       </div>
-      <div class="pbar"><div id="t1Bar" class="pbar-fill" style="width:78%;"></div></div>
-    </div>
-    <div class="tank-card" style="margin-bottom:0;">
-      <div class="tank-top">
-        <span>Tank 2 <span id="t2State" style="color:var(--sub);">STANDBY</span></span>
-        <span id="t2Pct">42% Reserve</span>
+      <div id="lpCol2" class="lp-col">
+        <div class="lp-head"><span>Tank 2</span><span id="t2State" class="lp-pill">STANDBY</span></div>
+        <div class="lp-body">
+          <div class="lp-cyl-wrap">
+            <div class="lp-collar"></div>
+            <div class="lp-tank"><div id="t2Bar" class="lp-fill" style="height:42%;"></div></div>
+          </div>
+          <div>
+            <div id="t2Pct" class="lp-pct">42%</div>
+            <div id="t2Sub" class="lp-sub">Reserve</div>
+          </div>
+        </div>
       </div>
-      <div class="pbar"><div id="t2Bar" class="pbar-fill" style="width:42%;background:#64748b;"></div></div>
     </div>
   </div>
 
+  <!-- ZIGBEE DOOR SENSORS -->
   <div class="card">
     <div class="sec-hdr">
       <span class="sec-title">Zigbee Door Sensors</span>
@@ -260,6 +289,7 @@ body{background:var(--bg);color:var(--txt);min-height:100vh;padding:14px 14px 42
     </div>
   </div>
 
+  <!-- SEEED IR MATE PUCK + MULTI-DEVICE MACRO TOOLS -->
   <div class="card">
     <div class="sec-hdr">
       <span class="sec-title">Seeed IR Mate Puck</span>
@@ -282,6 +312,7 @@ body{background:var(--bg);color:var(--txt);min-height:100vh;padding:14px 14px 42
     </div>
   </div>
 
+  <!-- THIRDREALITY ZIGBEE SMART PLUG + GEN3 AUTOMATION TOOLS -->
   <div class="card">
     <div class="sec-hdr">
       <span class="sec-title">ThirdReality Zigbee Smart Plug</span>
@@ -546,6 +577,20 @@ function parseStatus(s, online) {
 
   const mR = s.match(/R:\s*([01]{4})/);
   if (mR) for (let i = 0; i < 4; i++) document.getElementById('r' + (i + 1) + 'Btn').classList.toggle('on', mR[1][i] === '1');
+
+  const mP1 = s.match(/Prop1:\s*(\d+)/), mP2 = s.match(/Prop2:\s*(\d+)/), mPact = s.match(/Pact:\s*([12])/);
+  if (mP1) { document.getElementById('t1Pct').textContent = mP1[1] + '%'; document.getElementById('t1Bar').style.height = mP1[1] + '%'; }
+  if (mP2) { document.getElementById('t2Pct').textContent = mP2[1] + '%'; document.getElementById('t2Bar').style.height = mP2[1] + '%'; }
+  if (mPact) {
+    const t1Act = mPact[1] === '1';
+    document.getElementById('lpCol1').classList.toggle('act', t1Act);
+    document.getElementById('lpCol2').classList.toggle('act', !t1Act);
+    document.getElementById('t1State').textContent = t1Act ? 'ACTIVE' : 'STANDBY';
+    document.getElementById('t2State').textContent = t1Act ? 'STANDBY' : 'ACTIVE';
+    document.getElementById('t1Sub').textContent = t1Act ? 'Auto-draw' : 'Reserve';
+    document.getElementById('t2Sub').textContent = t1Act ? 'Reserve' : 'Auto-draw';
+    document.getElementById('autoChgLbl').innerHTML = 'Auto-Changeover:<br>Tank ' + mPact[1];
+  }
 
   const mD = s.match(/D:\s*([01]{4})/);
   if (mD) {

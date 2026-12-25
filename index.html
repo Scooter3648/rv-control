@@ -81,23 +81,18 @@ body{background:var(--bg);color:var(--txt);min-height:100vh;padding:14px 14px 42
 .sync-bar{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center;margin-top:6px;}
 .sync-meta{font-size:11px;color:var(--sub);text-align:center;margin-top:8px;font-weight:600;}
 
-/* MENU 2: DUAL PROPANE CYLINDER CARD (MATCHING SCREENSHOT) */
-.lp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px;}
-.lp-col{border-radius:16px;padding:10px 8px;transition:all .25s;}
-.lp-col.act{background:radial-gradient(circle at 35% 60%,rgba(249,115,22,.16) 0%,transparent 75%);}
-.lp-head{display:flex;align-items:center;gap:6px;margin-bottom:10px;font-size:13px;font-weight:800;color:#f8fafc;}
-.lp-pill{font-size:9.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:rgba(148,163,184,.14);color:#94a3b8;border:1px solid rgba(148,163,184,.2);letter-spacing:.4px;}
-.lp-col.act .lp-pill{background:rgba(249,115,22,.14);color:#fb923c;border-color:rgba(249,115,22,.55);}
+/* EXACT DUAL PROPANE TANKS MATCHING SCREENSHOT */
+.lp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;}
+.lp-col{position:relative;border-radius:18px;padding:12px 8px;transition:all .25s;}
+.lp-col.act{background:radial-gradient(circle at 38% 58%,rgba(249,115,22,.18) 0%,rgba(249,115,22,.05) 55%,transparent 80%);}
+.lp-head{display:flex;align-items:center;gap:6px;margin-bottom:12px;font-size:14px;font-weight:800;color:#f8fafc;}
+.lp-pill{font-size:10px;font-weight:800;padding:3px 9px;border-radius:99px;background:rgba(148,163,184,.14);color:#94a3b8;border:1px solid rgba(148,163,184,.22);letter-spacing:.4px;}
+.lp-col.act .lp-pill{background:rgba(249,115,22,.12);color:#fb923c;border-color:rgba(249,115,22,.6);box-shadow:0 0 10px rgba(249,115,22,.22);}
 .lp-body{display:flex;align-items:center;gap:12px;}
-.lp-cyl-wrap{display:flex;flex-direction:column;align-items:center;width:30px;flex-shrink:0;}
-.lp-collar{width:14px;height:5px;border:2px solid #64748b;border-bottom:none;border-radius:4px 4px 0 0;}
-.lp-col.act .lp-collar{border-color:#f97316;}
-.lp-tank{width:26px;height:44px;border:2px solid #64748b;border-radius:8px;padding:2px;display:flex;flex-direction:column;justify-content:flex-end;background:#0b0f17;}
-.lp-col.act .lp-tank{border-color:#f97316;box-shadow:0 0 12px rgba(249,115,22,.28);}
-.lp-fill{width:100%;border-radius:4px;background:#38bdf8;transition:height .4s;}
-.lp-col.act .lp-fill{background:#f97316;}
-.lp-pct{font-size:21px;font-weight:800;color:#fff;line-height:1.1;}
-.lp-sub{font-size:11px;color:#94a3b8;font-weight:600;margin-top:3px;}
+.lp-svg{width:34px;height:56px;flex-shrink:0;overflow:visible;}
+.lp-col.act .lp-svg{filter:drop-shadow(0 0 6px rgba(249,115,22,.45));}
+.lp-pct{font-size:23px;font-weight:800;color:#ffffff;line-height:1.05;}
+.lp-sub{font-size:11.5px;color:#94a3b8;font-weight:600;margin-top:4px;}
 
 /* DOORS, IR PUCK & SMART PLUG */
 .door-tile{background:var(--card2);border:1px solid var(--bdr);border-radius:14px;padding:11px 12px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;}
@@ -145,7 +140,7 @@ body{background:var(--bg);color:var(--txt);min-height:100vh;padding:14px 14px 42
 <!-- MENU TABS -->
 <div class="menu-tabs">
   <button id="tab1Btn" class="act" onclick="switchMenu(1)">Thermostat</button>
-  <button id="tab2Btn" onclick="switchMenu(2)">RV Controls</button>
+  <button id="tab2Btn" class="act" style="background:transparent;color:var(--sub);" onclick="switchMenu(2)">RV Controls</button>
 </div>
 
 <!-- MENU 1: THERMOSTAT -->
@@ -239,33 +234,44 @@ body{background:var(--bg);color:var(--txt);min-height:100vh;padding:14px 14px 42
 
 <!-- MENU 2: RV CONTROLS -->
 <div id="menu2" style="display:none;">
-  <!-- DUAL PROPANE TANKS (VERTICAL CYLINDER VIEW) -->
+  <!-- DUAL PROPANE TANKS (EXACT CYLINDER GRAPHIC MATCH) -->
   <div class="card">
     <div class="sec-hdr" style="align-items:flex-start;">
-      <span class="sec-title" style="line-height:1.3;">Dual Propane<br>Tanks</span>
-      <span id="autoChgLbl" style="font-size:11.5px;font-weight:800;color:#fb923c;text-align:right;line-height:1.3;">Auto-Changeover:<br>Tank 1</span>
+      <span class="sec-title" style="font-size:13px;line-height:1.35;color:#cbd5e1;">Dual Propane<br>Tanks</span>
+      <span id="autoChgLbl" style="font-size:13px;font-weight:800;color:#fb923c;text-align:right;line-height:1.35;">Auto-Changeover:<br>Tank 1</span>
     </div>
     <div class="lp-grid">
+      <!-- TANK 1 -->
       <div id="lpCol1" class="lp-col act">
         <div class="lp-head"><span>Tank 1</span><span id="t1State" class="lp-pill">ACTIVE</span></div>
         <div class="lp-body">
-          <div class="lp-cyl-wrap">
-            <div class="lp-collar"></div>
-            <div class="lp-tank"><div id="t1Bar" class="lp-fill" style="height:78%;"></div></div>
-          </div>
+          <svg class="lp-svg" viewBox="0 0 36 60">
+            <path id="t1Collar" d="M12 8 V4 Q12 2 14 2 H22 Q24 2 24 4 V8" fill="none" stroke="#f97316" stroke-width="2.2"/>
+            <rect id="t1Valve" x="15" y="5" width="6" height="3" rx="1" fill="#f97316"/>
+            <rect id="t1Shell" x="4" y="9" width="28" height="46" rx="9" fill="#0b0f17" stroke="#f97316" stroke-width="2.2"/>
+            <path id="t1Foot" d="M9 55 V58 H27 V55" fill="none" stroke="#f97316" stroke-width="2"/>
+            <clipPath id="clipT1"><rect x="7" y="12" width="22" height="40" rx="6"/></clipPath>
+            <rect id="t1Bar" x="8" y="21" width="20" height="31" rx="4" fill="#f97316" clip-path="url(#clipT1)"/>
+          </svg>
           <div>
             <div id="t1Pct" class="lp-pct">78%</div>
             <div id="t1Sub" class="lp-sub">Auto-draw</div>
           </div>
         </div>
       </div>
+
+      <!-- TANK 2 -->
       <div id="lpCol2" class="lp-col">
         <div class="lp-head"><span>Tank 2</span><span id="t2State" class="lp-pill">STANDBY</span></div>
         <div class="lp-body">
-          <div class="lp-cyl-wrap">
-            <div class="lp-collar"></div>
-            <div class="lp-tank"><div id="t2Bar" class="lp-fill" style="height:42%;"></div></div>
-          </div>
+          <svg class="lp-svg" viewBox="0 0 36 60">
+            <path id="t2Collar" d="M12 8 V4 Q12 2 14 2 H22 Q24 2 24 4 V8" fill="none" stroke="#64748b" stroke-width="2.2"/>
+            <rect id="t2Valve" x="15" y="5" width="6" height="3" rx="1" fill="#64748b"/>
+            <rect id="t2Shell" x="4" y="9" width="28" height="46" rx="9" fill="#0b0f17" stroke="#64748b" stroke-width="2.2"/>
+            <path id="t2Foot" d="M9 55 V58 H27 V55" fill="none" stroke="#64748b" stroke-width="2"/>
+            <clipPath id="clipT2"><rect x="7" y="12" width="22" height="40" rx="6"/></clipPath>
+            <rect id="t2Bar" x="8" y="35" width="20" height="17" rx="4" fill="#38bdf8" clip-path="url(#clipT2)"/>
+          </svg>
           <div>
             <div id="t2Pct" class="lp-pct">42%</div>
             <div id="t2Sub" class="lp-sub">Reserve</div>
@@ -414,13 +420,37 @@ function toast(msg) {
 function switchMenu(m) {
   document.getElementById('menu1').style.display = m === 1 ? 'block' : 'none';
   document.getElementById('menu2').style.display = m === 2 ? 'block' : 'none';
-  document.getElementById('tab1Btn').classList.toggle('act', m === 1);
-  document.getElementById('tab2Btn').classList.toggle('act', m === 2);
+  const b1 = document.getElementById('tab1Btn');
+  const b2 = document.getElementById('tab2Btn');
+  b1.style.background = m === 1 ? 'var(--sky)' : 'transparent';
+  b1.style.color = m === 1 ? 'var(--skyTxt)' : 'var(--sub)';
+  b2.style.background = m === 2 ? 'var(--sky)' : 'transparent';
+  b2.style.color = m === 2 ? 'var(--skyTxt)' : 'var(--sub)';
 }
 
 function togglePlugRule(cmd, el) {
   el.classList.toggle('on');
   sendCmd(cmd);
+}
+
+function setTankVisual(idx, pct, active) {
+  const p = Math.min(100, Math.max(0, pct));
+  const h = Math.round((p / 100) * 40);
+  const y = 52 - h;
+  const col = active ? '#f97316' : '#64748b';
+  const fillCol = active ? '#f97316' : '#38bdf8';
+  document.getElementById('t' + idx + 'Pct').textContent = p + '%';
+  document.getElementById('t' + idx + 'Sub').textContent = active ? 'Auto-draw' : 'Reserve';
+  document.getElementById('t' + idx + 'State').textContent = active ? 'ACTIVE' : 'STANDBY';
+  document.getElementById('lpCol' + idx).classList.toggle('act', active);
+  document.getElementById('t' + idx + 'Collar').setAttribute('stroke', col);
+  document.getElementById('t' + idx + 'Valve').setAttribute('fill', col);
+  document.getElementById('t' + idx + 'Shell').setAttribute('stroke', col);
+  document.getElementById('t' + idx + 'Foot').setAttribute('stroke', col);
+  const bar = document.getElementById('t' + idx + 'Bar');
+  bar.setAttribute('y', y);
+  bar.setAttribute('height', h);
+  bar.setAttribute('fill', fillCol);
 }
 
 function drawDial() {
@@ -579,18 +609,12 @@ function parseStatus(s, online) {
   if (mR) for (let i = 0; i < 4; i++) document.getElementById('r' + (i + 1) + 'Btn').classList.toggle('on', mR[1][i] === '1');
 
   const mP1 = s.match(/Prop1:\s*(\d+)/), mP2 = s.match(/Prop2:\s*(\d+)/), mPact = s.match(/Pact:\s*([12])/);
-  if (mP1) { document.getElementById('t1Pct').textContent = mP1[1] + '%'; document.getElementById('t1Bar').style.height = mP1[1] + '%'; }
-  if (mP2) { document.getElementById('t2Pct').textContent = mP2[1] + '%'; document.getElementById('t2Bar').style.height = mP2[1] + '%'; }
-  if (mPact) {
-    const t1Act = mPact[1] === '1';
-    document.getElementById('lpCol1').classList.toggle('act', t1Act);
-    document.getElementById('lpCol2').classList.toggle('act', !t1Act);
-    document.getElementById('t1State').textContent = t1Act ? 'ACTIVE' : 'STANDBY';
-    document.getElementById('t2State').textContent = t1Act ? 'STANDBY' : 'ACTIVE';
-    document.getElementById('t1Sub').textContent = t1Act ? 'Auto-draw' : 'Reserve';
-    document.getElementById('t2Sub').textContent = t1Act ? 'Reserve' : 'Auto-draw';
-    document.getElementById('autoChgLbl').innerHTML = 'Auto-Changeover:<br>Tank ' + mPact[1];
-  }
+  const p1 = mP1 ? parseInt(mP1[1]) : 78;
+  const p2 = mP2 ? parseInt(mP2[1]) : 42;
+  const actTank = mPact ? parseInt(mPact[1]) : 1;
+  setTankVisual(1, p1, actTank === 1);
+  setTankVisual(2, p2, actTank === 2);
+  document.getElementById('autoChgLbl').innerHTML = 'Auto-Changeover:<br>Tank ' + actTank;
 
   const mD = s.match(/D:\s*([01]{4})/);
   if (mD) {

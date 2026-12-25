@@ -19,62 +19,43 @@ body{background:var(--bg);color:var(--txt);min-height:100vh;padding:14px 14px 42
 .hdr h1{font-size:17px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;}
 .gear-btn{background:var(--card2);border:1px solid var(--bdr);color:var(--txt);width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .stat-strip{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:700;margin-bottom:12px;background:var(--card);border:1px solid var(--bdr);padding:8px 12px;border-radius:14px;}
-.dot-on{color:var(--grn);border:1px solid rgba(34,197,94,.4);background:rgba(34,197,94,.12);padding:2px 9px;border-radius:99px;}
-.dot-off{color:var(--red);border:1px solid rgba(239,68,68,.4);background:rgba(239,68,68,.12);padding:2px 9px;border-radius:99px;}
+.dot-on{color:var(--grn);}
+.dot-off{color:var(--red);}
 
 /* TOP MENU TABS (MENU 1: THERMOSTAT | MENU 2: RV CONTROLS) */
 .menu-tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--bdr);border-radius:99px;padding:4px;margin-bottom:12px;}
 .menu-tabs button{padding:10px;border:none;border-radius:99px;background:transparent;color:var(--sub);font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;}
-.menu-tabs button.act{background:rgba(249,115,22,.18);border:1px solid var(--org);color:#fed7aa;}
+.menu-tabs button.act{background:var(--sky);color:var(--skyTxt);}
 
 .card{background:var(--card);border:1px solid var(--bdr);border-radius:20px;padding:15px;margin-bottom:12px;}
 .sec-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;}
-.sec-title{font-size:12px;font-weight:800;letter-spacing:.4px;color:#e2e8f0;}
-.sec-sub{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:99px;background:rgba(249,115,22,.18);color:#fdba74;letter-spacing:.5px;}
+.sec-title{font-size:11.5px;font-weight:800;letter-spacing:.6px;color:var(--sub);text-transform:uppercase;}
+.sec-sub{font-size:11px;color:var(--sub);font-weight:700;}
 .badge{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:99px;background:rgba(20,184,166,.16);color:#5eead4;}
 .badge.warn{background:rgba(249,115,22,.18);color:#fdba74;}
 
-/* MENU 1: HEAT SOURCE & NEST LEARNING THERMOSTAT DIAL */
+/* MENU 1: HEAT SOURCE & NEST DIAL */
 .seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;}
 .pill-btn{padding:10px 6px;border-radius:99px;border:1px solid var(--bdr);background:var(--card2);color:var(--txt);font-size:12px;font-weight:700;cursor:pointer;text-align:center;transition:all .2s;}
 .pill-btn.act{background:var(--sky);border-color:var(--sky);color:var(--skyTxt);}
-.pill-btn.org{background:rgba(249,115,22,.18);border-color:var(--org);color:#fff;}
-.pill-btn.grn{background:rgba(34,197,94,.16);border-color:var(--grn);color:#86efac;}
+.pill-btn.org{background:var(--org);border-color:var(--org);color:#fff;}
 
-.dial-stage{display:grid;grid-template-columns:76px 1fr 76px;align-items:center;gap:6px;margin:6px 0 14px;}
-.side-pod{background:var(--card2);border:1px solid var(--bdr);border-radius:16px;padding:10px 4px;text-align:center;}
-.side-pod .sp-lbl{font-size:9px;font-weight:800;color:var(--sub);letter-spacing:.5px;text-transform:uppercase;}
-.side-pod .sp-val{font-size:18px;font-weight:800;color:#fff;margin:4px 0;}
-.side-pod .sp-hum{font-size:10.5px;font-weight:700;color:#7dd3fc;}
-
-.nest-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;}
-.nest-bezel{
-  width:194px;height:194px;border-radius:50%;
-  background:conic-gradient(from 215deg,#cbd5e1 0deg,#334155 55deg,#94a3b8 120deg,#1e293b 195deg,#cbd5e1 270deg,#334155 325deg,#cbd5e1 360deg);
-  padding:11px;
-  box-shadow:0 16px 36px rgba(0,0,0,.78),inset 0 2px 3px rgba(255,255,255,.55),inset 0 -2px 5px rgba(0,0,0,.8);
-  position:relative;touch-action:none;cursor:grab;
-}
-.nest-face{
-  width:100%;height:100%;border-radius:50%;
-  background:radial-gradient(circle at 50% 45%,#1d2534 0%,#090d14 84%);
-  border:2px solid #06090f;
-  box-shadow:inset 0 6px 18px rgba(0,0,0,.92);
-  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;
-  transition:all .35s ease;
-}
-.nest-face.heating{
-  background:radial-gradient(circle at 50% 44%,rgba(249,115,22,.52) 0%,rgba(234,88,12,.22) 50%,#090d14 86%);
-  box-shadow:inset 0 0 38px rgba(249,115,22,.6),0 0 24px rgba(249,115,22,.3);
-}
+.nest-wrap{display:flex;flex-direction:column;align-items:center;padding:4px 0 6px;}
+.nest-bezel{width:242px;height:242px;border-radius:50%;background:linear-gradient(145deg,#2a3444,#0d121a);padding:10px;box-shadow:0 16px 36px rgba(0,0,0,.7),inset 0 1px 2px rgba(255,255,255,.15);position:relative;touch-action:none;cursor:grab;}
+.nest-face{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 45%,#1d2534 0%,#0c1018 82%);border:1px solid rgba(255,255,255,.07);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:all .3s;}
+.nest-face.heating{background:radial-gradient(circle at 50% 44%,rgba(249,115,22,.44) 0%,rgba(234,88,12,.18) 48%,#0c1018 84%);box-shadow:inset 0 0 44px rgba(249,115,22,.5),0 0 24px rgba(249,115,22,.22);border-color:rgba(249,115,22,.45);}
 .nest-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
-.nest-cur{font-size:11px;font-weight:700;color:#94a3b8;z-index:2;margin-top:4px;}
+.nest-cur{font-size:12px;font-weight:700;color:#94a3b8;z-index:2;margin-top:8px;}
 .nest-face.heating .nest-cur{color:#fed7aa;}
-.nest-mode{font-size:9px;font-weight:800;letter-spacing:1px;color:#38bdf8;text-transform:uppercase;z-index:2;margin-top:2px;margin-bottom:2px;text-align:center;}
+.nest-mode{font-size:10px;font-weight:800;letter-spacing:1.1px;color:#cbd5e1;text-transform:uppercase;z-index:2;margin-top:4px;margin-bottom:6px;text-align:center;}
 .nest-face.heating .nest-mode{color:#fb923c;}
-.nest-target{font-size:42px;font-weight:800;line-height:1.05;letter-spacing:-1.5px;margin:1px 0 4px;z-index:2;color:#ffffff;}
-.nest-hum{font-size:10px;font-weight:800;color:#7dd3fc;z-index:2;}
+.nest-target{font-size:52px;font-weight:800;line-height:1.05;letter-spacing:-1.5px;margin:0 0 12px;z-index:2;color:#ffffff;}
+.hum-ring{position:relative;width:44px;height:44px;display:flex;align-items:center;justify-content:center;z-index:2;}
+.hum-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);}
+.hum-txt{font-size:9px;font-weight:800;text-align:center;line-height:1.05;margin-top:3px;}
 
+.io-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;}
+.io-pill{background:var(--card2);border:1px solid var(--bdr);border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;}
 .qrow{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:10px;}
 
 /* DREO & ZIGBEE RELAYS */
@@ -132,7 +113,7 @@ body{background:var(--bg);color:var(--txt);min-height:100vh;padding:14px 14px 42
   <button class="gear-btn" onclick="openModal()">⚙</button>
 </div>
 <div class="stat-strip">
-  <span id="connDot" class="dot-on">Online</span>
+  <span id="connDot" class="dot-on">● Online</span>
   <span id="houseBat">🔋 House 12.8V OK</span>
   <span id="boronBat">⚡ Boron 88% 4.02V</span>
 </div>
@@ -143,7 +124,9 @@ body{background:var(--bg);color:var(--txt);min-height:100vh;padding:14px 14px 42
   <button id="tab2Btn" onclick="switchMenu(2)">RV Controls</button>
 </div>
 
-<!-- MENU 1: THERMOSTAT -->
+<!-- =========================================================
+     MENU 1: THERMOSTAT (100% UNTOUCHED FROM INDEX_21)
+     ========================================================= -->
 <div id="menu1">
   <div class="card">
     <div class="sec-hdr">
@@ -151,46 +134,43 @@ body{background:var(--bg);color:var(--txt);min-height:100vh;padding:14px 14px 42
       <span id="fuelLbl" class="sec-sub">ELECTRIC</span>
     </div>
     <div class="seg3">
-      <button id="fElecBtn" class="pill-btn org" onclick="sendCmd('FUEL:ELEC')">Electric</button>
+      <button id="fElecBtn" class="pill-btn act" onclick="sendCmd('FUEL:ELEC')">Electric</button>
       <button id="fPropBtn" class="pill-btn" onclick="sendCmd('FUEL:PROP')">Propane</button>
       <button id="fAutoBtn" class="pill-btn" onclick="sendCmd('FUEL:AUTO')">Auto</button>
     </div>
 
-    <div class="dial-stage">
-      <div class="side-pod">
-        <div class="sp-lbl">INSIDE RV</div>
-        <div id="inTempVal" class="sp-val">52°F</div>
-        <div id="inHumVal" class="sp-hum">💧 48%</div>
-      </div>
-
-      <div class="nest-wrap">
-        <div id="nestBezel" class="nest-bezel">
-          <div id="nestFace" class="nest-face">
-            <svg id="nestSvg" class="nest-svg" viewBox="0 0 172 172"></svg>
-            <div id="dialCur" class="nest-cur">52°</div>
-            <div id="dialMode" class="nest-mode">READY</div>
-            <div id="dialSet" class="nest-target">50°</div>
-            <div id="dialHumVal" class="nest-hum">💧 48%</div>
+    <div class="nest-wrap">
+      <div id="nestBezel" class="nest-bezel">
+        <div id="nestFace" class="nest-face">
+          <svg id="nestSvg" class="nest-svg" viewBox="0 0 222 222"></svg>
+          <div id="dialCur" class="nest-cur">52°</div>
+          <div id="dialMode" class="nest-mode">ELECTRIC HEATING</div>
+          <div id="dialSet" class="nest-target">66°</div>
+          <div class="hum-ring">
+            <svg viewBox="0 0 36 36">
+              <circle cx="18" cy="18" r="15" fill="none" stroke="rgba(148,163,184,.2)" stroke-width="3"/>
+              <circle id="dialHumArc" cx="18" cy="18" r="15" fill="none" stroke="#14b8a6" stroke-width="3" stroke-dasharray="94.2" stroke-dashoffset="49" stroke-linecap="round"/>
+            </svg>
+            <div class="hum-txt"><span style="color:#38bdf8;font-size:8px;">💧</span><br><span id="dialHumVal">48%</span></div>
           </div>
         </div>
       </div>
+    </div>
 
-      <div class="side-pod">
-        <div class="sp-lbl">OUTSIDE</div>
-        <div id="outTempVal" class="sp-val">46°F</div>
-        <div id="outHumVal" class="sp-hum">💧 62%</div>
-      </div>
+    <div class="io-row">
+      <div class="io-pill"><span>INSIDE RV</span><span id="inVal">52°F 💧 48%</span></div>
+      <div class="io-pill"><span>OUTSIDE</span><span id="outVal">46°F 💧 62%</span></div>
     </div>
 
     <div class="qrow">
       <button class="pill-btn" onclick="adjTemp(-1)">- 1°</button>
       <button id="p34Btn" class="pill-btn" onclick="setTempDirect(34)">34°</button>
-      <button id="p66Btn" class="pill-btn" onclick="setTempDirect(66)">66°</button>
+      <button id="p66Btn" class="pill-btn act" onclick="setTempDirect(66)">66°</button>
       <button class="pill-btn" onclick="adjTemp(1)">+ 1°</button>
     </div>
 
     <div class="seg3" style="margin-bottom:0;">
-      <button id="m0Btn" class="pill-btn grn" onclick="sendCmd('M:0')">Disarmed</button>
+      <button id="m0Btn" class="pill-btn act" onclick="sendCmd('M:0')">Disarmed</button>
       <button id="m1Btn" class="pill-btn" onclick="sendCmd('M:1')">Home</button>
       <button id="m2Btn" class="pill-btn" onclick="sendCmd('M:2')">Away</button>
     </div>
@@ -200,7 +180,7 @@ body{background:var(--bg);color:var(--txt);min-height:100vh;padding:14px 14px 42
   <div class="card">
     <div class="sec-hdr">
       <span class="sec-title">Dreo Electric Heater (IR)</span>
-      <span id="dreoLbl" class="badge">STANDBY</span>
+      <span id="dreoLbl" class="sec-sub">STANDBY</span>
     </div>
     <div class="grid3">
       <button id="dreoPwrBtn" class="pill-btn" onclick="sendCmd('DREO:PWR')">⚡ Power</button>
@@ -216,7 +196,7 @@ body{background:var(--bg);color:var(--txt);min-height:100vh;padding:14px 14px 42
   <div class="card">
     <div class="sec-hdr">
       <span class="sec-title">12V Zigbee Relays</span>
-      <span class="badge">4 CHANNELS</span>
+      <span class="sec-sub">4 CHANNELS</span>
     </div>
     <div class="grid3" style="margin-bottom:9px;">
       <button id="tStepBtn" class="tmr-pill on" onclick="sendCmd('TMR:R1:5')">⏱ Step 5m: ON</button>
@@ -232,8 +212,11 @@ body{background:var(--bg);color:var(--txt);min-height:100vh;padding:14px 14px 42
   </div>
 </div>
 
-<!-- MENU 2: RV CONTROLS -->
+<!-- =========================================================
+     MENU 2: RV CONTROLS (ENHANCED WITH NEW PUCK & PLUG TOOLS)
+     ========================================================= -->
 <div id="menu2" style="display:none;">
+  <!-- DUAL PROPANE TANKS -->
   <div class="card">
     <div class="sec-hdr">
       <span class="sec-title">Dual Propane Tanks</span>
@@ -255,6 +238,7 @@ body{background:var(--bg);color:var(--txt);min-height:100vh;padding:14px 14px 42
     </div>
   </div>
 
+  <!-- ZIGBEE DOOR SENSORS -->
   <div class="card">
     <div class="sec-hdr">
       <span class="sec-title">Zigbee Door Sensors</span>
@@ -268,6 +252,7 @@ body{background:var(--bg);color:var(--txt);min-height:100vh;padding:14px 14px 42
     </div>
   </div>
 
+  <!-- SEEED IR MATE PUCK + MULTI-DEVICE MACRO TOOLS -->
   <div class="card">
     <div class="sec-hdr">
       <span class="sec-title">Seeed IR Mate Puck</span>
@@ -290,6 +275,7 @@ body{background:var(--bg);color:var(--txt);min-height:100vh;padding:14px 14px 42
     </div>
   </div>
 
+  <!-- THIRDREALITY ZIGBEE SMART PLUG + GEN3 AUTOMATION TOOLS -->
   <div class="card">
     <div class="sec-hdr">
       <span class="sec-title">ThirdReality Zigbee Smart Plug</span>
@@ -316,6 +302,7 @@ body{background:var(--bg);color:var(--txt);min-height:100vh;padding:14px 14px 42
       <button id="plugSafeBtn" class="pill-btn act" onclick="sendCmd('PLUG:SAFE:T')">🛡 Fail-Safe: ON</button>
     </div>
 
+    <!-- GEN3 SMART PLUG AUTOMATION TOOLS -->
     <div class="auto-row">
       <div>
         Dreo Wattage Verify & Auto-Retry
@@ -339,7 +326,7 @@ body{background:var(--bg);color:var(--txt);min-height:100vh;padding:14px 14px 42
     </div>
 
     <div class="sec-hdr" style="margin-top:11px;margin-bottom:0;">
-      <span style="font-size:10.5px;color:var(--sub);font-weight:700;">Gen3 15A Metering • Auto-Cutout Watchdog</span>
+      <span class="sec-sub">Gen3 15A Metering • Auto-Cutout Watchdog</span>
       <div style="display:flex;align-items:center;gap:8px;">
         <span id="plugKwh" style="font-size:12px;font-weight:800;color:#fff;">0.00 kWh</span>
         <button class="tmr-pill" style="padding:4px 9px;" onclick="sendCmd('PLUG:RESET_KWH')">Reset</button>
@@ -348,9 +335,9 @@ body{background:var(--bg);color:var(--txt);min-height:100vh;padding:14px 14px 42
   </div>
 </div>
 
-<!-- BOTTOM SYNC BAR -->
+<!-- SHARED BOTTOM SYNC BAR -->
 <div class="sync-bar">
-  <button id="cellBtn" class="pill-btn org" onclick="setGridMode(false)">On-Grid (Cell)</button>
+  <button id="cellBtn" class="pill-btn act" onclick="setGridMode(false)">On-Grid (Cell)</button>
   <button id="bleBtn" class="pill-btn" onclick="setGridMode(true)">Off-Grid (BLE)</button>
   <button class="pill-btn" onclick="fetchStatus()">Sync</button>
 </div>
@@ -379,7 +366,7 @@ const SVC_UUID = 0xFE59;
 const BRG_UUID = '8ec90002-f315-4f60-9fb8-838830daea50';
 
 let offGrid = false, bleDev = null, bleBrg = null;
-let curSet = 50, curIn = 52, heatOn = true, fuelMode = 'ELEC', dreoOn = false;
+let curSet = 66, curIn = 52, heatOn = true, fuelMode = 'ELEC', dreoOn = false;
 
 function toast(msg) {
   const t = document.getElementById('toast');
@@ -402,41 +389,36 @@ function togglePlugRule(cmd, el) {
 
 function drawDial() {
   const svg = document.getElementById('nestSvg');
-  const cx = 86, cy = 86, r1 = 68, r2 = 79, minT = 40, maxT = 80, startA = 135, sweepA = 270;
+  const cx = 111, cy = 111, r1 = 91, r2 = 103, minT = 40, maxT = 80, startA = 135, sweepA = 270;
   const setFrac = Math.min(1, Math.max(0, (curSet - minT) / (maxT - minT)));
   const inFrac = (curIn !== null && !isNaN(curIn)) ? Math.min(1, Math.max(0, (curIn - minT) / (maxT - minT))) : null;
-  const calling = heatOn && (curIn === null || curSet > curIn);
 
   let html = '';
-  for (let i = 0; i <= 54; i++) {
-    const f = i / 54, rad = (startA + f * sweepA) * Math.PI / 180;
+  for (let i = 0; i <= 52; i++) {
+    const f = i / 52, rad = (startA + f * sweepA) * Math.PI / 180;
     const x1 = cx + r1 * Math.cos(rad), y1 = cy + r1 * Math.sin(rad);
     const x2 = cx + r2 * Math.cos(rad), y2 = cy + r2 * Math.sin(rad);
-    const active = calling && f <= setFrac;
-    const col = active ? '#f97316' : 'rgba(148,163,184,0.24)';
-    html += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + col + '" stroke-width="' + (active ? 2.3 : 1.5) + '" stroke-linecap="round"/>';
+    const active = heatOn && f <= setFrac;
+    const col = active ? '#f97316' : 'rgba(148,163,184,0.22)';
+    html += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + col + '" stroke-width="' + (active ? 2.5 : 1.8) + '" stroke-linecap="round"/>';
   }
-
   const tRad = (startA + setFrac * sweepA) * Math.PI / 180;
-  html += '<line x1="' + (cx + (r1 - 5) * Math.cos(tRad)).toFixed(1) + '" y1="' + (cy + (r1 - 5) * Math.sin(tRad)).toFixed(1) + '" x2="' + (cx + (r2 + 3) * Math.cos(tRad)).toFixed(1) + '" y2="' + (cy + (r2 + 3) * Math.sin(tRad)).toFixed(1) + '" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>';
-
+  html += '<line x1="' + (cx + (r1 - 6) * Math.cos(tRad)).toFixed(1) + '" y1="' + (cy + (r1 - 6) * Math.sin(tRad)).toFixed(1) + '" x2="' + (cx + (r2 + 4) * Math.cos(tRad)).toFixed(1) + '" y2="' + (cy + (r2 + 4) * Math.sin(tRad)).toFixed(1) + '" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>';
   if (inFrac !== null) {
     const rad = (startA + inFrac * sweepA) * Math.PI / 180;
-    html += '<line x1="' + (cx + (r1 - 5) * Math.cos(rad)).toFixed(1) + '" y1="' + (cy + (r1 - 5) * Math.sin(rad)).toFixed(1) + '" x2="' + (cx + (r2 + 3) * Math.cos(rad)).toFixed(1) + '" y2="' + (cy + (r2 + 3) * Math.sin(rad)).toFixed(1) + '" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round"/>';
+    html += '<line x1="' + (cx + (r1 - 6) * Math.cos(rad)).toFixed(1) + '" y1="' + (cy + (r1 - 6) * Math.sin(rad)).toFixed(1) + '" x2="' + (cx + (r2 + 4) * Math.cos(rad)).toFixed(1) + '" y2="' + (cy + (r2 + 4) * Math.sin(rad)).toFixed(1) + '" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round"/>';
   }
-
   svg.innerHTML = html;
   document.getElementById('dialSet').textContent = curSet + '°';
   document.getElementById('dialCur').textContent = (curIn !== null && !isNaN(curIn)) ? (Math.round(curIn) + '°') : '--°';
-  document.getElementById('nestFace').classList.toggle('heating', calling);
-  document.getElementById('dialMode').textContent = !heatOn ? 'HEAT OFF' : (calling ? (fuelMode + ' HEATING') : 'READY');
-
-  document.getElementById('p34Btn').classList.toggle('org', curSet === 34);
-  document.getElementById('p66Btn').classList.toggle('org', curSet === 66);
-  document.getElementById('fElecBtn').classList.toggle('org', fuelMode === 'ELEC');
-  document.getElementById('fPropBtn').classList.toggle('org', fuelMode === 'PROP');
-  document.getElementById('fAutoBtn').classList.toggle('org', fuelMode === 'AUTO');
+  document.getElementById('nestFace').classList.toggle('heating', heatOn);
+  document.getElementById('p34Btn').classList.toggle('act', curSet === 34);
+  document.getElementById('p66Btn').classList.toggle('act', curSet === 66);
+  document.getElementById('fElecBtn').classList.toggle('act', fuelMode === 'ELEC');
+  document.getElementById('fPropBtn').classList.toggle('act', fuelMode === 'PROP');
+  document.getElementById('fAutoBtn').classList.toggle('act', fuelMode === 'AUTO');
   document.getElementById('fuelLbl').textContent = fuelMode;
+  document.getElementById('dialMode').textContent = heatOn ? (fuelMode + ' HEATING') : 'HEAT OFF';
 }
 
 function setupTouch() {
@@ -463,11 +445,11 @@ function setTempDirect(t) { curSet = t; drawDial(); sendCmd('TEMP:' + curSet); }
 
 async function setGridMode(ble) {
   offGrid = ble;
-  document.getElementById('cellBtn').classList.toggle('org', !ble);
-  document.getElementById('bleBtn').classList.toggle('org', ble);
+  document.getElementById('cellBtn').classList.toggle('act', !ble);
+  document.getElementById('bleBtn').classList.toggle('act', ble);
   if (ble) {
     try { await pairBle(); await sendCmd('GETSTAT'); }
-    catch (e) { offGrid = false; document.getElementById('cellBtn').classList.add('org'); document.getElementById('bleBtn').classList.remove('org'); toast('BLE: ' + e.message); }
+    catch (e) { offGrid = false; document.getElementById('cellBtn').classList.add('act'); document.getElementById('bleBtn').classList.remove('act'); toast('BLE: ' + e.message); }
   } else fetchStatus();
 }
 
@@ -488,10 +470,6 @@ async function pairBle() {
 
 async function sendCmd(cmd) {
   if (cmd.startsWith('FUEL:')) fuelMode = cmd.split(':')[1];
-  if (cmd.startsWith('M:')) {
-    const m = parseInt(cmd.split(':')[1]);
-    for (let i = 0; i < 3; i++) document.getElementById('m' + i + 'Btn').classList.toggle('grn', i === m);
-  }
   drawDial();
   if (offGrid) {
     try { await pairBle(); await bleBrg.writeValue(new TextEncoder().encode(cmd)); toast('Command sent'); }
@@ -526,13 +504,13 @@ async function fetchStatus() {
       document.getElementById('syncLbl').textContent = 'LAST SYNCED ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
     }
   } catch (e) {
-    document.getElementById('connDot').textContent = 'Offline';
+    document.getElementById('connDot').textContent = '● Offline';
     document.getElementById('connDot').className = 'dot-off';
   }
 }
 
 function parseStatus(s, online) {
-  document.getElementById('connDot').textContent = online ? 'Online' : 'Offline';
+  document.getElementById('connDot').textContent = online ? '● Online' : '● Offline';
   document.getElementById('connDot').className = online ? 'dot-on' : 'dot-off';
 
   const mPwr = s.match(/Pwr:\s*([^|]+)/);
@@ -541,12 +519,12 @@ function parseStatus(s, online) {
   if (mBbat) document.getElementById('boronBat').textContent = '⚡ Boron ' + mBbat[1].trim();
 
   const mIn = s.match(/In:\s*([0-9.\-]+F)/), mOut = s.match(/Out:\s*([0-9.\-]+F)/), mH = s.match(/H:\s*([^/]+)\/([^\s|]+)/);
-  if (mIn) { curIn = parseFloat(mIn[1]); document.getElementById('inTempVal').textContent = mIn[1].replace('F','°F'); }
-  if (mOut) document.getElementById('outTempVal').textContent = mOut[1].replace('F','°F');
+  if (mIn) { curIn = parseFloat(mIn[1]); document.getElementById('inVal').textContent = mIn[1].replace('F','°F') + (mH ? ' 💧 ' + mH[1] : ''); }
+  if (mOut) document.getElementById('outVal').textContent = mOut[1].replace('F','°F') + (mH ? ' 💧 ' + mH[2] : '');
   if (mH) {
-    document.getElementById('inHumVal').textContent = '💧 ' + mH[1];
-    document.getElementById('dialHumVal').textContent = '💧 ' + mH[1];
-    document.getElementById('outHumVal').textContent = '💧 ' + mH[2];
+    document.getElementById('dialHumVal').textContent = mH[1];
+    const p = parseInt(mH[1]) || 48;
+    document.getElementById('dialHumArc').style.strokeDashoffset = (94.2 - (p / 100) * 94.2).toFixed(1);
   }
 
   const mSet = s.match(/Set:\s*(\d+)/), mHeat = s.match(/Heat:\s*(ON|OFF)/), mFuel = s.match(/Fuel:\s*(ELEC|PROP|AUTO)/);

@@ -255,7 +255,7 @@ body{margin:0;padding:12px 12px 28px;background:var(--bg);color:var(--txt);font-
 
     <div class="grid3">
       <button id="plugOnBtn" class="pill-btn" onclick="sendCmd('PLUG:1')">🔌 Plug ON</button>
-      <button id="plugOffBtn" class="pill-btn" onclick="sendCmd('PLUG:0')">🛑 Plug OFF</button>
+      <button id="plugOffBtn" class="pill-btn act" onclick="sendCmd('PLUG:0')">🛑 Plug OFF</button>
       <button id="plugSafeBtn" class="pill-btn act" onclick="sendCmd('PLUG:SAFE:T')">🛡 Fail-Safe: ON</button>
     </div>
 
@@ -535,6 +535,19 @@ async function sendCmd(cmd) {
     const m = parseInt(cmd.split(':')[1]);
     for (let i = 0; i < 3; i++) document.getElementById('m' + i + 'Btn').classList.toggle('grn', i === m);
   }
+  if (cmd === 'PLUG:1' || cmd === 'PLUG:0') {
+    const isOn = (cmd === 'PLUG:1');
+    document.getElementById('plugOnBtn').classList.toggle('act', isOn);
+    document.getElementById('plugOffBtn').classList.toggle('act', !isOn);
+    document.getElementById('plugStateBadge').textContent = (isOn ? 'ON' : 'OFF') + ' • 15A SAFE';
+    document.getElementById('plugStateBadge').classList.toggle('warn', !isOn);
+  }
+  if (cmd === 'PLUG:SAFE:T') {
+    const sb = document.getElementById('plugSafeBtn');
+    const nowOn = !sb.classList.contains('act');
+    sb.classList.toggle('act', nowOn);
+    sb.textContent = '🛡 Fail-Safe: ' + (nowOn ? 'ON' : 'OFF');
+  }
   drawDial();
   if (offGrid) {
     try { await pairBle(); await bleBrg.writeValue(new TextEncoder().encode(cmd)); toast('Command sent'); }
@@ -621,7 +634,13 @@ function parseStatus(s, online) {
   }
 
   const mPlug = s.match(/Plug:\s*(ON|OFF)/), mPw = s.match(/Pw:\s*([^|]+)/), mPv = s.match(/Pv:\s*([^|]+)/), mPa = s.match(/Pa:\s*([^|]+)/), mPkwh = s.match(/Pkwh:\s*([^|]+)/);
-  if (mPlug) document.getElementById('plugStateBadge').textContent = mPlug[1] + ' • 15A SAFE';
+  if (mPlug) {
+    const isOn = mPlug[1] === 'ON';
+    document.getElementById('plugStateBadge').textContent = mPlug[1] + ' • 15A SAFE';
+    document.getElementById('plugStateBadge').classList.toggle('warn', !isOn);
+    document.getElementById('plugOnBtn').classList.toggle('act', isOn);
+    document.getElementById('plugOffBtn').classList.toggle('act', !isOn);
+  }
   if (mPw) document.getElementById('plugWatts').textContent = mPw[1].trim();
   if (mPv) document.getElementById('plugVolts').textContent = mPv[1].trim();
   if (mPa) document.getElementById('plugAmps').textContent = mPa[1].trim();

@@ -455,7 +455,7 @@ function setTankVisual(idx, pct, active) {
 
 function drawDial() {
   const svg = document.getElementById('nestSvg');
-  const cx = 90, cy = 90, r1 = 68, r2 = 81, minT = 40, maxT = 80, startA = 135, sweepA = 270;
+  const cx = 90, cy = 90, r1 = 68, r2 = 81, minT = 40, maxT = 99, startA = 135, sweepA = 270;
   const setFrac = Math.min(1, Math.max(0, (curSet - minT) / (maxT - minT)));
   const inFrac = (curIn !== null && !isNaN(curIn)) ? Math.min(1, Math.max(0, (curIn - minT) / (maxT - minT))) : null;
   const hasCreds = Boolean(localStorage.getItem('rv_dev') && localStorage.getItem('rv_tok')) || offGrid;
@@ -508,7 +508,7 @@ function setupTouch() {
     if (ang < 0) ang += 360;
     let rel = (ang - 135 + 360) % 360;
     if (rel > 270) rel = (rel > 315) ? 0 : 270;
-    curSet = Math.round(40 + (rel / 270) * 40);
+    curSet = Math.round(40 + (rel / 270) * 59);
     drawDial();
   };
   bezel.addEventListener('pointerdown', e => { drag = true; bezel.setPointerCapture(e.pointerId); upd(e); });
@@ -518,7 +518,7 @@ function setupTouch() {
   });
 }
 
-function adjTemp(d) { curSet = Math.min(80, Math.max(34, curSet + d)); drawDial(); sendCmd('TEMP:' + curSet); }
+function adjTemp(d) { curSet = Math.min(99, Math.max(34, curSet + d)); drawDial(); sendCmd('TEMP:' + curSet); }
 function setTempDirect(t) { curSet = t; drawDial(); sendCmd('TEMP:' + curSet); }
 
 async function setGridMode(ble) {

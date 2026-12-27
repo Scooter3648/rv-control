@@ -8,11 +8,12 @@
 <title>2025 Keystone Classic Passport</title>
 <style>
   :root {
-    --bg: #0f172a;
-    --card: #1e293b;
+    --bg: #0b111e;
+    --card: #131c2e;
     --sub: #94a3b8;
     --acc: #38bdf8;
     --org: #f97316;
+    --org-grad: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
     --grn: #10b981;
     --red: #ef4444;
     --bdr: rgba(148, 163, 184, 0.14);
@@ -25,91 +26,173 @@
     max-width: 460px; margin-inline: auto;
   }
   .hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-  .hdr-title { font-size: 16px; font-weight: 800; letter-spacing: 0.2px; }
-  .hdr-sub { font-size: 11px; color: var(--sub); display: flex; align-items: center; gap: 6px; margin-top: 2px; }
-  .dot-on { color: var(--grn); font-weight: 700; }
-  .dot-off { color: var(--red); font-weight: 700; }
+  .hdr-title { font-size: 16px; font-weight: 800; letter-spacing: 0.3px; }
+  .hdr-sub { font-size: 11px; color: var(--sub); display: flex; align-items: center; gap: 6px; margin-top: 3px; }
+  .dot-on {
+    color: #34d399; font-weight: 700;
+    background: rgba(16, 185, 129, 0.14); padding: 2px 8px; border-radius: 99px;
+  }
+  .dot-off {
+    color: var(--red); font-weight: 700;
+    background: rgba(239, 68, 68, 0.14); padding: 2px 8px; border-radius: 99px;
+  }
   .gear-btn {
     background: var(--card); border: 1px solid var(--bdr); color: #e2e8f0;
     width: 36px; height: 36px; border-radius: 10px; font-size: 17px; cursor: pointer;
   }
   .tabs {
     display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-    background: #0b1120; padding: 4px; border-radius: 12px; margin-bottom: 12px;
+    background: #080d17; padding: 4px; border-radius: 13px; margin-bottom: 12px;
     border: 1px solid var(--bdr);
   }
   .tab-btn {
     background: transparent; border: none; color: var(--sub);
-    padding: 9px 6px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer;
+    padding: 10px 6px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
   }
-  .tab-btn.act { background: var(--card); color: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.3); }
-  .card { background: var(--card); border: 1px solid var(--bdr); border-radius: 16px; padding: 13px; margin-bottom: 11px; }
+  .tab-btn.act {
+    background: var(--org-grad); color: #fff;
+    box-shadow: 0 3px 10px rgba(249, 115, 22, 0.35);
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--bdr);
+    border-radius: 16px; padding: 13px; margin-bottom: 11px;
+  }
   .sec-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
   .sec-title { font-size: 13px; font-weight: 800; letter-spacing: 0.3px; color: #e2e8f0; }
-  .badge { font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: rgba(56, 189, 248, 0.14); color: var(--acc); }
+  .badge {
+    font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 99px;
+    background: rgba(56, 189, 248, 0.14); color: var(--acc);
+  }
   .badge.warn { background: rgba(249, 115, 22, 0.18); color: var(--org); }
-  .amb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 11px; }
-  .amb-box { background: #0f172a; border: 1px solid var(--bdr); border-radius: 14px; padding: 11px; text-align: center; cursor: pointer; }
+
+  /* Nest Dial & Side-by-Side Ambient Boxes */
+  .dial-stage {
+    display: grid; grid-template-columns: 88px 1fr 88px; align-items: center; gap: 6px;
+    margin: 4px 0 14px;
+  }
+  .amb-box {
+    background: #0b111e; border: 1px solid var(--bdr); border-radius: 14px;
+    padding: 10px 4px; text-align: center; cursor: pointer;
+  }
   .amb-box:active { transform: scale(0.98); }
-  .amb-lbl { font-size: 10px; font-weight: 800; letter-spacing: 0.7px; color: var(--sub); }
-  .amb-val { font-size: 27px; font-weight: 900; color: #fff; margin: 2px 0; }
-  .amb-hum { font-size: 11.5px; color: var(--acc); font-weight: 700; }
-  .nest-wrap { display: flex; flex-direction: column; align-items: center; margin: 4px 0 12px; }
+  .amb-lbl { font-size: 9.5px; font-weight: 800; letter-spacing: 0.5px; color: var(--sub); }
+  .amb-val { font-size: 16px; font-weight: 900; color: #fff; margin: 3px 0; }
+  .amb-hum { font-size: 10.5px; color: var(--acc); font-weight: 700; }
+
+  .nest-wrap { display: flex; justify-content: center; }
   .nest-ring {
-    position: relative; width: 186px; height: 186px; border-radius: 50%;
-    background: radial-gradient(circle at 50% 35%, #1e293b, #090d16 78%);
-    box-shadow: 0 10px 26px rgba(0,0,0,0.55), inset 0 0 0 2px rgba(148,163,184,0.16);
+    position: relative; width: 184px; height: 184px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 35%, #1e293b, #070b12 78%);
+    box-shadow: 0 10px 26px rgba(0,0,0,0.6), inset 0 0 0 2px rgba(148,163,184,0.16);
     display: flex; align-items: center; justify-content: center; touch-action: none;
   }
-  .nest-ring.heating { box-shadow: 0 10px 28px rgba(249,115,22,0.32), inset 0 0 0 2px rgba(249,115,22,0.45); }
-  .nest-svg { position: absolute; inset: 3px; width: 180px; height: 180px; }
+  .nest-ring.heating {
+    box-shadow: 0 10px 28px rgba(249,115,22,0.35), inset 0 0 0 2px rgba(249,115,22,0.5);
+  }
+  .nest-svg { position: absolute; inset: 2px; width: 180px; height: 180px; }
   .nest-core { position: relative; z-index: 2; text-align: center; pointer-events: none; }
-  .dial-mode { font-size: 10px; font-weight: 800; letter-spacing: 0.8px; color: var(--acc); }
+  .dial-top-in { font-size: 12px; font-weight: 800; color: var(--sub); margin-bottom: 1px; }
+  .dial-mode { font-size: 10px; font-weight: 800; letter-spacing: 0.9px; color: var(--acc); }
   .dial-mode.heating { color: var(--org); }
   .dial-big { font-size: 42px; font-weight: 900; line-height: 1.05; color: #fff; margin: 2px 0; }
   .dial-sub { font-size: 11px; color: var(--sub); font-weight: 700; }
-  .t-ctrls { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px; }
-  .step-btn { width: 44px; height: 38px; border-radius: 11px; border: 1px solid var(--bdr); background: #0f172a; color: #fff; font-size: 19px; font-weight: 800; cursor: pointer; }
-  .pill-btn { background: #0f172a; border: 1px solid var(--bdr); color: #cbd5e1; padding: 9px 10px; border-radius: 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
-  .pill-btn.act { background: var(--acc); color: #081221; border-color: var(--acc); }
-  .pill-btn.on { background: var(--org); color: #fff; border-color: var(--org); }
+
+  .pill-btn {
+    background: #1b2538; border: 1px solid var(--bdr); color: #e2e8f0;
+    padding: 10px 8px; border-radius: 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .pill-btn.act {
+    background: var(--org-grad); color: #fff; border-color: #fb923c;
+    box-shadow: 0 2px 8px rgba(249, 115, 22, 0.3);
+  }
+  .pill-btn.on {
+    background: var(--org-grad); color: #fff; border-color: #fb923c;
+  }
   .pill-btn.grn { background: var(--grn); color: #052e16; border-color: var(--grn); }
+
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
-  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+
+  /* Propane Tanks */
   .lp-wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
-  .lp-col { background: #0f172a; border: 1px solid var(--bdr); border-radius: 13px; padding: 9px 6px; text-align: center; }
+  .lp-col {
+    background: #0b111e; border: 1px solid var(--bdr); border-radius: 13px;
+    padding: 9px 6px; text-align: center;
+  }
   .lp-col.act { border-color: rgba(249,115,22,0.55); }
   .lp-pct { font-size: 18px; font-weight: 900; color: #fff; margin-top: 2px; }
   .lp-sub { font-size: 10.5px; color: var(--sub); font-weight: 700; }
   .lp-st { font-size: 9.5px; font-weight: 800; letter-spacing: 0.6px; color: var(--acc); margin-top: 2px; }
   .lp-col.act .lp-st { color: var(--org); }
-  .door-tile { background: #0f172a; border: 1px solid var(--bdr); border-radius: 11px; padding: 8px 4px; text-align: center; }
+
+  /* Doors */
+  .door-tile {
+    background: #0b111e; border: 1px solid var(--bdr); border-radius: 11px;
+    padding: 8px 4px; text-align: center;
+  }
   .door-tile.open { border-color: var(--red); background: rgba(239,68,68,0.16); }
   .door-nm { font-size: 10.5px; font-weight: 700; color: #cbd5e1; }
   .door-st { font-size: 10px; font-weight: 800; color: var(--grn); margin-top: 3px; }
   .door-tile.open .door-st { color: var(--red); }
+
+  /* Smart Plug */
   .plug-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 10px; }
-  .pm-box { background: #0f172a; border: 1px solid var(--bdr); border-radius: 11px; padding: 8px 6px; text-align: center; }
+  .pm-box {
+    background: #0b111e; border: 1px solid var(--bdr); border-radius: 11px;
+    padding: 8px 6px; text-align: center;
+  }
   .pm-val { font-size: 15px; font-weight: 900; color: #fff; }
   .pm-lbl { font-size: 10px; color: var(--sub); font-weight: 700; margin-top: 2px; }
-  .auto-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid var(--bdr); font-size: 12px; font-weight: 700; }
+  .auto-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 8px 0; border-top: 1px solid var(--bdr); font-size: 12px; font-weight: 700;
+  }
   .auto-row span { display: block; font-size: 10.5px; font-weight: 500; color: var(--sub); margin-top: 1px; }
-  .sw { width: 42px; height: 24px; border-radius: 99px; border: none; background: #334155; position: relative; cursor: pointer; flex-shrink: 0; }
-  .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: 0.18s; }
+  .sw {
+    width: 42px; height: 24px; border-radius: 99px; border: none; background: #334155;
+    position: relative; cursor: pointer; flex-shrink: 0;
+  }
+  .sw::after {
+    content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px;
+    border-radius: 50%; background: #fff; transition: 0.18s;
+  }
   .sw.on { background: var(--grn); }
   .sw.on::after { left: 21px; }
-  .tmr-pill { background: #0f172a; border: 1px solid var(--bdr); color: #cbd5e1; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .tmr-pill {
+    background: #0b111e; border: 1px solid var(--bdr); color: #cbd5e1;
+    border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+
+  /* Sync Footer */
   .sync-bar { display: grid; grid-template-columns: 1fr 1fr auto; gap: 7px; margin-top: 6px; }
   .sync-meta { text-align: center; font-size: 10.5px; color: var(--sub); font-weight: 700; margin-top: 7px; letter-spacing: 0.4px; }
-  .modal { display: none; position: fixed; inset: 0; background: rgba(2,6,23,0.82); z-index: 50; align-items: center; justify-content: center; padding: 16px; }
+
+  /* Modals & Toast */
+  .modal {
+    display: none; position: fixed; inset: 0; background: rgba(2,6,23,0.82);
+    z-index: 50; align-items: center; justify-content: center; padding: 16px;
+  }
   .modal.open { display: flex; }
-  .mbox { background: var(--card); border: 1px solid var(--bdr); border-radius: 18px; padding: 16px; width: 100%; max-width: 380px; }
+  .mbox {
+    background: var(--card); border: 1px solid var(--bdr); border-radius: 18px;
+    padding: 16px; width: 100%; max-width: 380px;
+  }
   .lbl { display: block; font-size: 11px; font-weight: 700; color: var(--sub); margin: 8px 0 4px; }
-  .inp { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--bdr); background: #0f172a; color: #fff; font-size: 13px; margin-bottom: 6px; }
-  .mbtn { width: 100%; padding: 10px; border-radius: 11px; border: 1px solid var(--bdr); background: #0f172a; color: #fff; font-size: 12.5px; font-weight: 700; margin-top: 7px; cursor: pointer; }
-  .mbtn.act { background: var(--acc); color: #081221; border-color: var(--acc); }
-  #toast { display: none; position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f172a; border: 1px solid var(--acc); color: #fff; padding: 8px 16px; border-radius: 99px; font-size: 12px; font-weight: 700; z-index: 90; }
+  .inp {
+    width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--bdr);
+    background: #0b111e; color: #fff; font-size: 13px; margin-bottom: 6px;
+  }
+  .mbtn {
+    width: 100%; padding: 10px; border-radius: 11px; border: 1px solid var(--bdr);
+    background: #0b111e; color: #fff; font-size: 12.5px; font-weight: 700; margin-top: 7px; cursor: pointer;
+  }
+  .mbtn.act { background: var(--org-grad); color: #fff; border-color: #fb923c; }
+  #toast {
+    display: none; position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0b111e; border: 1px solid var(--org); color: #fff;
+    padding: 8px 16px; border-radius: 99px; font-size: 12px; font-weight: 700; z-index: 90;
+  }
 </style>
 </head>
 <body>
@@ -118,12 +201,10 @@
 
 <div class="hdr">
   <div>
-    <div class="hdr-title">2025 Keystone Classic Passport</div>
+    <div class="hdr-title">2025 KEYSTONE CLASSIC PASSPORT</div>
     <div class="hdr-sub">
       <span id="connDot" class="dot-off">Connecting...</span>
-      <span>•</span>
       <span id="houseBat">🔋 House 12.8V</span>
-      <span>•</span>
       <span id="boronBat">⚡ Boron 88%</span>
     </div>
   </div>
@@ -131,50 +212,63 @@
 </div>
 
 <div class="tabs">
-  <button id="tab1Btn" class="tab-btn act" onclick="switchMenu(1)">🌡 Thermostat</button>
-  <button id="tab2Btn" class="tab-btn" onclick="switchMenu(2)">🚐 RV Controls</button>
+  <button id="tab1Btn" class="tab-btn act" onclick="switchMenu(1)">Thermostat</button>
+  <button id="tab2Btn" class="tab-btn" onclick="switchMenu(2)">RV Controls</button>
 </div>
 
+<!-- MENU 1: THERMOSTAT -->
 <div id="menu1">
-  <div class="amb-grid">
-    <div id="inAmbBox" class="amb-box">
-      <div class="amb-lbl">INSIDE RV</div>
-      <div id="inTempVal" class="amb-val">--.-°F</div>
-      <div id="inHumVal" class="amb-hum">💧 --%</div>
+  <div class="card">
+    <div class="sec-hdr">
+      <span class="sec-title">Heat Source</span>
+      <span id="fuelLbl" class="badge">ELEC</span>
     </div>
-    <div id="outAmbBox" class="amb-box">
-      <div class="amb-lbl">OUTSIDE</div>
-      <div id="outTempVal" class="amb-val">--.-°F</div>
-      <div id="outHumVal" class="amb-hum">💧 --%</div>
+    <div class="grid3">
+      <button id="fElecBtn" class="pill-btn act" onclick="sendCmd('FUEL:ELEC')">Electric</button>
+      <button id="fPropBtn" class="pill-btn" onclick="sendCmd('FUEL:PROP')">Propane</button>
+      <button id="fAutoBtn" class="pill-btn" onclick="sendCmd('FUEL:AUTO')">Auto</button>
     </div>
   </div>
 
   <div class="card">
-    <div class="sec-hdr">
-      <span class="sec-title">Dual-Fuel Climate</span>
-      <span id="fuelLbl" class="badge">ELEC</span>
-    </div>
-    <div class="nest-wrap">
-      <div id="nestRing" class="nest-ring">
-        <svg id="nestSvg" class="nest-svg" viewBox="0 0 180 180"></svg>
-        <div id="nestBezel" style="position:absolute;inset:0;border-radius:50%;cursor:grab;"></div>
-        <div class="nest-core">
-          <div id="dialMode" class="dial-mode">READY</div>
-          <div id="dialSet" class="dial-big">--°</div>
-          <div class="dial-sub">SET <span id="dialCur">50°</span> • <span id="dialHumVal">💧 --%</span></div>
+    <div class="dial-stage">
+      <div id="inAmbBox" class="amb-box">
+        <div class="amb-lbl">INSIDE RV</div>
+        <div id="inTempVal" class="amb-val">--.-°F</div>
+        <div id="inHumVal" class="amb-hum">💧 --%</div>
+      </div>
+
+      <div class="nest-wrap">
+        <div id="nestRing" class="nest-ring">
+          <svg id="nestSvg" class="nest-svg" viewBox="0 0 180 180"></svg>
+          <div id="nestBezel" style="position:absolute;inset:0;border-radius:50%;cursor:grab;"></div>
+          <div class="nest-core">
+            <div id="dialTopIn" class="dial-top-in">--°</div>
+            <div id="dialMode" class="dial-mode">READY</div>
+            <div id="dialCur" class="dial-big">66°</div>
+            <div class="dial-sub"><span id="dialHumVal">💧 --%</span></div>
+          </div>
         </div>
       </div>
+
+      <div id="outAmbBox" class="amb-box">
+        <div class="amb-lbl">OUTSIDE</div>
+        <div id="outTempVal" class="amb-val">--.-°F</div>
+        <div id="outHumVal" class="amb-hum">💧 --%</div>
+      </div>
     </div>
-    <div class="t-ctrls">
-      <button class="step-btn" onclick="adjTemp(-1)">−</button>
-      <button id="p34Btn" class="pill-btn" onclick="setTempDirect(34)">❄ 34° Off</button>
-      <button id="p66Btn" class="pill-btn" onclick="setTempDirect(66)">🏠 66°</button>
-      <button class="step-btn" onclick="adjTemp(1)">+</button>
+
+    <div class="grid4" style="margin-bottom:10px;">
+      <button class="pill-btn" onclick="adjTemp(-1)">- 1°</button>
+      <button id="p34Btn" class="pill-btn" onclick="setTempDirect(34)">34°</button>
+      <button id="p66Btn" class="pill-btn act" onclick="setTempDirect(66)">66°</button>
+      <button class="pill-btn" onclick="adjTemp(1)">+ 1°</button>
     </div>
+
     <div class="grid3">
-      <button id="fElecBtn" class="pill-btn act" onclick="sendCmd('FUEL:ELEC')">⚡ Electric</button>
-      <button id="fPropBtn" class="pill-btn" onclick="sendCmd('FUEL:PROP')">🔥 Propane</button>
-      <button id="fAutoBtn" class="pill-btn" onclick="sendCmd('FUEL:AUTO')">🔄 Auto</button>
+      <button id="m0Btn" class="pill-btn act" onclick="sendCmd('M:0')">Disarmed</button>
+      <button id="m1Btn" class="pill-btn" onclick="sendCmd('M:1')">Home</button>
+      <button id="m2Btn" class="pill-btn" onclick="sendCmd('M:2')">Away</button>
     </div>
   </div>
 
@@ -183,27 +277,18 @@
       <span class="sec-title">Dreo Electric Heater (IR)</span>
       <span id="dreoHdrBadge" class="badge">STANDBY</span>
     </div>
-    <div class="grid4">
-      <button class="pill-btn" onclick="sendCmd('DREO:ON')">Power</button>
-      <button class="pill-btn" onclick="sendCmd('DREO:MODE')">Heat/Eco</button>
-      <button class="pill-btn" onclick="sendCmd('DREO:OSC')">Oscillate</button>
-      <button class="pill-btn" onclick="sendCmd('DREO:OFF')">Off</button>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="sec-hdr">
-      <span class="sec-title">Security Perimeter</span>
-      <span class="badge">Boron LTE</span>
-    </div>
     <div class="grid3">
-      <button id="m0Btn" class="pill-btn act" onclick="sendCmd('M:0')">Disarmed</button>
-      <button id="m1Btn" class="pill-btn" onclick="sendCmd('M:1')">Home</button>
-      <button id="m2Btn" class="pill-btn" onclick="sendCmd('M:2')">Away</button>
+      <button class="pill-btn" onclick="sendCmd('DREO:ON')">⚡ Power</button>
+      <button class="pill-btn" onclick="sendCmd('DREO:MODE')">🔥 Mode</button>
+      <button class="pill-btn" onclick="sendCmd('DREO:OSC')">🌀 Oscillate</button>
+      <button class="pill-btn" onclick="sendCmd('DREO:UP')">+ Temp +</button>
+      <button class="pill-btn" onclick="sendCmd('DREO:DN')">- Temp -</button>
+      <button class="pill-btn" onclick="sendCmd('DREO:TMR')">⏱ Timer</button>
     </div>
   </div>
 </div>
 
+<!-- MENU 2: RV CONTROLS -->
 <div id="menu2" style="display:none;">
   <div class="card">
     <div class="sec-hdr">
@@ -223,9 +308,11 @@
         <div id="t1Sub" class="lp-sub">Auto-draw</div>
         <div id="t1State" class="lp-st">ACTIVE</div>
       </div>
+
       <div id="autoChgLbl" style="text-align:center;font-size:10.5px;color:var(--sub);font-weight:700;line-height:1.35;">
         Auto-Changeover:<br>Tank 1
       </div>
+
       <div id="lpCol2" class="lp-col">
         <svg width="44" height="60" viewBox="0 0 44 60">
           <rect id="t2Valve" x="18" y="2" width="8" height="5" rx="1" fill="#64748b"/>
@@ -356,7 +443,7 @@ const SVC_UUID = 0xFE59;
 const BRG_UUID = '8ec90002-f315-4f60-9fb8-838830daea50';
 
 let offGrid = false, bleDev = null, bleBrg = null;
-let curSet = 50, curIn = null, curOut = null, rawIn = null, rawOut = null;
+let curSet = 66, curIn = null, curOut = null, rawIn = null, rawOut = null;
 let heatOn = false, furnOn = false, dreoOn = false, fuelMode = 'ELEC', secMode = 0;
 let calTarget = 'IN', calDraft = 0.0;
 
@@ -515,7 +602,7 @@ function drawDial() {
   }
 
   svg.innerHTML = html;
-  document.getElementById('dialSet').textContent = (curIn !== null && !isNaN(curIn)) ? (Math.round(curIn) + '°') : '--°';
+  document.getElementById('dialTopIn').textContent = (curIn !== null && !isNaN(curIn)) ? (Math.round(curIn) + '°') : '--°';
   document.getElementById('dialCur').textContent = curSet + '°';
   const modeEl = document.getElementById('dialMode');
   const activeFuel = furnOn ? 'PROP' : (dreoOn ? 'ELEC' : fuelMode);

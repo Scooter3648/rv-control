@@ -3,605 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>2025 Keystone Classic Passport</title>
-<style>
-:root{
-  --bg:#0b1120;--card:#131c31;--card2:#0f172a;--bdr:#1e293b;
-  --txt:#f8fafc;--sub:#94a3b8;--sky:#bae6fd;--skyTxt:#0f172a;
-  --teal:#14b8a6;--grn:#22c55e;--org:#f97316;--red:#ef4444;
-  --org3d:linear-gradient(180deg,#fb923c 0%,#ea580c 55%,#c2410c 100%);
-  --orgShd:0 4px 12px rgba(234,88,12,.45),inset 0 1px 1px rgba(255,255,255,.45),inset 0 -2px 3px rgba(124,45,18,.6);
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-body{margin:0;padding:12px 12px 28px;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:480px;margin-inline:auto;}
-.hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
-.hdr h1{font-size:15px;font-weight:900;letter-spacing:.4px;margin:0;}
-.gear-btn{background:var(--card);border:1px solid var(--bdr);color:var(--sub);border-radius:10px;width:34px;height:34px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
-.status-bar{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:7px 10px;font-size:11.5px;font-weight:700;margin-bottom:10px;flex-wrap:wrap;}
-.dot-on{background:rgba(34,197,94,.16);color:#4ade80;border:1px solid rgba(34,197,94,.35);padding:2px 8px;border-radius:99px;}
-.dot-off{background:rgba(239,68,68,.16);color:#f87171;border:1px solid rgba(239,68,68,.35);padding:2px 8px;border-radius:99px;}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:4px;margin-bottom:12px;}
-.tab-btn{border:1px solid transparent;border-radius:10px;padding:9px;font-size:13px;font-weight:800;cursor:pointer;background:transparent;color:var(--sub);transition:.15s;}
-.tab-btn.act{background:var(--org3d);color:#fff;border-color:#fdba74;box-shadow:var(--orgShd);text-shadow:0 1px 2px rgba(0,0,0,.35);}
-.card{background:var(--card);border:1px solid var(--bdr);border-radius:18px;padding:14px;margin-bottom:12px;}
-.sec-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
-.sec-title{font-size:13px;font-weight:800;color:#e2e8f0;}
-.badge{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:99px;background:rgba(56,189,248,.14);color:#38bdf8;border:1px solid rgba(56,189,248,.3);}
-.badge.warn{background:rgba(249,115,22,.14);color:#fb923c;border-color:rgba(249,115,22,.32);}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-.pill-btn{background:var(--card2);border:1px solid var(--bdr);color:#e2e8f0;border-radius:12px;padding:10px 6px;font-size:12px;font-weight:800;cursor:pointer;text-align:center;transition:.15s;}
-.pill-btn.act,.pill-btn.grn,.pill-btn.on,.mbtn.act{background:var(--org3d);color:#fff;border-color:#fdba74;box-shadow:var(--orgShd);text-shadow:0 1px 2px rgba(0,0,0,.35);}
-.thermo-stage{display:grid;grid-template-columns:78px 1fr 78px;align-items:center;gap:4px;margin:12px 0;}
-.amb-box{background:var(--card2);border:1px solid var(--bdr);border-radius:14px;padding:10px 4px;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;}
-.amb-lbl{font-size:9.5px;font-weight:800;color:var(--sub);letter-spacing:.4px;}
-.amb-val{font-size:17px;font-weight:900;color:#fff;margin:3px 0;}
-.amb-hum{font-size:11px;font-weight:700;color:#38bdf8;}
-.nest-wrap{position:relative;width:194px;height:194px;margin:0 auto;display:flex;align-items:center;justify-content:center;touch-action:none;border-radius:50%;background:linear-gradient(145deg,#cbd5e1 0%,#475569 38%,#1e293b 65%,#94a3b8 100%);padding:7px;box-shadow:0 12px 28px rgba(0,0,0,.65),inset 0 1px 2px rgba(255,255,255,.55);}
-.nest-ring{position:absolute;inset:7px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#162033 0%,#080d17 78%,#05080f 100%);border:2px solid #0f172a;box-shadow:inset 0 6px 18px rgba(0,0,0,.85);transition:background .25s ease;}
-.nest-ring.heating{background:radial-gradient(circle at 50% 35%,#3b1908 0%,#180a04 78%,#090402 100%);}
-.nest-svg{position:absolute;inset:7px;width:180px;height:180px;pointer-events:none;filter:drop-shadow(0 0 4px rgba(56,189,248,.45));transition:filter .25s ease;}
-.nest-svg.heating{filter:drop-shadow(0 0 5px rgba(249,115,22,.65));}
-.nest-core{position:relative;z-index:2;text-align:center;pointer-events:none;}
-.nest-set{font-size:13px;font-weight:800;color:#94a3b8;}
-.nest-mode{font-size:10px;font-weight:900;color:#38bdf8;letter-spacing:.8px;margin-top:2px;}
-.nest-mode.heating{color:#fb923c;}
-.nest-cur{font-size:42px;font-weight:900;line-height:1.05;color:#fff;margin:2px 0;letter-spacing:-1px;}
-.nest-hum{font-size:11.5px;font-weight:700;color:#38bdf8;}
-.lp-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;}
-.lp-col{background:var(--card2);border:1px solid var(--bdr);border-radius:14px;padding:10px;text-align:center;}
-.lp-col.act{border-color:rgba(249,115,22,.45);}
-.lp-pct{font-size:18px;font-weight:900;color:#fff;}
-.lp-sub{font-size:11px;color:var(--sub);font-weight:700;}
-.lp-st{font-size:10px;font-weight:800;color:#38bdf8;margin-top:2px;}
-.lp-col.act .lp-st{color:#fb923c;}
-.door-tile{background:var(--card2);border:1px solid var(--bdr);border-radius:12px;padding:9px 6px;text-align:center;}
-.door-tile.open{border-color:var(--red);background:rgba(239,68,68,.14);}
-.door-nm{font-size:11px;font-weight:800;color:#e2e8f0;}
-.door-st{font-size:10px;font-weight:800;color:#4ade80;margin-top:2px;}
-.door-tile.open .door-st{color:#f87171;}
-.plug-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;}
-.pm-box{background:var(--card2);border:1px solid var(--bdr);border-radius:12px;padding:8px;text-align:center;}
-.pm-val{font-size:15px;font-weight:900;color:#fff;}
-.pm-lbl{font-size:10px;color:var(--sub);font-weight:700;margin-top:2px;}
-.auto-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--bdr);font-size:12px;font-weight:700;}
-.auto-row span{display:block;font-size:10.5px;color:var(--sub);font-weight:500;margin-top:2px;}
-.sw{width:42px;height:24px;border-radius:99px;background:#334155;border:none;position:relative;cursor:pointer;flex-shrink:0;}
-.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.18s;}
-.sw.on{background:#22c55e;}
-.sw.on::after{left:21px;}
-.tmr-pill{background:var(--card2);border:1px solid var(--bdr);color:var(--sub);border-radius:8px;font-size:10.5px;font-weight:800;cursor:pointer;}
-.sync-bar{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:6px;}
-.sync-meta{text-align:center;font-size:10px;font-weight:800;color:var(--sub);letter-spacing:.5px;margin-top:8px;}
-.modal{display:none;position:fixed;inset:0;background:rgba(2,6,23,.82);z-index:50;align-items:center;justify-content:center;padding:16px;}
-.modal.open{display:flex;}
-.mbox{background:var(--card);border:1px solid var(--bdr);border-radius:18px;padding:16px;width:100%;max-width:380px;}
-.lbl{display:block;font-size:11px;font-weight:800;color:var(--sub);margin:8px 0 4px;}
-.inp{width:100%;background:var(--card2);border:1px solid var(--bdr);color:#fff;border-radius:10px;padding:10px;font-size:13px;}
-.mbtn{width:100%;background:var(--card2);border:1px solid var(--bdr);color:#e2e8f0;border-radius:12px;padding:11px;font-size:13px;font-weight:800;cursor:pointer;margin-top:8px;}
-#toast{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;border:1px solid #38bdf8;padding:8px 16px;border-radius:99px;font-size:12px;font-weight:800;z-index:99;}
-</style>
-</head>
-<body>
-<div id="toast"></div>
-
-<div class="hdr">
-  <h1>2025 KEYSTONE CLASSIC PASSPORT</h1>
-  <button class="gear-btn" onclick="openModal()">⚙</button>
-</div>
-
-<div class="status-bar">
-  <span id="connDot" class="dot-on">Online</span>
-  <span id="houseBat">🔋 House 12.8V OK</span>
-  <span id="boronBat">⚡ Boron 79% 4.02V</span>
-</div>
-
-<div class="tabs">
-  <button id="tab1Btn" class="tab-btn act" onclick="switchMenu(1)">Thermostat</button>
-  <button id="tab2Btn" class="tab-btn" onclick="switchMenu(2)">RV Controls</button>
-</div>
-
-<!-- MENU 1: THERMOSTAT & DREO IR -->
-<div id="menu1">
-  <div class="card">
-    <div class="sec-hdr">
-      <span class="sec-title">Heat Source</span>
-      <span id="fuelLbl" class="badge">ELEC</span>
-    </div>
-    <div class="grid3">
-      <button id="fElecBtn" class="pill-btn act" onclick="sendCmd('FUEL:ELEC')">Electric</button>
-      <button id="fPropBtn" class="pill-btn" onclick="sendCmd('FUEL:PROP')">Propane</button>
-      <button id="fAutoBtn" class="pill-btn" onclick="sendCmd('FUEL:AUTO')">Auto</button>
-    </div>
-
-    <div class="thermo-stage">
-      <div id="inAmbBox" class="amb-box" title="Hold 0.5s to calibrate">
-        <div class="amb-lbl">INSIDE RV</div>
-        <div id="inTempVal" class="amb-val">--.-°F</div>
-        <div id="inHumVal" class="amb-hum">💧 --%</div>
-      </div>
-
-      <div id="nestBezel" class="nest-wrap">
-        <div id="nestRing" class="nest-ring"></div>
-        <svg id="nestSvg" class="nest-svg" viewBox="0 0 180 180"></svg>
-        <div class="nest-core">
-          <div id="dialSet" class="nest-set">--°</div>
-          <div id="dialMode" class="nest-mode">READY</div>
-          <div id="dialCur" class="nest-cur">50°</div>
-          <div id="dialHumVal" class="nest-hum">💧 --%</div>
-        </div>
-      </div>
-
-      <div id="outAmbBox" class="amb-box" title="Hold 0.5s to calibrate">
-        <div class="amb-lbl">OUTSIDE</div>
-        <div id="outTempVal" class="amb-val">--.-°F</div>
-        <div id="outHumVal" class="amb-hum">💧 --%</div>
-      </div>
-    </div>
-
-    <div class="grid4" style="margin-bottom:8px;">
-      <button class="pill-btn" onclick="adjTemp(-1)">- 1°</button>
-      <button id="p34Btn" class="pill-btn" onclick="setTempDirect(34)">34°</button>
-      <button id="p66Btn" class="pill-btn" onclick="setTempDirect(66)">66°</button>
-      <button class="pill-btn" onclick="adjTemp(1)">+ 1°</button>
-    </div>
-
-    <div class="grid3">
-      <button id="m0Btn" class="pill-btn act" onclick="sendCmd('M:0')">Disarmed</button>
-      <button id="m1Btn" class="pill-btn" onclick="sendCmd('M:1')">Home</button>
-      <button id="m2Btn" class="pill-btn" onclick="sendCmd('M:2')">Away</button>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="sec-hdr">
-      <span class="sec-title">Dreo Electric Heater (IR)</span>
-      <span id="dreoHdrBadge" class="badge">STANDBY</span>
-    </div>
-    <div class="grid3" style="margin-bottom:8px;">
-      <button class="pill-btn" onclick="sendCmd('DREO:PWR')">⚡ Power</button>
-      <button class="pill-btn" onclick="sendCmd('DREO:MODE')">🔥 Mode</button>
-      <button class="pill-btn" onclick="sendCmd('DREO:OSC')">🌀 Oscillate</button>
-    </div>
-    <div class="grid3">
-      <button class="pill-btn" onclick="sendCmd('DREO:UP')">+ Temp +</button>
-      <button class="pill-btn" onclick="sendCmd('DREO:DN')">- Temp -</button>
-      <button class="pill-btn" onclick="sendCmd('DREO:TMR')">⏱ Timer</button>
-    </div>
-  </div>
-</div>
-
-<!-- MENU 2: PROPANE, RELAYS, DOORS & SMART PLUG -->
-<div id="menu2" style="display:none;">
-  <div class="card">
-    <div class="sec-hdr">
-      <span class="sec-title">Propane Tanks (Dual 20 lb)</span>
-      <button class="tmr-pill" style="padding:4px 9px;" onclick="sendCmd('PROP:SWAP')">⇄ Swap</button>
-    </div>
-    <div class="lp-grid">
-      <div id="lpCol1" class="lp-col act">
-        <svg width="44" height="60" viewBox="0 0 44 60">
-          <rect id="t1Valve" x="18" y="2" width="8" height="5" rx="1" fill="#f97316"/>
-          <path id="t1Collar" d="M13 7 H31 V12 H13 Z" fill="none" stroke="#f97316" stroke-width="2"/>
-          <rect id="t1Bar" x="11" y="21" width="22" height="31" rx="4" fill="#f97316" opacity="0.85"/>
-          <rect id="t1Shell" x="10" y="12" width="24" height="41" rx="7" fill="none" stroke="#f97316" stroke-width="2.2"/>
-          <path id="t1Foot" d="M14 53 H30 V57 H14 Z" fill="none" stroke="#f97316" stroke-width="2"/>
-        </svg>
-        <div id="t1Pct" class="lp-pct">78%</div>
-        <div id="t1Sub" class="lp-sub">Auto-draw</div>
-        <div id="t1State" class="lp-st">ACTIVE</div>
-      </div>
-
-      <div id="autoChgLbl" style="text-align:center;font-size:10.5px;font-weight:800;color:var(--sub);">Auto-Changeover:<br>Tank 1</div>
-
-      <div id="lpCol2" class="lp-col">
-        <svg width="44" height="60" viewBox="0 0 44 60">
-          <rect id="t2Valve" x="18" y="2" width="8" height="5" rx="1" fill="#64748b"/>
-          <path id="t2Collar" d="M13 7 H31 V12 H13 Z" fill="none" stroke="#64748b" stroke-width="2"/>
-          <rect id="t2Bar" x="11" y="35" width="22" height="17" rx="4" fill="#38bdf8" opacity="0.85"/>
-          <rect id="t2Shell" x="10" y="12" width="24" height="41" rx="7" fill="none" stroke="#64748b" stroke-width="2.2"/>
-          <path id="t2Foot" d="M14 53 H30 V57 H14 Z" fill="none" stroke="#64748b" stroke-width="2"/>
-        </svg>
-        <div id="t2Pct" class="lp-pct">42%</div>
-        <div id="t2Sub" class="lp-sub">Reserve</div>
-        <div id="t2State" class="lp-st">STANDBY</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="sec-hdr">
-      <span class="sec-title">12V Relays</span>
-      <span class="badge">5m Auto-Off</span>
-    </div>
-    <div class="grid2">
-      <button id="r1Btn" class="pill-btn" onclick="sendCmd('R1:T')">💡 Awning Lights</button>
-      <button id="r2Btn" class="pill-btn" onclick="sendCmd('R2:T')">💧 Water Pump</button>
-      <button id="r3Btn" class="pill-btn" onclick="sendCmd('R3:T')">🔥 Water Heater</button>
-      <button id="r4Btn" class="pill-btn" onclick="sendCmd('R4:T')">⚡ Aux 12V</button>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="sec-hdr">
-      <span class="sec-title">Doors & Compartments</span>
-      <span id="doorHdrLbl" class="badge">All Secure</span>
-    </div>
-    <div class="grid4">
-      <div id="d1Tile" class="door-tile"><div class="door-nm">Entry</div><div id="d1St" class="door-st">CLOSED</div></div>
-      <div id="d2Tile" class="door-tile"><div class="door-nm">Front Bay</div><div id="d2St" class="door-st">CLOSED</div></div>
-      <div id="d3Tile" class="door-tile"><div class="door-nm">Rear Bay</div><div id="d3St" class="door-st">CLOSED</div></div>
-      <div id="d4Tile" class="door-tile"><div class="door-nm">Propane</div><div id="d4St" class="door-st">CLOSED</div></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="sec-hdr">
-      <span class="sec-title">ThirdReality Smart Plug</span>
-      <span id="plugStateBadge" class="badge warn">OFF • 15A SAFE</span>
-    </div>
-    <div class="plug-metrics">
-      <div class="pm-box">
-        <div id="plugWatts" class="pm-val">0 W</div>
-        <div class="pm-lbl">Heater Load</div>
-      </div>
-      <div class="pm-box">
-        <div id="plugVolts" class="pm-val">120.4 V</div>
-        <div class="pm-lbl">AC Shore</div>
-      </div>
-      <div class="pm-box">
-        <div id="plugAmps" class="pm-val">0.0 A</div>
-        <div class="pm-lbl">Current</div>
-      </div>
-    </div>
-
-    <div class="grid3">
-      <button id="plugOnBtn" class="pill-btn" onclick="sendCmd('PLUG:1')">🔌 Plug ON</button>
-      <button id="plugOffBtn" class="pill-btn act" onclick="sendCmd('PLUG:0')">🛑 Plug OFF</button>
-      <button id="plugSafeBtn" class="pill-btn act" onclick="sendCmd('PLUG:SAFE:T')">🛡 Fail-Safe: ON</button>
-    </div>
-
-    <div class="auto-row">
-      <div>
-        Dreo Wattage Verify & Auto-Retry
-        <span>Confirms &gt;500W draw after IR blast; retries once if 0W</span>
-      </div>
-      <button id="swDreoVerify" class="sw on" onclick="togglePlugRule('PLUG:VERIFY:T', this)"></button>
-    </div>
-    <div class="auto-row">
-      <div>
-        Pedestal Surge / Low-Volt Cutoff
-        <span>Auto-cuts plug outside 105V–132V shore power</span>
-      </div>
-      <button id="swVoltGuard" class="sw on" onclick="togglePlugRule('PLUG:VGUARD:T', this)"></button>
-    </div>
-    <div class="auto-row">
-      <div>
-        13.5A Breaker-Trip Guard
-        <span>Cuts load if draw exceeds 13.5A for &gt;5 seconds</span>
-      </div>
-      <button id="swAmpGuard" class="sw on" onclick="togglePlugRule('PLUG:AGUARD:T', this)"></button>
-    </div>
-
-    <div class="sec-hdr" style="margin-top:11px;margin-bottom:0;">
-      <span style="font-size:10.5px;color:var(--sub);font-weight:700;">Gen3 15A Metering • Auto-Cutout Watchdog</span>
-      <div style="display:flex;align-items:center;gap:8px;">
-        <span id="plugKwh" style="font-size:12px;font-weight:800;color:#fff;">0.00 kWh</span>
-        <button class="tmr-pill" style="padding:4px 9px;" onclick="sendCmd('PLUG:RESET_KWH')">Reset</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- BOTTOM SYNC BAR -->
-<div class="sync-bar">
-  <button id="cellBtn" class="pill-btn act" onclick="setGridMode(false)">On-Grid (Cell)</button>
-  <button id="bleBtn" class="pill-btn" onclick="setGridMode(true)">Off-Grid (BLE)</button>
-  <button class="pill-btn" onclick="manualSync()">Sync</button>
-</div>
-<div id="syncLbl" class="sync-meta">LAST SYNCED Just now</div>
-
-<!-- SENSOR CALIBRATION MODAL (0.5s HOLD ON INSIDE OR OUTSIDE TEMP) -->
-<div id="calModal" class="modal">
-  <div class="mbox">
-    <div class="sec-hdr">
-      <span id="calTitle" class="sec-title">Calibrate Inside RV Sensor</span>
-      <button class="gear-btn" onclick="closeCalModal()">✕</button>
-    </div>
-    <div style="text-align:center;margin:10px 0 14px;">
-      <div style="font-size:11px;color:var(--sub);font-weight:700;letter-spacing:.5px;">CALIBRATED READING</div>
-      <div id="calPreviewVal" style="font-size:32px;font-weight:900;color:#fff;margin:2px 0;">72.1°F</div>
-      <div id="calOffsetLbl" style="font-size:12px;color:#38bdf8;font-weight:700;">Offset: 0.0°F</div>
-    </div>
-    <div class="grid4" style="margin-bottom:10px;">
-      <button class="pill-btn" onclick="nudgeCal(-0.5)">-0.5°</button>
-      <button class="pill-btn" onclick="nudgeCal(-0.1)">-0.1°</button>
-      <button class="pill-btn" onclick="nudgeCal(0.1)">+0.1°</button>
-      <button class="pill-btn" onclick="nudgeCal(0.5)">+0.5°</button>
-    </div>
-    <button class="mbtn act" onclick="saveCal()">Save Calibration</button>
-    <button class="mbtn" onclick="nudgeCal(-calDraft)">Reset Offset (0.0°)</button>
-    <button class="mbtn" onclick="swapSensors()">⇄ Swap Inside / Outside Sensors</button>
-  </div>
-</div>
-
-<!-- HARDWARE CONNECTION SETTINGS MODAL -->
-<div id="cfgModal" class="modal">
-  <div class="mbox">
-    <div class="sec-hdr">
-      <span class="sec-title">Hardware Connection Settings</span>
-      <button class="gear-btn" onclick="closeModal()">✕</button>
-    </div>
-    <label class="lbl">Particle Boron Device ID</label>
-    <input type="text" id="devInp" class="inp" placeholder="24-char Device ID">
-    <label class="lbl">Particle Access Token</label>
-    <input type="password" id="tokInp" class="inp" placeholder="Access Token">
-    <button class="mbtn act" onclick="saveCreds()">Save Credentials</button>
-    <button class="mbtn" onclick="sendCmd('ZBJOIN')">Permit Zigbee Join</button>
-    <button class="mbtn" onclick="pairBle()">Pair XIAO ESP32-C6 (BLE)</button>
-  </div>
-</div>
-
-<script>
-const API_BASE = ['https:', '', 'api.particle.io', 'v1', 'devices', ''].join('/');
-const SVC_UUID = 0xFE59;
-const BRG_UUID = '8ec90002-f315-4f60-9fb8-838830daea50';
-
-let offGrid = false, bleDev = null, bleBrg = null;
-let curSet = 50, curIn = null, curOut = null, rawIn = null, rawOut = null;
-let heatOn = false, furnOn = false, dreoOn = false, fuelMode = 'ELEC', secMode = 0;
-let calTarget = 'IN', calDraft = 0.0;
-
-function toast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.style.display = 'block';
-  clearTimeout(window._tt);
-  window._tt = setTimeout(() => t.style.display = 'none', 2400);
-}
-
-function switchMenu(m) {
-  document.getElementById('menu1').style.display = m === 1 ? 'block' : 'none';
-  document.getElementById('menu2').style.display = m === 2 ? 'block' : 'none';
-  document.getElementById('tab1Btn').classList.toggle('act', m === 1);
-  document.getElementById('tab2Btn').classList.toggle('act', m === 2);
-}
-
-function setSecModeUI(m) {
-  secMode = m;
-  for (let i = 0; i < 3; i++) {
-    const btn = document.getElementById('m' + i + 'Btn');
-    btn.classList.remove('grn');
-    btn.classList.toggle('act', i === m);
-  }
-}
-
-function togglePlugRule(cmd, el) {
-  el.classList.toggle('on');
-  sendCmd(cmd);
-}
-
-function openCalModal(which) {
-  calTarget = which;
-  calDraft = parseFloat(localStorage.getItem('rv_cal_' + which.toLowerCase()) || '0') || 0;
-  document.getElementById('calTitle').textContent = (which === 'IN') ? 'Calibrate Inside RV Sensor' : 'Calibrate Outside Sensor';
-  updateCalPreview();
-  document.getElementById('calModal').classList.add('open');
-}
-
-function closeCalModal() {
-  document.getElementById('calModal').classList.remove('open');
-}
-
-function nudgeCal(delta) {
-  calDraft = Math.round((calDraft + delta) * 10) / 10;
-  updateCalPreview();
-}
-
-function updateCalPreview() {
-  const baseTemp = (calTarget === 'IN') ? (rawIn !== null ? rawIn : 70.0) : (rawOut !== null ? rawOut : 55.0);
-  const preview = (baseTemp + calDraft).toFixed(1);
-  const sign = calDraft > 0 ? '+' : '';
-  document.getElementById('calPreviewVal').textContent = preview + '°F';
-  document.getElementById('calOffsetLbl').textContent = 'Offset: ' + sign + calDraft.toFixed(1) + '°F';
-}
-
-function applyTempDisplays() {
-  const hasCreds = Boolean(localStorage.getItem('rv_dev') && localStorage.getItem('rv_tok')) || offGrid;
-  const calIn = parseFloat(localStorage.getItem('rv_cal_in') || '0') || 0;
-  const calOut = parseFloat(localStorage.getItem('rv_cal_out') || '0') || 0;
-  const baseIn = (rawIn !== null) ? rawIn : (hasCreds ? null : 52.0);
-  const baseOut = (rawOut !== null) ? rawOut : (hasCreds ? null : 46.0);
-
-  if (baseIn !== null && !isNaN(baseIn)) {
-    curIn = Math.round((baseIn + calIn) * 10) / 10;
-    document.getElementById('inTempVal').textContent = curIn.toFixed(1) + '°F';
-  } else {
-    curIn = null;
-    document.getElementById('inTempVal').textContent = '--.-°F';
-  }
-
-  if (baseOut !== null && !isNaN(baseOut)) {
-    curOut = Math.round((baseOut + calOut) * 10) / 10;
-    document.getElementById('outTempVal').textContent = curOut.toFixed(1) + '°F';
-  } else {
-    curOut = null;
-    document.getElementById('outTempVal').textContent = '--.-°F';
-  }
-}
-
-async function saveCal() {
-  const valStr = calDraft.toFixed(1);
-  localStorage.setItem('rv_cal_' + calTarget.toLowerCase(), valStr);
-  applyTempDisplays();
-  drawDial();
-  closeCalModal();
-  await sendCmd('CAL:' + calTarget + ':' + valStr);
-}
-
-async function swapSensors() {
-  const tmp = rawIn; rawIn = rawOut; rawOut = tmp;
-  applyTempDisplays();
-  drawDial();
-  closeCalModal();
-  await sendCmd('TEMP:SWAP');
-}
-
-function bindHoldCal(el, which) {
-  if (!el) return;
-  let timer = null;
-  const start = () => {
-    clearTimeout(timer);
-    timer = setTimeout(() => { openCalModal(which); }, 500);
-  };
-  const cancel = () => { clearTimeout(timer); };
-  el.addEventListener('pointerdown', start);
-  el.addEventListener('pointerup', cancel);
-  el.addEventListener('pointerleave', cancel);
-  el.addEventListener('pointercancel', cancel);
-  el.addEventListener('contextmenu', e => e.preventDefault());
-}
-
-function setTankVisual(idx, pct, active) {
-  const p = Math.min(100, Math.max(0, pct));
-  const h = Math.round((p / 100) * 40);
-  const y = 52 - h;
-  const col = active ? '#f97316' : '#64748b';
-  const fillCol = active ? '#f97316' : '#38bdf8';
-  document.getElementById('t' + idx + 'Pct').textContent = p + '%';
-  document.getElementById('t' + idx + 'Sub').textContent = active ? 'Auto-draw' : 'Reserve';
-  document.getElementById('t' + idx + 'State').textContent = active ? 'ACTIVE' : 'STANDBY';
-  document.getElementById('lpCol' + idx).classList.toggle('act', active);
-  document.getElementById('t' + idx + 'Collar').setAttribute('stroke', col);
-  document.getElementById('t' + idx + 'Valve').setAttribute('fill', col);
-  document.getElementById('t' + idx + 'Shell').setAttribute('stroke', col);
-  document.getElementById('t' + idx + 'Foot').setAttribute('stroke', col);
-  const bar = document.getElementById('t' + idx + 'Bar');
-  bar.setAttribute('y', y);
-  bar.setAttribute('height', h);
-  bar.setAttribute('fill', fillCol);
-}
-
-function drawDial() {
-  const svg = document.getElementById('nestSvg');
-  const cx = 90, cy = 90, r1 = 68, r2 = 81, minT = 40, maxT = 99, startA = 135, sweepA = 270;
-  const setFrac = Math.min(1, Math.max(0, (curSet - minT) / (maxT - minT)));
-  const inFrac = (curIn !== null && !isNaN(curIn)) ? Math.min(1, Math.max(0, (curIn - minT) / (maxT - minT))) : null;
-  const hasCreds = Boolean(localStorage.getItem('rv_dev') && localStorage.getItem('rv_tok')) || offGrid;
-  const relayActive = hasCreds ? (Boolean(furnOn) || Boolean(dreoOn)) : (curIn !== null && curSet > curIn);
-  const activeTickCol = relayActive ? '#f97316' : '#38bdf8';
-
-  document.getElementById('nestRing').classList.toggle('heating', relayActive);
-  svg.classList.toggle('heating', relayActive);
-
-  let html = '';
-  for (let i = 0; i <= 54; i++) {
-    const f = i / 54, rad = (startA + f * sweepA) * Math.PI / 180;
-    const x1 = cx + r1 * Math.cos(rad), y1 = cy + r1 * Math.sin(rad);
-    const x2 = cx + r2 * Math.cos(rad), y2 = cy + r2 * Math.sin(rad);
-    const active = f <= setFrac;
-    const col = active ? activeTickCol : 'rgba(148,163,184,0.20)';
-    html += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + col + '" stroke-width="' + (active ? 2.5 : 1.5) + '" stroke-linecap="round"/>';
-  }
-
-  const tRad = (startA + setFrac * sweepA) * Math.PI / 180;
-  html += '<line x1="' + (cx + (r1 - 5) * Math.cos(tRad)).toFixed(1) + '" y1="' + (cy + (r1 - 5) * Math.sin(tRad)).toFixed(1) + '" x2="' + (cx + (r2 + 3) * Math.cos(tRad)).toFixed(1) + '" y2="' + (cy + (r2 + 3) * Math.sin(tRad)).toFixed(1) + '" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round"/>';
-
-  if (inFrac !== null) {
-    const rad = (startA + inFrac * sweepA) * Math.PI / 180;
-    html += '<line x1="' + (cx + (r1 - 5) * Math.cos(rad)).toFixed(1) + '" y1="' + (cy + (r1 - 5) * Math.sin(rad)).toFixed(1) + '" x2="' + (cx + (r2 + 3) * Math.cos(rad)).toFixed(1) + '" y2="' + (cy + (r2 + 3) * Math.sin(rad)).toFixed(1) + '" stroke="#10b981" stroke-width="3.0" stroke-linecap="round"/>';
-  }
-
-  svg.innerHTML = html;
-  document.getElementById('dialSet').textContent = (curIn !== null && !isNaN(curIn)) ? (Math.round(curIn) + '°') : '--°';
-  document.getElementById('dialCur').textContent = curSet + '°';
-  const modeEl = document.getElementById('dialMode');
-  const activeFuel = furnOn ? 'PROP' : (dreoOn ? 'ELEC' : fuelMode);
-  modeEl.textContent = relayActive ? (activeFuel + ' HEATING') : 'READY';
-  modeEl.classList.toggle('heating', relayActive);
-
-  document.getElementById('p34Btn').classList.toggle('act', curSet === 34);
-  document.getElementById('p66Btn').classList.toggle('act', curSet === 66);
-  document.getElementById('fElecBtn').classList.toggle('act', fuelMode === 'ELEC');
-  document.getElementById('fPropBtn').classList.toggle('act', fuelMode === 'PROP');
-  document.getElementById('fAutoBtn').classList.toggle('act', fuelMode === 'AUTO');
-  document.getElementById('fuelLbl').textContent = fuelMode;
-}
-
-function setupTouch() {
-  const bezel = document.getElementById('nestBezel');
-  let drag = false, last = curSet;
-  const upd = (e) => {
-    const pt = e.touches ? e.touches[0] : e, r = bezel.getBoundingClientRect();
-    let ang = Math.atan2(pt.clientY - (r.top + r.height / 2), pt.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
-    if (ang < 0) ang += 360;
-    let rel = (ang - 135 + 360) % 360;
-    if (rel > 270) rel = (rel > 315) ? 0 : 270;
-    curSet = Math.round(40 + (rel / 270) * 59);
-    drawDial();
-  };
-  bezel.addEventListener('pointerdown', e => { drag = true; bezel.setPointerCapture(e.pointerId); upd(e); });
-  bezel.addEventListener('pointermove', e => { if (drag) upd(e); });
-  bezel.addEventListener('pointerup', () => {
-    if (drag) { drag = false; if (curSet !== last) { last = curSet; sendCmd('TEMP:' + curSet); } }
-  });
-}
-
-function adjTemp(d) { curSet = Math.min(99, Math.max(34, curSet + d)); drawDial(); sendCmd('TEMP:' + curSet); }
-function setTempDirect(t) { curSet = t; drawDial(); sendCmd('TEMP:' + curSet); }
-
-async function setGridMode(ble) {
-  offGrid = ble;
-  document.getElementById('cellBtn').classList.toggle('act', !ble);
-  document.getElementById('bleBtn').classList.toggle('act', ble);
-  if (ble) {
-    try { await pairBle(); await sendCmd('GETSTAT'); }
-    catch (e) { offGrid = false; document.getElementById('cellBtn').classList.add('act'); document.getElementById('bleBtn').classList.remove('act'); toast('BLE: ' + e.message); }
-  } else fetchStatus();
-}
-
-async function pairBle() {
-  if (bleDev && bleDev.gatt.connected && bleBrg) return true;
-  bleDev = await navigator.bluetooth.requestDevice({ filters: [{ services: [SVC_UUID] }] });
-  const srv = await bleDev.gatt.connect();
-  const svc = await srv.getPrimaryService(SVC_UUID);
-  bleBrg = await svc.getCharacteristic(BRG_UUID);
-  await bleBrg.startNotifications();
-  bleBrg.addEventListener('characteristicvaluechanged', e => {
-    const txt = new TextDecoder().decode(e.target.value);
-    if (txt.startsWith('STAT:')) parseStatus(txt.slice(5), true);
-  });
-  toast('Paired XIAO ESP32-C6 (BLE)');
-  return true;
-}
-
-async function sendCmd(cmd) {
-  if (cmd.startsWith('FUEL:')) fuelMode = cmd.split(':')[1];
-  if (cmd.startsWith('M:')) setSecModeUI(parseInt(cmd.split(':')[1]));
-  if (cmd === 'PLUG:1' || cmd === 'PLUG:0') {
-    const isOn = (cmd === 'PLUG:1');
-    document.getElementById('plugOnBtn').classList.toggle('act', isOn);
-    document.getElementById('plugOffBtn').classList.toggle('act', !isOn);
-    document.getElementById('plugStateBadge').textContent = (isOn ? 'ON' : 'OFF') + ' • 15A SAFE';
-    document.getElementById('plugStateBadge').classList.toggle('warn', !isOn);
-  }
-  if (cmd === 'PLUG:SAFE:T') {
-    const sb = document.getElementById('plugSafeBtn');
-    const nowOn = !sb.classList.contains('act');
-    sb.classList.toggle('act', nowOn);
-    sb.textContent = '🛡 Fail-Safe: ' + (nowOn ? 'ON' : 'OFF');
-  }
-  drawDial();
-  if (offGrid) {
-    try { await pairBle(); await bleBrg.writeValue(new TextEncoder().encode(cmd)); toast('Command sent'); }
-    catch (e) { toast('BLE Error: ' + e.message); }
-    return;
-  }
-  <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>2025 Keystone Classic Passport</title>
@@ -623,10 +24,7 @@ async function sendCmd(cmd) {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     max-width: 460px; margin-inline: auto;
   }
-  .hdr {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 10px;
-  }
+  .hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
   .hdr-title { font-size: 16px; font-weight: 800; letter-spacing: 0.2px; }
   .hdr-sub { font-size: 11px; color: var(--sub); display: flex; align-items: center; gap: 6px; margin-top: 2px; }
   .dot-on { color: var(--grn); font-weight: 700; }
@@ -645,33 +43,17 @@ async function sendCmd(cmd) {
     padding: 9px 6px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer;
   }
   .tab-btn.act { background: var(--card); color: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.3); }
-  .card {
-    background: var(--card); border: 1px solid var(--bdr);
-    border-radius: 16px; padding: 13px; margin-bottom: 11px;
-  }
-  .sec-hdr {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 10px;
-  }
+  .card { background: var(--card); border: 1px solid var(--bdr); border-radius: 16px; padding: 13px; margin-bottom: 11px; }
+  .sec-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
   .sec-title { font-size: 13px; font-weight: 800; letter-spacing: 0.3px; color: #e2e8f0; }
-  .badge {
-    font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 99px;
-    background: rgba(56, 189, 248, 0.14); color: var(--acc);
-  }
+  .badge { font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: rgba(56, 189, 248, 0.14); color: var(--acc); }
   .badge.warn { background: rgba(249, 115, 22, 0.18); color: var(--org); }
-
-  /* Ambient Hero */
   .amb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 11px; }
-  .amb-box {
-    background: #0f172a; border: 1px solid var(--bdr); border-radius: 14px;
-    padding: 11px; text-align: center; cursor: pointer;
-  }
+  .amb-box { background: #0f172a; border: 1px solid var(--bdr); border-radius: 14px; padding: 11px; text-align: center; cursor: pointer; }
   .amb-box:active { transform: scale(0.98); }
   .amb-lbl { font-size: 10px; font-weight: 800; letter-spacing: 0.7px; color: var(--sub); }
   .amb-val { font-size: 27px; font-weight: 900; color: #fff; margin: 2px 0; }
   .amb-hum { font-size: 11.5px; color: var(--acc); font-weight: 700; }
-
-  /* Nest Thermostat Dial */
   .nest-wrap { display: flex; flex-direction: column; align-items: center; margin: 4px 0 12px; }
   .nest-ring {
     position: relative; width: 186px; height: 186px; border-radius: 50%;
@@ -679,118 +61,55 @@ async function sendCmd(cmd) {
     box-shadow: 0 10px 26px rgba(0,0,0,0.55), inset 0 0 0 2px rgba(148,163,184,0.16);
     display: flex; align-items: center; justify-content: center; touch-action: none;
   }
-  .nest-ring.heating {
-    box-shadow: 0 10px 28px rgba(249,115,22,0.32), inset 0 0 0 2px rgba(249,115,22,0.45);
-  }
+  .nest-ring.heating { box-shadow: 0 10px 28px rgba(249,115,22,0.32), inset 0 0 0 2px rgba(249,115,22,0.45); }
   .nest-svg { position: absolute; inset: 3px; width: 180px; height: 180px; }
-  .nest-core {
-    position: relative; z-index: 2; text-align: center; pointer-events: none;
-  }
-  .dial-mode {
-    font-size: 10px; font-weight: 800; letter-spacing: 0.8px; color: var(--acc);
-  }
+  .nest-core { position: relative; z-index: 2; text-align: center; pointer-events: none; }
+  .dial-mode { font-size: 10px; font-weight: 800; letter-spacing: 0.8px; color: var(--acc); }
   .dial-mode.heating { color: var(--org); }
   .dial-big { font-size: 42px; font-weight: 900; line-height: 1.05; color: #fff; margin: 2px 0; }
   .dial-sub { font-size: 11px; color: var(--sub); font-weight: 700; }
-
-  .t-ctrls {
-    display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px;
-  }
-  .step-btn {
-    width: 44px; height: 38px; border-radius: 11px; border: 1px solid var(--bdr);
-    background: #0f172a; color: #fff; font-size: 19px; font-weight: 800; cursor: pointer;
-  }
-  .pill-btn {
-    background: #0f172a; border: 1px solid var(--bdr); color: #cbd5e1;
-    padding: 9px 10px; border-radius: 11px; font-size: 12px; font-weight: 700; cursor: pointer;
-  }
+  .t-ctrls { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px; }
+  .step-btn { width: 44px; height: 38px; border-radius: 11px; border: 1px solid var(--bdr); background: #0f172a; color: #fff; font-size: 19px; font-weight: 800; cursor: pointer; }
+  .pill-btn { background: #0f172a; border: 1px solid var(--bdr); color: #cbd5e1; padding: 9px 10px; border-radius: 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
   .pill-btn.act { background: var(--acc); color: #081221; border-color: var(--acc); }
   .pill-btn.on { background: var(--org); color: #fff; border-color: var(--org); }
   .pill-btn.grn { background: var(--grn); color: #052e16; border-color: var(--grn); }
-
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
   .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-
-  /* Propane Tanks */
   .lp-wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
-  .lp-col {
-    background: #0f172a; border: 1px solid var(--bdr); border-radius: 13px;
-    padding: 9px 6px; text-align: center;
-  }
+  .lp-col { background: #0f172a; border: 1px solid var(--bdr); border-radius: 13px; padding: 9px 6px; text-align: center; }
   .lp-col.act { border-color: rgba(249,115,22,0.55); }
   .lp-pct { font-size: 18px; font-weight: 900; color: #fff; margin-top: 2px; }
   .lp-sub { font-size: 10.5px; color: var(--sub); font-weight: 700; }
   .lp-st { font-size: 9.5px; font-weight: 800; letter-spacing: 0.6px; color: var(--acc); margin-top: 2px; }
   .lp-col.act .lp-st { color: var(--org); }
-
-  /* Doors */
-  .door-tile {
-    background: #0f172a; border: 1px solid var(--bdr); border-radius: 11px;
-    padding: 8px 4px; text-align: center;
-  }
+  .door-tile { background: #0f172a; border: 1px solid var(--bdr); border-radius: 11px; padding: 8px 4px; text-align: center; }
   .door-tile.open { border-color: var(--red); background: rgba(239,68,68,0.16); }
   .door-nm { font-size: 10.5px; font-weight: 700; color: #cbd5e1; }
   .door-st { font-size: 10px; font-weight: 800; color: var(--grn); margin-top: 3px; }
   .door-tile.open .door-st { color: var(--red); }
-
-  /* Smart Plug */
   .plug-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 10px; }
-  .pm-box {
-    background: #0f172a; border: 1px solid var(--bdr); border-radius: 11px;
-    padding: 8px 6px; text-align: center;
-  }
+  .pm-box { background: #0f172a; border: 1px solid var(--bdr); border-radius: 11px; padding: 8px 6px; text-align: center; }
   .pm-val { font-size: 15px; font-weight: 900; color: #fff; }
   .pm-lbl { font-size: 10px; color: var(--sub); font-weight: 700; margin-top: 2px; }
-  .auto-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 8px 0; border-top: 1px solid var(--bdr); font-size: 12px; font-weight: 700;
-  }
+  .auto-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid var(--bdr); font-size: 12px; font-weight: 700; }
   .auto-row span { display: block; font-size: 10.5px; font-weight: 500; color: var(--sub); margin-top: 1px; }
-  .sw {
-    width: 42px; height: 24px; border-radius: 99px; border: none; background: #334155;
-    position: relative; cursor: pointer; flex-shrink: 0;
-  }
-  .sw::after {
-    content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px;
-    border-radius: 50%; background: #fff; transition: 0.18s;
-  }
+  .sw { width: 42px; height: 24px; border-radius: 99px; border: none; background: #334155; position: relative; cursor: pointer; flex-shrink: 0; }
+  .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: 0.18s; }
   .sw.on { background: var(--grn); }
   .sw.on::after { left: 21px; }
-  .tmr-pill {
-    background: #0f172a; border: 1px solid var(--bdr); color: #cbd5e1;
-    border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer;
-  }
-
-  /* Sync Footer */
+  .tmr-pill { background: #0f172a; border: 1px solid var(--bdr); color: #cbd5e1; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
   .sync-bar { display: grid; grid-template-columns: 1fr 1fr auto; gap: 7px; margin-top: 6px; }
   .sync-meta { text-align: center; font-size: 10.5px; color: var(--sub); font-weight: 700; margin-top: 7px; letter-spacing: 0.4px; }
-
-  /* Modals & Toast */
-  .modal {
-    display: none; position: fixed; inset: 0; background: rgba(2,6,23,0.82);
-    z-index: 50; align-items: center; justify-content: center; padding: 16px;
-  }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(2,6,23,0.82); z-index: 50; align-items: center; justify-content: center; padding: 16px; }
   .modal.open { display: flex; }
-  .mbox {
-    background: var(--card); border: 1px solid var(--bdr); border-radius: 18px;
-    padding: 16px; width: 100%; max-width: 380px;
-  }
+  .mbox { background: var(--card); border: 1px solid var(--bdr); border-radius: 18px; padding: 16px; width: 100%; max-width: 380px; }
   .lbl { display: block; font-size: 11px; font-weight: 700; color: var(--sub); margin: 8px 0 4px; }
-  .inp {
-    width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--bdr);
-    background: #0f172a; color: #fff; font-size: 13px; margin-bottom: 6px;
-  }
-  .mbtn {
-    width: 100%; padding: 10px; border-radius: 11px; border: 1px solid var(--bdr);
-    background: #0f172a; color: #fff; font-size: 12.5px; font-weight: 700; margin-top: 7px; cursor: pointer;
-  }
+  .inp { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--bdr); background: #0f172a; color: #fff; font-size: 13px; margin-bottom: 6px; }
+  .mbtn { width: 100%; padding: 10px; border-radius: 11px; border: 1px solid var(--bdr); background: #0f172a; color: #fff; font-size: 12.5px; font-weight: 700; margin-top: 7px; cursor: pointer; }
   .mbtn.act { background: var(--acc); color: #081221; border-color: var(--acc); }
-  #toast {
-    display: none; position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-    background: #0f172a; border: 1px solid var(--acc); color: #fff;
-    padding: 8px 16px; border-radius: 99px; font-size: 12px; font-weight: 700; z-index: 90;
-  }
+  #toast { display: none; position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f172a; border: 1px solid var(--acc); color: #fff; padding: 8px 16px; border-radius: 99px; font-size: 12px; font-weight: 700; z-index: 90; }
 </style>
 </head>
 <body>
@@ -816,7 +135,6 @@ async function sendCmd(cmd) {
   <button id="tab2Btn" class="tab-btn" onclick="switchMenu(2)">🚐 RV Controls</button>
 </div>
 
-<!-- MENU 1: THERMOSTAT -->
 <div id="menu1">
   <div class="amb-grid">
     <div id="inAmbBox" class="amb-box">
@@ -836,7 +154,6 @@ async function sendCmd(cmd) {
       <span class="sec-title">Dual-Fuel Climate</span>
       <span id="fuelLbl" class="badge">ELEC</span>
     </div>
-
     <div class="nest-wrap">
       <div id="nestRing" class="nest-ring">
         <svg id="nestSvg" class="nest-svg" viewBox="0 0 180 180"></svg>
@@ -848,14 +165,12 @@ async function sendCmd(cmd) {
         </div>
       </div>
     </div>
-
     <div class="t-ctrls">
       <button class="step-btn" onclick="adjTemp(-1)">−</button>
       <button id="p34Btn" class="pill-btn" onclick="setTempDirect(34)">❄ 34° Off</button>
       <button id="p66Btn" class="pill-btn" onclick="setTempDirect(66)">🏠 66°</button>
       <button class="step-btn" onclick="adjTemp(1)">+</button>
     </div>
-
     <div class="grid3">
       <button id="fElecBtn" class="pill-btn act" onclick="sendCmd('FUEL:ELEC')">⚡ Electric</button>
       <button id="fPropBtn" class="pill-btn" onclick="sendCmd('FUEL:PROP')">🔥 Propane</button>
@@ -889,7 +204,6 @@ async function sendCmd(cmd) {
   </div>
 </div>
 
-<!-- MENU 2: RV CONTROLS -->
 <div id="menu2" style="display:none;">
   <div class="card">
     <div class="sec-hdr">
@@ -909,11 +223,9 @@ async function sendCmd(cmd) {
         <div id="t1Sub" class="lp-sub">Auto-draw</div>
         <div id="t1State" class="lp-st">ACTIVE</div>
       </div>
-
       <div id="autoChgLbl" style="text-align:center;font-size:10.5px;color:var(--sub);font-weight:700;line-height:1.35;">
         Auto-Changeover:<br>Tank 1
       </div>
-
       <div id="lpCol2" class="lp-col">
         <svg width="44" height="60" viewBox="0 0 44 60">
           <rect id="t2Valve" x="18" y="2" width="8" height="5" rx="1" fill="#64748b"/>
@@ -961,48 +273,27 @@ async function sendCmd(cmd) {
       <span id="plugStateBadge" class="badge warn">OFF • 15A SAFE</span>
     </div>
     <div class="plug-metrics">
-      <div class="pm-box">
-        <div id="plugWatts" class="pm-val">0 W</div>
-        <div class="pm-lbl">Heater Load</div>
-      </div>
-      <div class="pm-box">
-        <div id="plugVolts" class="pm-val">120.4 V</div>
-        <div class="pm-lbl">AC Shore</div>
-      </div>
-      <div class="pm-box">
-        <div id="plugAmps" class="pm-val">0.0 A</div>
-        <div class="pm-lbl">Current</div>
-      </div>
+      <div class="pm-box"><div id="plugWatts" class="pm-val">0 W</div><div class="pm-lbl">Heater Load</div></div>
+      <div class="pm-box"><div id="plugVolts" class="pm-val">120.4 V</div><div class="pm-lbl">AC Shore</div></div>
+      <div class="pm-box"><div id="plugAmps" class="pm-val">0.0 A</div><div class="pm-lbl">Current</div></div>
     </div>
-
     <div class="grid3">
       <button id="plugOnBtn" class="pill-btn" onclick="sendCmd('PLUG:1')">🔌 Plug ON</button>
       <button id="plugOffBtn" class="pill-btn act" onclick="sendCmd('PLUG:0')">🛑 Plug OFF</button>
       <button id="plugSafeBtn" class="pill-btn act" onclick="sendCmd('PLUG:SAFE:T')">🛡 Fail-Safe: ON</button>
     </div>
-
     <div class="auto-row">
-      <div>
-        Dreo Wattage Verify & Auto-Retry
-        <span>Confirms &gt;500W draw after IR blast; retries once if 0W</span>
-      </div>
+      <div>Dreo Wattage Verify & Auto-Retry<span>Confirms &gt;500W draw after IR blast; retries once if 0W</span></div>
       <button id="swDreoVerify" class="sw on" onclick="togglePlugRule('PLUG:VERIFY:T', this)"></button>
     </div>
     <div class="auto-row">
-      <div>
-        Pedestal Surge / Low-Volt Cutoff
-        <span>Auto-cuts plug outside 105V–132V shore power</span>
-      </div>
+      <div>Pedestal Surge / Low-Volt Cutoff<span>Auto-cuts plug outside 105V–132V shore power</span></div>
       <button id="swVoltGuard" class="sw on" onclick="togglePlugRule('PLUG:VGUARD:T', this)"></button>
     </div>
     <div class="auto-row">
-      <div>
-        13.5A Breaker-Trip Guard
-        <span>Cuts load if draw exceeds 13.5A for &gt;5 seconds</span>
-      </div>
+      <div>13.5A Breaker-Trip Guard<span>Cuts load if draw exceeds 13.5A for &gt;5 seconds</span></div>
       <button id="swAmpGuard" class="sw on" onclick="togglePlugRule('PLUG:AGUARD:T', this)"></button>
     </div>
-
     <div class="sec-hdr" style="margin-top:11px;margin-bottom:0;">
       <span style="font-size:10.5px;color:var(--sub);font-weight:700;">Gen3 15A Metering • Auto-Cutout Watchdog</span>
       <div style="display:flex;align-items:center;gap:8px;">
@@ -1013,7 +304,6 @@ async function sendCmd(cmd) {
   </div>
 </div>
 
-<!-- BOTTOM SYNC BAR -->
 <div class="sync-bar">
   <button id="cellBtn" class="pill-btn act" onclick="setGridMode(false)">On-Grid (Cell)</button>
   <button id="bleBtn" class="pill-btn" onclick="setGridMode(true)">Off-Grid (BLE)</button>
@@ -1021,7 +311,6 @@ async function sendCmd(cmd) {
 </div>
 <div id="syncLbl" class="sync-meta">LAST SYNCED Just now</div>
 
-<!-- SENSOR CALIBRATION MODAL (0.5s HOLD ON INSIDE OR OUTSIDE TEMP) -->
 <div id="calModal" class="modal">
   <div class="mbox">
     <div class="sec-hdr">
@@ -1045,7 +334,6 @@ async function sendCmd(cmd) {
   </div>
 </div>
 
-<!-- HARDWARE CONNECTION SETTINGS MODAL -->
 <div id="cfgModal" class="modal">
   <div class="mbox">
     <div class="sec-hdr">
@@ -1108,9 +396,7 @@ function openCalModal(which) {
   document.getElementById('calModal').classList.add('open');
 }
 
-function closeCalModal() {
-  document.getElementById('calModal').classList.remove('open');
-}
+function closeCalModal() { document.getElementById('calModal').classList.remove('open'); }
 
 function nudgeCal(delta) {
   calDraft = Math.round((calDraft + delta) * 10) / 10;
@@ -1169,10 +455,7 @@ async function swapSensors() {
 function bindHoldCal(el, which) {
   if (!el) return;
   let timer = null;
-  const start = () => {
-    clearTimeout(timer);
-    timer = setTimeout(() => { openCalModal(which); }, 500);
-  };
+  const start = () => { clearTimeout(timer); timer = setTimeout(() => { openCalModal(which); }, 500); };
   const cancel = () => { clearTimeout(timer); };
   el.addEventListener('pointerdown', start);
   el.addEventListener('pointerup', cancel);

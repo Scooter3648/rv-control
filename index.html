@@ -349,7 +349,7 @@ const SVC_UUID = 0xFE59;
 const BRG_UUID = '8ec90002-f315-4f60-9fb8-838830daea50';
 
 let offGrid = false, bleDev = null, bleBrg = null;
-let curSet = 50, curIn = null, curOut = null, rawIn = 52.0, rawOut = 46.0;
+let curSet = 50, curIn = null, curOut = null, rawIn = null, rawOut = null;
 let heatOn = false, furnOn = false, dreoOn = false, fuelMode = 'ELEC', secMode = 0;
 let calTarget = 'IN', calDraft = 0.0;
 
@@ -399,7 +399,7 @@ function nudgeCal(delta) {
 }
 
 function updateCalPreview() {
-  const baseTemp = (calTarget === 'IN') ? rawIn : rawOut;
+  const baseTemp = (calTarget === 'IN') ? (rawIn !== null ? rawIn : 70.0) : (rawOut !== null ? rawOut : 55.0);
   const preview = (baseTemp + calDraft).toFixed(1);
   const sign = calDraft > 0 ? '+' : '';
   document.getElementById('calPreviewVal').textContent = preview + '°F';
@@ -407,12 +407,27 @@ function updateCalPreview() {
 }
 
 function applyTempDisplays() {
+  const hasCreds = Boolean(localStorage.getItem('rv_dev') && localStorage.getItem('rv_tok')) || offGrid;
   const calIn = parseFloat(localStorage.getItem('rv_cal_in') || '0') || 0;
   const calOut = parseFloat(localStorage.getItem('rv_cal_out') || '0') || 0;
-  curIn = Math.round((rawIn + calIn) * 10) / 10;
-  curOut = Math.round((rawOut + calOut) * 10) / 10;
-  document.getElementById('inTempVal').textContent = curIn.toFixed(1) + '°F';
-  document.getElementById('outTempVal').textContent = curOut.toFixed(1) + '°F';
+  const baseIn = (rawIn !== null) ? rawIn : (hasCreds ? null : 52.0);
+  const baseOut = (rawOut !== null) ? rawOut : (hasCreds ? null : 46.0);
+
+  if (baseIn !== null && !isNaN(baseIn)) {
+    curIn = Math.round((baseIn + calIn) * 10) / 10;
+    document.getElementById('inTempVal').textContent = curIn.toFixed(1) + '°F';
+  } else {
+    curIn = null;
+    document.getElementById('inTempVal').textContent = '--.-°F';
+  }
+
+  if (baseOut !== null && !isNaN(baseOut)) {
+    curOut = Math.round((baseOut + calOut) * 10) / 10;
+    document.getElementById('outTempVal').textContent = curOut.toFixed(1) + '°F';
+  } else {
+    curOut = null;
+    document.getElementById('outTempVal').textContent = '--.-°F';
+  }
 }
 
 async function saveCal() {
@@ -425,6 +440,9 @@ async function saveCal() {
 }
 
 async function swapSensors() {
+  const tmp = rawIn; rawIn = rawOut; rawOut = tmp;
+  applyTempDisplays();
+  drawDial();
   closeCalModal();
   await sendCmd('TEMP:SWAP');
 }
@@ -637,7 +655,7 @@ function parseStatus(s, online) {
   const mBbat = s.match(/Bbat:\s*([^|]+)/);
   if (mBbat) document.getElementById('boronBat').textContent = '⚡ Boron ' + mBbat[1].trim();
 
-  const mIn = s.match(/In:\s*([\-0-9.]+)/), mOut = s.match(/Out:\s*([\-0-9.]+)/), mH = s.match(/H:\s*([^/]+)\/([^\s|]+)/);
+  const mIn = s.match(/In:\s*([\-0-9.]+F)/), mOut = s.match(/Out:\s*([\-0-9.]+F)/), mH = s.match(/H:\s*([^/]+)\/([^\s|]+)/);
   if (mIn) rawIn = parseFloat(mIn[1]);
   if (mOut) rawOut = parseFloat(mOut[1]);
   applyTempDisplays();
@@ -716,6 +734,7 @@ function saveCreds() {
 }
 
 window.onload = () => {
+  applyTempDisplays();
   drawDial(); setupTouch();
   bindHoldCal(document.getElementById('inAmbBox'), 'IN');
   bindHoldCal(document.getElementById('outAmbBox'), 'OUT');

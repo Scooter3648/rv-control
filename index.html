@@ -477,7 +477,7 @@ function drawDial() {
   document.getElementById('dialSet').textContent = (curIn !== null && !isNaN(curIn)) ? (Math.round(curIn) + '°') : '--°';
   document.getElementById('dialCur').textContent = curSet + '°';
   const modeEl = document.getElementById('dialMode');
-  modeEl.textContent = relayActive ? (fuelMode + ' HEATING') : ((curIn !== null && curSet > curIn) ? 'CALLING...' : 'READY');
+  modeEl.textContent = relayActive ? (fuelMode + ' HEATING') : 'READY';
   modeEl.classList.toggle('heating', relayActive);
 
   document.getElementById('p34Btn').classList.toggle('act', curSet === 34);
@@ -571,7 +571,7 @@ async function sendCmd(cmd) {
     const j = await r.json();
     if (j.return_value !== undefined) {
       toast('Command sent');
-      setTimeout(fetchStatus, 650);
+      setTimeout(fetchStatus, 1800);
     } else toast('Error: ' + (j.error || 'Failed'));
   } catch (e) { toast('Offline — switch to Off-Grid (BLE)'); }
 }

@@ -9,6 +9,8 @@
   --bg:#0b1120;--card:#131c31;--card2:#0f172a;--bdr:#1e293b;
   --txt:#f8fafc;--sub:#94a3b8;--sky:#bae6fd;--skyTxt:#0f172a;
   --teal:#14b8a6;--grn:#22c55e;--org:#f97316;--red:#ef4444;
+  --org3d:linear-gradient(180deg,#fb923c 0%,#ea580c 55%,#c2410c 100%);
+  --orgShd:0 4px 12px rgba(234,88,12,.45),inset 0 1px 1px rgba(255,255,255,.45),inset 0 -2px 3px rgba(124,45,18,.6);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 body{margin:0;padding:12px 12px 28px;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:480px;margin-inline:auto;}
@@ -19,7 +21,8 @@ body{margin:0;padding:12px 12px 28px;background:var(--bg);color:var(--txt);font-
 .dot-on{background:rgba(34,197,94,.16);color:#4ade80;border:1px solid rgba(34,197,94,.35);padding:2px 8px;border-radius:99px;}
 .dot-off{background:rgba(239,68,68,.16);color:#f87171;border:1px solid rgba(239,68,68,.35);padding:2px 8px;border-radius:99px;}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:4px;margin-bottom:12px;}
-.tab-btn{border:none;border-radius:10px;padding:9px;font-size:13px;font-weight:800;cursor:pointer;background:transparent;color:var(--sub);}
+.tab-btn{border:1px solid transparent;border-radius:10px;padding:9px;font-size:13px;font-weight:800;cursor:pointer;background:transparent;color:var(--sub);transition:.15s;}
+.tab-btn.act{background:var(--org3d);color:#fff;border-color:#fdba74;box-shadow:var(--orgShd);text-shadow:0 1px 2px rgba(0,0,0,.35);}
 .card{background:var(--card);border:1px solid var(--bdr);border-radius:18px;padding:14px;margin-bottom:12px;}
 .sec-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
 .sec-title{font-size:13px;font-weight:800;color:#e2e8f0;}
@@ -28,10 +31,8 @@ body{margin:0;padding:12px 12px 28px;background:var(--bg);color:var(--txt);font-
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-.pill-btn{background:var(--card2);border:1px solid var(--bdr);color:#e2e8f0;border-radius:12px;padding:10px 6px;font-size:12px;font-weight:800;cursor:pointer;text-align:center;}
-.pill-btn.act{background:var(--sky);color:var(--skyTxt);border-color:var(--sky);}
-.pill-btn.grn{background:rgba(34,197,94,.2);color:#4ade80;border-color:#22c55e;}
-.pill-btn.on{background:rgba(56,189,248,.22);color:#38bdf8;border-color:#38bdf8;}
+.pill-btn{background:var(--card2);border:1px solid var(--bdr);color:#e2e8f0;border-radius:12px;padding:10px 6px;font-size:12px;font-weight:800;cursor:pointer;text-align:center;transition:.15s;}
+.pill-btn.act,.pill-btn.grn,.pill-btn.on,.mbtn.act{background:var(--org3d);color:#fff;border-color:#fdba74;box-shadow:var(--orgShd);text-shadow:0 1px 2px rgba(0,0,0,.35);}
 .thermo-stage{display:grid;grid-template-columns:78px 1fr 78px;align-items:center;gap:4px;margin:12px 0;}
 .amb-box{background:var(--card2);border:1px solid var(--bdr);border-radius:14px;padding:10px 4px;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;}
 .amb-lbl{font-size:9.5px;font-weight:800;color:var(--sub);letter-spacing:.4px;}
@@ -79,7 +80,6 @@ body{margin:0;padding:12px 12px 28px;background:var(--bg);color:var(--txt);font-
 .lbl{display:block;font-size:11px;font-weight:800;color:var(--sub);margin:8px 0 4px;}
 .inp{width:100%;background:var(--card2);border:1px solid var(--bdr);color:#fff;border-radius:10px;padding:10px;font-size:13px;}
 .mbtn{width:100%;background:var(--card2);border:1px solid var(--bdr);color:#e2e8f0;border-radius:12px;padding:11px;font-size:13px;font-weight:800;cursor:pointer;margin-top:8px;}
-.mbtn.act{background:var(--sky);color:var(--skyTxt);border-color:var(--sky);}
 #toast{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;border:1px solid #38bdf8;padding:8px 16px;border-radius:99px;font-size:12px;font-weight:800;z-index:99;}
 </style>
 </head>
@@ -98,7 +98,7 @@ body{margin:0;padding:12px 12px 28px;background:var(--bg);color:var(--txt);font-
 </div>
 
 <div class="tabs">
-  <button id="tab1Btn" class="tab-btn" style="background:var(--sky);color:var(--skyTxt);" onclick="switchMenu(1)">Thermostat</button>
+  <button id="tab1Btn" class="tab-btn act" onclick="switchMenu(1)">Thermostat</button>
   <button id="tab2Btn" class="tab-btn" onclick="switchMenu(2)">RV Controls</button>
 </div>
 
@@ -362,12 +362,8 @@ function toast(msg) {
 function switchMenu(m) {
   document.getElementById('menu1').style.display = m === 1 ? 'block' : 'none';
   document.getElementById('menu2').style.display = m === 2 ? 'block' : 'none';
-  const b1 = document.getElementById('tab1Btn');
-  const b2 = document.getElementById('tab2Btn');
-  b1.style.background = m === 1 ? 'var(--sky)' : 'transparent';
-  b1.style.color = m === 1 ? 'var(--skyTxt)' : 'var(--sub)';
-  b2.style.background = m === 2 ? 'var(--sky)' : 'transparent';
-  b2.style.color = m === 2 ? 'var(--skyTxt)' : 'var(--sub)';
+  document.getElementById('tab1Btn').classList.toggle('act', m === 1);
+  document.getElementById('tab2Btn').classList.toggle('act', m === 2);
 }
 
 function togglePlugRule(cmd, el) {

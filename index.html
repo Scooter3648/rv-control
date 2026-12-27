@@ -148,7 +148,7 @@ body{margin:0;padding:12px 12px 28px;background:var(--bg);color:var(--txt);font-
     </div>
 
     <div class="grid3">
-      <button id="m0Btn" class="pill-btn grn" onclick="sendCmd('M:0')">Disarmed</button>
+      <button id="m0Btn" class="pill-btn act" onclick="sendCmd('M:0')">Disarmed</button>
       <button id="m1Btn" class="pill-btn" onclick="sendCmd('M:1')">Home</button>
       <button id="m2Btn" class="pill-btn" onclick="sendCmd('M:2')">Away</button>
     </div>
@@ -349,7 +349,7 @@ const SVC_UUID = 0xFE59;
 const BRG_UUID = '8ec90002-f315-4f60-9fb8-838830daea50';
 
 let offGrid = false, bleDev = null, bleBrg = null;
-let curSet = 50, curIn = 52, curOut = 46, heatOn = false, fuelMode = 'ELEC', dreoOn = false;
+let curSet = 50, curIn = 52, curOut = 46, heatOn = false, fuelMode = 'ELEC', dreoOn = false, secMode = 0;
 let calTarget = 'IN', calDraft = 0.0;
 
 function toast(msg) {
@@ -364,6 +364,15 @@ function switchMenu(m) {
   document.getElementById('menu2').style.display = m === 2 ? 'block' : 'none';
   document.getElementById('tab1Btn').classList.toggle('act', m === 1);
   document.getElementById('tab2Btn').classList.toggle('act', m === 2);
+}
+
+function setSecModeUI(m) {
+  secMode = m;
+  for (let i = 0; i < 3; i++) {
+    const btn = document.getElementById('m' + i + 'Btn');
+    btn.classList.remove('grn');
+    btn.classList.toggle('act', i === m);
+  }
 }
 
 function togglePlugRule(cmd, el) {
@@ -449,7 +458,8 @@ function drawDial() {
   const cx = 90, cy = 90, r1 = 68, r2 = 81, minT = 40, maxT = 80, startA = 135, sweepA = 270;
   const setFrac = Math.min(1, Math.max(0, (curSet - minT) / (maxT - minT)));
   const inFrac = (curIn !== null && !isNaN(curIn)) ? Math.min(1, Math.max(0, (curIn - minT) / (maxT - minT))) : null;
-  const relayActive = Boolean(heatOn);
+  const hasCreds = Boolean(localStorage.getItem('rv_dev') && localStorage.getItem('rv_tok')) || offGrid;
+  const relayActive = hasCreds ? Boolean(heatOn) : (curIn !== null && curSet > curIn);
   const activeTickCol = relayActive ? '#f97316' : '#38bdf8';
 
   document.getElementById('nestRing').classList.toggle('heating', relayActive);
@@ -537,10 +547,7 @@ async function pairBle() {
 
 async function sendCmd(cmd) {
   if (cmd.startsWith('FUEL:')) fuelMode = cmd.split(':')[1];
-  if (cmd.startsWith('M:')) {
-    const m = parseInt(cmd.split(':')[1]);
-    for (let i = 0; i < 3; i++) document.getElementById('m' + i + 'Btn').classList.toggle('grn', i === m);
-  }
+  if (cmd.startsWith('M:')) setSecModeUI(parseInt(cmd.split(':')[1]));
   if (cmd === 'PLUG:1' || cmd === 'PLUG:0') {
     const isOn = (cmd === 'PLUG:1');
     document.getElementById('plugOnBtn').classList.toggle('act', isOn);
@@ -615,6 +622,9 @@ function parseStatus(s, online) {
   if (mSet) curSet = parseInt(mSet[1]);
   if (mHeat) heatOn = mHeat[1] === 'ON';
   if (mFuel) fuelMode = mFuel[1];
+
+  const mMode = s.match(/Mode:\s*([012])/);
+  if (mMode) setSecModeUI(parseInt(mMode[1]));
 
   const mR = s.match(/R:\s*([01]{4})/);
   if (mR) for (let i = 0; i < 4; i++) document.getElementById('r' + (i + 1) + 'Btn').classList.toggle('on', mR[1][i] === '1');

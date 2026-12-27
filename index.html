@@ -118,25 +118,25 @@ body{margin:0;padding:12px 12px 28px;background:var(--bg);color:var(--txt);font-
     <div class="thermo-stage">
       <div id="inAmbBox" class="amb-box" title="Hold 0.5s to calibrate">
         <div class="amb-lbl">INSIDE RV</div>
-        <div id="inTempVal" class="amb-val">52.0°F</div>
-        <div id="inHumVal" class="amb-hum">💧 48%</div>
+        <div id="inTempVal" class="amb-val">--.-°F</div>
+        <div id="inHumVal" class="amb-hum">💧 --%</div>
       </div>
 
       <div id="nestBezel" class="nest-wrap">
         <div id="nestRing" class="nest-ring"></div>
         <svg id="nestSvg" class="nest-svg" viewBox="0 0 180 180"></svg>
         <div class="nest-core">
-          <div id="dialSet" class="nest-set">52°</div>
+          <div id="dialSet" class="nest-set">--°</div>
           <div id="dialMode" class="nest-mode">READY</div>
           <div id="dialCur" class="nest-cur">50°</div>
-          <div id="dialHumVal" class="nest-hum">💧 48%</div>
+          <div id="dialHumVal" class="nest-hum">💧 --%</div>
         </div>
       </div>
 
       <div id="outAmbBox" class="amb-box" title="Hold 0.5s to calibrate">
         <div class="amb-lbl">OUTSIDE</div>
-        <div id="outTempVal" class="amb-val">46.0°F</div>
-        <div id="outHumVal" class="amb-hum">💧 62%</div>
+        <div id="outTempVal" class="amb-val">--.-°F</div>
+        <div id="outHumVal" class="amb-hum">💧 --%</div>
       </div>
     </div>
 
@@ -298,7 +298,7 @@ body{margin:0;padding:12px 12px 28px;background:var(--bg);color:var(--txt);font-
 <div class="sync-bar">
   <button id="cellBtn" class="pill-btn act" onclick="setGridMode(false)">On-Grid (Cell)</button>
   <button id="bleBtn" class="pill-btn" onclick="setGridMode(true)">Off-Grid (BLE)</button>
-  <button class="pill-btn" onclick="fetchStatus()">Sync</button>
+  <button class="pill-btn" onclick="manualSync()">Sync</button>
 </div>
 <div id="syncLbl" class="sync-meta">LAST SYNCED Just now</div>
 
@@ -349,7 +349,8 @@ const SVC_UUID = 0xFE59;
 const BRG_UUID = '8ec90002-f315-4f60-9fb8-838830daea50';
 
 let offGrid = false, bleDev = null, bleBrg = null;
-let curSet = 50, curIn = 52, curOut = 46, heatOn = false, furnOn = false, dreoOn = false, fuelMode = 'ELEC', secMode = 0;
+let curSet = 50, curIn = null, curOut = null, rawIn = 52.0, rawOut = 46.0;
+let heatOn = false, furnOn = false, dreoOn = false, fuelMode = 'ELEC', secMode = 0;
 let calTarget = 'IN', calDraft = 0.0;
 
 function toast(msg) {
@@ -398,17 +399,27 @@ function nudgeCal(delta) {
 }
 
 function updateCalPreview() {
-  const saved = parseFloat(localStorage.getItem('rv_cal_' + calTarget.toLowerCase()) || '0') || 0;
-  const baseTemp = (calTarget === 'IN' ? curIn : curOut) - saved;
+  const baseTemp = (calTarget === 'IN') ? rawIn : rawOut;
   const preview = (baseTemp + calDraft).toFixed(1);
   const sign = calDraft > 0 ? '+' : '';
   document.getElementById('calPreviewVal').textContent = preview + '°F';
   document.getElementById('calOffsetLbl').textContent = 'Offset: ' + sign + calDraft.toFixed(1) + '°F';
 }
 
+function applyTempDisplays() {
+  const calIn = parseFloat(localStorage.getItem('rv_cal_in') || '0') || 0;
+  const calOut = parseFloat(localStorage.getItem('rv_cal_out') || '0') || 0;
+  curIn = Math.round((rawIn + calIn) * 10) / 10;
+  curOut = Math.round((rawOut + calOut) * 10) / 10;
+  document.getElementById('inTempVal').textContent = curIn.toFixed(1) + '°F';
+  document.getElementById('outTempVal').textContent = curOut.toFixed(1) + '°F';
+}
+
 async function saveCal() {
   const valStr = calDraft.toFixed(1);
   localStorage.setItem('rv_cal_' + calTarget.toLowerCase(), valStr);
+  applyTempDisplays();
+  drawDial();
   closeCalModal();
   await sendCmd('CAL:' + calTarget + ':' + valStr);
 }
@@ -584,12 +595,28 @@ async function sendCmd(cmd) {
   } catch (e) { toast('Offline — switch to Off-Grid (BLE)'); }
 }
 
+async function manualSync() {
+  if (!offGrid && localStorage.getItem('rv_dev') && localStorage.getItem('rv_tok')) {
+    await sendCmd('GETSTAT');
+  } else {
+    await fetchStatus();
+  }
+}
+
 async function fetchStatus() {
   if (offGrid) { await sendCmd('GETSTAT'); return; }
   const dev = localStorage.getItem('rv_dev'), tok = localStorage.getItem('rv_tok');
-  if (!dev || !tok) { document.getElementById('syncLbl').textContent = 'LAST SYNCED Just now'; return; }
+  if (!dev || !tok) {
+    applyTempDisplays();
+    drawDial();
+    document.getElementById('syncLbl').textContent = 'LAST SYNCED Just now';
+    return;
+  }
   try {
-    const r = await fetch(API_BASE + encodeURIComponent(dev) + '/rv_status', { headers: { 'Authorization': 'Bearer ' + tok } });
+    const r = await fetch(API_BASE + encodeURIComponent(dev) + '/rv_status', {
+      cache: 'no-store',
+      headers: { 'Authorization': 'Bearer ' + tok }
+    });
     const j = await r.json();
     if (j && typeof j.result === 'string') {
       parseStatus(j.result, true);
@@ -610,13 +637,16 @@ function parseStatus(s, online) {
   const mBbat = s.match(/Bbat:\s*([^|]+)/);
   if (mBbat) document.getElementById('boronBat').textContent = '⚡ Boron ' + mBbat[1].trim();
 
-  const mIn = s.match(/In:\s*([0-9.\-]+F)/), mOut = s.match(/Out:\s*([0-9.\-]+F)/), mH = s.match(/H:\s*([^/]+)\/([^\s|]+)/);
-  if (mIn) { curIn = parseFloat(mIn[1]); document.getElementById('inTempVal').textContent = mIn[1].replace('F','°F'); }
-  if (mOut) { curOut = parseFloat(mOut[1]); document.getElementById('outTempVal').textContent = mOut[1].replace('F','°F'); }
+  const mIn = s.match(/In:\s*([\-0-9.]+)/), mOut = s.match(/Out:\s*([\-0-9.]+)/), mH = s.match(/H:\s*([^/]+)\/([^\s|]+)/);
+  if (mIn) rawIn = parseFloat(mIn[1]);
+  if (mOut) rawOut = parseFloat(mOut[1]);
+  applyTempDisplays();
+
   if (mH) {
-    document.getElementById('inHumVal').textContent = '💧 ' + mH[1];
-    document.getElementById('dialHumVal').textContent = '💧 ' + mH[1];
-    document.getElementById('outHumVal').textContent = '💧 ' + mH[2];
+    const inH = mH[1].trim(), outH = mH[2].trim();
+    document.getElementById('inHumVal').textContent = '💧 ' + inH;
+    document.getElementById('dialHumVal').textContent = '💧 ' + inH;
+    document.getElementById('outHumVal').textContent = '💧 ' + outH;
   }
 
   const mSet = s.match(/Set:\s*(\d+)/), mHeat = s.match(/Heat:\s*(ON|OFF)/), mFuel = s.match(/Fuel:\s*(ELEC|PROP|AUTO)/);
@@ -692,6 +722,7 @@ window.onload = () => {
   document.getElementById('devInp').value = localStorage.getItem('rv_dev') || '';
   document.getElementById('tokInp').value = localStorage.getItem('rv_tok') || '';
   fetchStatus();
+  setTimeout(fetchStatus, 1500);
   setInterval(fetchStatus, 15000);
 };
 </script>

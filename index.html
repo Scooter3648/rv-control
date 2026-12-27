@@ -349,7 +349,7 @@ const SVC_UUID = 0xFE59;
 const BRG_UUID = '8ec90002-f315-4f60-9fb8-838830daea50';
 
 let offGrid = false, bleDev = null, bleBrg = null;
-let curSet = 50, curIn = 52, curOut = 46, heatOn = true, fuelMode = 'ELEC', dreoOn = false;
+let curSet = 50, curIn = 52, curOut = 46, heatOn = false, fuelMode = 'ELEC', dreoOn = false;
 let calTarget = 'IN', calDraft = 0.0;
 
 function toast(msg) {
@@ -449,11 +449,11 @@ function drawDial() {
   const cx = 90, cy = 90, r1 = 68, r2 = 81, minT = 40, maxT = 80, startA = 135, sweepA = 270;
   const setFrac = Math.min(1, Math.max(0, (curSet - minT) / (maxT - minT)));
   const inFrac = (curIn !== null && !isNaN(curIn)) ? Math.min(1, Math.max(0, (curIn - minT) / (maxT - minT))) : null;
-  const callingHeat = heatOn && (curIn === null || curSet > curIn);
-  const activeTickCol = callingHeat ? '#f97316' : '#38bdf8';
+  const relayActive = Boolean(heatOn);
+  const activeTickCol = relayActive ? '#f97316' : '#38bdf8';
 
-  document.getElementById('nestRing').classList.toggle('heating', callingHeat);
-  svg.classList.toggle('heating', callingHeat);
+  document.getElementById('nestRing').classList.toggle('heating', relayActive);
+  svg.classList.toggle('heating', relayActive);
 
   let html = '';
   for (let i = 0; i <= 54; i++) {
@@ -477,8 +477,8 @@ function drawDial() {
   document.getElementById('dialSet').textContent = (curIn !== null && !isNaN(curIn)) ? (Math.round(curIn) + '°') : '--°';
   document.getElementById('dialCur').textContent = curSet + '°';
   const modeEl = document.getElementById('dialMode');
-  modeEl.textContent = !heatOn ? 'HEAT OFF' : (callingHeat ? (fuelMode + ' HEATING') : 'READY');
-  modeEl.classList.toggle('heating', callingHeat);
+  modeEl.textContent = relayActive ? (fuelMode + ' HEATING') : ((curIn !== null && curSet > curIn) ? 'CALLING...' : 'READY');
+  modeEl.classList.toggle('heating', relayActive);
 
   document.getElementById('p34Btn').classList.toggle('act', curSet === 34);
   document.getElementById('p66Btn').classList.toggle('act', curSet === 66);

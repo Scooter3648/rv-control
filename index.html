@@ -369,6 +369,8 @@ let calTarget = 'IN', calDraft = 0.0;
 let propAuto = true, propTank = 1, propP1 = 78, propP2 = 42;
 let doorStates = [false, false, false, false];
 const DOOR_NAMES = ['Main Entry', 'Pass-Thru R', 'Pass-Thru L', 'Rear Storage'];
+const DREO_MODES = ['H-1', 'H-2', 'H-3', 'Eco', 'Fan Only'];
+let dreoModeIdx = -1;
 
 function toast(msg) {
   const t = document.getElementById('toast');
@@ -640,12 +642,17 @@ async function sendCmd(cmd) {
       document.getElementById('dreoOnBtn').classList.toggle('on', dreoOn);
       const db = document.getElementById('dreoHdrBadge');
       if (db) { db.textContent = dreoOn ? 'HEATING' : 'STANDBY'; db.classList.toggle('org', dreoOn); }
+    } else if (cmd === 'DREO:MODE') {
+      dreoModeIdx = (dreoModeIdx + 1) % DREO_MODES.length;
+      const mb = document.getElementById('dreoModeBtn');
+      mb.textContent = '🔥 ' + DREO_MODES[dreoModeIdx];
+      mb.classList.add('on');
     } else if (cmd === 'DREO:OSC') {
       document.getElementById('dreoOscBtn').classList.toggle('on');
     } else if (cmd === 'DREO:TMR') {
       document.getElementById('dreoTmrBtn').classList.toggle('on');
     } else {
-      const map = { 'DREO:MODE': 'dreoModeBtn', 'DREO:UP': 'dreoUpBtn', 'DREO:DN': 'dreoDnBtn' };
+      const map = { 'DREO:UP': 'dreoUpBtn', 'DREO:DN': 'dreoDnBtn' };
       const b = document.getElementById(map[cmd]);
       if (b) { b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 600); }
     }

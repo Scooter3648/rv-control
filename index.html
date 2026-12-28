@@ -129,8 +129,9 @@
   /* Doors */
   .door-tile {
     background: #0b111e; border: 1px solid var(--bdr); border-radius: 11px;
-    padding: 8px 4px; text-align: center;
+    padding: 8px 4px; text-align: center; cursor: pointer;
   }
+  .door-tile:active { transform: scale(0.98); }
   .door-tile.open { border-color: var(--red); background: rgba(239,68,68,0.16); }
   .door-nm { font-size: 10.5px; font-weight: 700; color: #cbd5e1; }
   .door-st { font-size: 10px; font-weight: 800; color: var(--grn); margin-top: 3px; }
@@ -398,6 +399,27 @@
 </div>
 <div id="syncLbl" class="sync-meta">LAST SYNCED Just now</div>
 
+<!-- DOOR SENSOR TEST MODAL (0.5s HOLD ON ANY DOOR TILE) -->
+<div id="doorTestModal" class="modal">
+  <div class="mbox">
+    <div class="sec-hdr">
+      <span class="sec-title">Door Sensor Test</span>
+      <button class="gear-btn" onclick="closeDoorTestModal()">✕</button>
+    </div>
+    <div style="font-size:11.5px;color:var(--sub);margin-bottom:10px;">
+      Tap a door below to simulate <b>OPEN / CLOSED</b> on the dashboard &amp; Boron:
+    </div>
+    <div class="grid2" style="margin-bottom:8px;">
+      <button id="dtBtn1" class="pill-btn" onclick="toggleTestDoor(1)">Entry: CLOSED</button>
+      <button id="dtBtn2" class="pill-btn" onclick="toggleTestDoor(2)">Front Bay: CLOSED</button>
+      <button id="dtBtn3" class="pill-btn" onclick="toggleTestDoor(3)">Rear Bay: CLOSED</button>
+      <button id="dtBtn4" class="pill-btn" onclick="toggleTestDoor(4)">Propane: CLOSED</button>
+    </div>
+    <button class="mbtn" onclick="resetTestDoors()">Reset All Doors (CLOSED)</button>
+    <button class="mbtn act" onclick="closeDoorTestModal()">Done</button>
+  </div>
+</div>
+
 <div id="calModal" class="modal">
   <div class="mbox">
     <div class="sec-hdr">
@@ -446,6 +468,8 @@ let offGrid = false, bleDev = null, bleBrg = null;
 let curSet = 66, curIn = null, curOut = null, rawIn = null, rawOut = null;
 let heatOn = false, furnOn = false, dreoOn = false, fuelMode = 'ELEC', secMode = 0;
 let calTarget = 'IN', calDraft = 0.0;
+let doorStates = [false, false, false, false];
+const DOOR_NAMES = ['Entry', 'Front Bay', 'Rear Bay', 'Propane'];
 
 function toast(msg) {
   const t = document.getElementById('toast');
@@ -473,6 +497,56 @@ function setSecModeUI(m) {
 function togglePlugRule(cmd, el) {
   el.classList.toggle('on');
   sendCmd(cmd);
+}
+
+function applyDoorUI() {
+  let anyOpen = false;
+  for (let i = 0; i < 4; i++) {
+    const open = doorStates[i];
+    if (open) anyOpen = true;
+    document.getElementById('d' + (i + 1) + 'Tile').classList.toggle('open', open);
+    document.getElementById('d' + (i + 1) + 'St').textContent = open ? 'OPEN' : 'CLOSED';
+    const b = document.getElementById('dtBtn' + (i + 1));
+    if (b) {
+      b.textContent = DOOR_NAMES[i] + ': ' + (open ? 'OPEN' : 'CLOSED');
+      b.classList.toggle('on', open);
+    }
+  }
+  document.getElementById('doorHdrLbl').textContent = anyOpen ? 'Door Open' : 'All Secure';
+}
+
+function openDoorTestModal() {
+  applyDoorUI();
+  document.getElementById('doorTestModal').classList.add('open');
+}
+
+function closeDoorTestModal() {
+  document.getElementById('doorTestModal').classList.remove('open');
+}
+
+async function toggleTestDoor(idx) {
+  const i = idx - 1;
+  doorStates[i] = !doorStates[i];
+  applyDoorUI();
+  await sendCmd('DOOR:' + idx + ':' + (doorStates[i] ? '1' : '0'));
+}
+
+async function resetTestDoors() {
+  doorStates = [false, false, false, false];
+  applyDoorUI();
+  await sendCmd('DOOR:0');
+}
+
+function bindHoldDoorTest(el) {
+  if (!el) return;
+  let timer = null;
+  const start = () => { clearTimeout(timer); timer = setTimeout(() => { openDoorTestModal(); }, 500); };
+  const cancel = () => { clearTimeout(timer); };
+  el.addEventListener('pointerdown', start);
+  el.addEventListener('pointerup', cancel);
+  el.addEventListener('pointerleave', cancel);
+  el.addEventListener('pointercancel', cancel);
+  el.addEventListener('contextmenu', e => e.preventDefault());
 }
 
 function openCalModal(which) {
@@ -789,14 +863,8 @@ function parseStatus(s, online) {
 
   const mD = s.match(/D:\s*([01]{4})/);
   if (mD) {
-    let anyOpen = false;
-    for (let i = 0; i < 4; i++) {
-      const open = mD[1][i] === '1';
-      if (open) anyOpen = true;
-      document.getElementById('d' + (i + 1) + 'Tile').classList.toggle('open', open);
-      document.getElementById('d' + (i + 1) + 'St').textContent = open ? 'OPEN' : 'CLOSED';
-    }
-    document.getElementById('doorHdrLbl').textContent = anyOpen ? 'Door Open' : 'All Secure';
+    for (let i = 0; i < 4; i++) doorStates[i] = mD[1][i] === '1';
+    applyDoorUI();
   }
 
   const mPlug = s.match(/Plug:\s*(ON|OFF)/), mPw = s.match(/Pw:\s*([^|]+)/), mPv = s.match(/Pv:\s*([^|]+)/), mPa = s.match(/Pa:\s*([^|]+)/), mPkwh = s.match(/Pkwh:\s*([^|]+)/);
@@ -828,6 +896,7 @@ window.onload = () => {
   drawDial(); setupTouch();
   bindHoldCal(document.getElementById('inAmbBox'), 'IN');
   bindHoldCal(document.getElementById('outAmbBox'), 'OUT');
+  for (let i = 1; i <= 4; i++) bindHoldDoorTest(document.getElementById('d' + i + 'Tile'));
   document.getElementById('devInp').value = localStorage.getItem('rv_dev') || '';
   document.getElementById('tokInp').value = localStorage.getItem('rv_tok') || '';
   fetchStatus();

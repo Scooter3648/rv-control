@@ -334,8 +334,8 @@
 
   <div class="card">
     <div class="sec-hdr">
-      <span class="sec-title" style="line-height:1.25;">Dual Propane<br>Tanks</span>
-      <span id="autoChgLbl" style="font-size:11.5px;font-weight:800;color:var(--org);text-align:right;cursor:pointer;" onclick="togglePropMode()">Auto-Changeover:<br>Tank 1</span>
+      <span class="sec-title">Dual Propane Tanks</span>
+      <span id="autoChgLbl" class="badge org" style="cursor:pointer;" onclick="togglePropMode()">Auto-Changeover: Tank 1</span>
     </div>
     <div class="lp-grid">
       <div class="lp-item" onclick="selectPropTank(1)">
@@ -683,7 +683,7 @@ function setTankVisual(idx, pct, active) {
 }
 
 function updatePropHeader() {
-  document.getElementById('autoChgLbl').innerHTML = (propAuto ? 'Auto-Changeover:<br>Tank ' : 'Manual:<br>Tank ') + propTank;
+  document.getElementById('autoChgLbl').textContent = (propAuto ? 'Auto-Changeover: Tank ' : 'Manual: Tank ') + propTank;
   setTankVisual(1, propP1, propTank === 1);
   setTankVisual(2, propP2, propTank === 2);
 }

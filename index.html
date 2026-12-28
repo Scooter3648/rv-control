@@ -8,7 +8,9 @@
   :root {
     --bg: #0b0e17;
     --card: #121724;
-    --caindex.htmlrder: #283248;
+    --card-border: #1e2638;
+    --pill: #1a2130;
+    --pill-border: #283248;
     --text: #f8fafc;
     --muted: #94a3b8;
     --orange: #f56e0f;
@@ -1168,10 +1170,13 @@
     const devId = localStorage.getItem('rv_dev_id');
     const token = localStorage.getItem('rv_token');
     if (!devId || !token) return;
-    fetch(`https://particle.io{encodeURIComponent(devId)}/rv_cmd`, {
+    fetch('https://particle.io' + encodeURIComponent(devId) + '/rv_cmd', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: `arg=${encodeURIComponent(cmd)}&access_token=${encodeURIComponent(token)}`
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+        'Authorization': 'Bearer ' + token
+      },
+      body: 'arg=' + encodeURIComponent(cmd)
     }).catch(() => {});
   }
 

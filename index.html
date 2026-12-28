@@ -49,6 +49,7 @@
   .pill-btn.act, .pill-btn.on { background:linear-gradient(180deg,#261812 0%,#19110e 100%); color:#fff; border-color:#ea580c; box-shadow:inset 0 0 10px rgba(249,115,22,0.22); }
   .pill-btn.grn { background:linear-gradient(180deg,#102a22 0%,#0b1c17 100%); color:#34d399; border-color:#10b981; box-shadow:inset 0 0 10px rgba(16,185,129,0.22); }
   .pill-btn.red { background:linear-gradient(180deg,#2b1216 0%,#1c0b0e 100%); color:#fff; border-color:#ef4444; box-shadow:inset 0 0 10px rgba(239,68,68,0.22); }
+  .tmr-3d { width:15px; height:15px; vertical-align:-3px; margin-right:4px; filter:drop-shadow(0 1px 2px rgba(0,0,0,0.85)); }
   .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
   .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
   .grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; }
@@ -101,7 +102,6 @@
   <button id="tab2Btn" class="tab-btn" onclick="switchMenu(2)">RV Controls</button>
 </div>
 
-<!-- MENU 1: THERMOSTAT -->
 <div id="menu1">
   <div class="card">
     <div class="sec-hdr">
@@ -153,9 +153,9 @@
     </div>
 
     <div class="grid3">
-      <button id="m0Btn" class="pill-btn grn" onclick="sendCmd('M:0')">Disarmed</button>
-      <button id="m1Btn" class="pill-btn" onclick="sendCmd('M:1')">Home</button>
-      <button id="m2Btn" class="pill-btn" onclick="sendCmd('M:2')">Away</button>
+      <button id="m0Btn" class="pill-btn grn" onclick="sendCmd('M:0')">🔓 Disarmed</button>
+      <button id="m1Btn" class="pill-btn" onclick="sendCmd('M:1')">🏠 Home</button>
+      <button id="m2Btn" class="pill-btn" onclick="sendCmd('M:2')">🛡️ Away</button>
     </div>
   </div>
 
@@ -170,12 +170,11 @@
       <button id="dreoOscBtn" class="pill-btn" onclick="sendCmd('DREO:OSC')">🌀 Oscillate</button>
       <button id="dreoUpBtn" class="pill-btn" onclick="sendCmd('DREO:UP')">+ Temp +</button>
       <button id="dreoDnBtn" class="pill-btn" onclick="sendCmd('DREO:DN')">- Temp -</button>
-      <button id="dreoTmrBtn" class="pill-btn" onclick="sendCmd('DREO:TMR')">⏱ Timer</button>
+      <button id="dreoTmrBtn" class="pill-btn" onclick="sendCmd('DREO:TMR')">Timer</button>
     </div>
   </div>
 </div>
 
-<!-- MENU 2: RV CONTROLS -->
 <div id="menu2" style="display:none;">
   <div class="card">
     <div class="sec-hdr">
@@ -248,7 +247,6 @@
       </div>
     </div>
   </div>
-
   <div class="card">
     <div class="sec-hdr">
       <span class="sec-title">Zigbee Door Sensors</span>
@@ -297,7 +295,6 @@
   </div>
 </div>
 
-<!-- DOOR SENSOR TEST MODAL -->
 <div id="doorTestModal" class="modal">
   <div class="mbox">
     <div class="sec-hdr">
@@ -373,6 +370,23 @@ const DREO_MODES = 'H-1,H-2,H-3,Eco,Fan Only'.split(',');
 let dreoModeIdx = -1;
 const DREO_TIMERS = '1h,2h,3h,4h,5h,6h,7h,8h,9h,10h,11h,12h,Off'.split(',');
 let dreoTmrIdx = -1;
+
+function makeTmrSvg() {
+  return '<svg class="tmr-3d" viewBox="0 0 24 24">' +
+    '<defs><linearGradient id="tRim" x1="0" y1="0" x2="1" y2="1">' +
+    '<stop offset="0%" stop-color="#f8fafc"/><stop offset="50%" stop-color="#94a3b8"/>' +
+    '<stop offset="100%" stop-color="#334155"/></linearGradient>' +
+    '<radialGradient id="tFace" cx="40%" cy="35%" r="65%">' +
+    '<stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#090d16"/>' +
+    '</radialGradient></defs>' +
+    '<rect x="9.5" y="1" width="5" height="2.4" rx="1" fill="url(#tRim)"/>' +
+    '<line x1="17.5" y1="4.5" x2="19.5" y2="2.5" stroke="#cbd5e1" stroke-width="2.2" stroke-linecap="round"/>' +
+    '<circle cx="12" cy="13.5" r="9.2" fill="url(#tFace)" stroke="url(#tRim)" stroke-width="2.3"/>' +
+    '<path d="M12 13.5 L12 8.2 A5.3 5.3 0 0 1 16.5 16 Z" fill="#f97316" opacity="0.85"/>' +
+    '<line x1="12" y1="13.5" x2="12" y2="8.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>' +
+    '<line x1="12" y1="13.5" x2="15.8" y2="15.5" stroke="#fb923c" stroke-width="1.8" stroke-linecap="round"/>' +
+    '<circle cx="12" cy="13.5" r="1.4" fill="#f8fafc"/></svg>';
+}
 
 function toast(msg) {
   const t = document.getElementById('toast');
@@ -633,7 +647,7 @@ async function pairBle() {
 
 async function sendCmd(cmd) {
   if (cmd.startsWith('FUEL:')) fuelMode = cmd.split(':')[1];
-  if (cmd.startsWith('M:')) setSecModeUI(parseInt(cmd.split(':')[1]));
+  if (cmd.startsWith('M:')) setSecModeUI(parseInt(cmd.split(':')[1], 10));
   if (cmd.length === 4 && cmd[0] === 'R' && cmd.endsWith(':T')) {
     const rBtn = document.getElementById('r' + cmd[1] + 'Btn');
     if (rBtn) rBtn.classList.toggle('on');
@@ -655,7 +669,7 @@ async function sendCmd(cmd) {
       dreoTmrIdx = (dreoTmrIdx + 1) % DREO_TIMERS.length;
       const tb = document.getElementById('dreoTmrBtn');
       const val = DREO_TIMERS[dreoTmrIdx];
-      tb.textContent = '⏱ ' + val;
+      tb.innerHTML = makeTmrSvg() + val;
       tb.classList.toggle('on', val !== 'Off');
     } else {
       const map = { 'DREO:UP': 'dreoUpBtn', 'DREO:DN': 'dreoDnBtn' };
@@ -770,20 +784,14 @@ function parseStatus(s, online) {
   }
   if (vPw) document.getElementById('plugWatts').textContent = vPw;
   if (vPv) document.getElementById('plugVolts').textContent = vPv;
-  if (vPa) document.getElementById('plugAmps').textContent = vPa;
-  if (vPkwh) document.getElementById('plugKwh').textContent = vPkwh;
-  drawDial();
-}
-
-function openModal() { document.getElementById('cfgModal').classList.add('open'); }
-function closeModal() { document.getElementById('cfgModal').classList.remove('open'); }
-function saveCreds() {
+  function saveCreds() {
   localStorage.setItem('rv_dev', document.getElementById('devInp').value.trim());
   localStorage.setItem('rv_tok', document.getElementById('tokInp').value.trim());
   toast('Saved!'); closeModal(); fetchStatus();
 }
 
 window.onload = () => {
+  document.getElementById('dreoTmrBtn').innerHTML = makeTmrSvg() + 'Timer';
   applyTempDisplays(); drawDial(); setupTouch();
   bindHoldCal(document.getElementById('inAmbBox'), 'IN');
   bindHoldCal(document.getElementById('outAmbBox'), 'OUT');
@@ -795,3 +803,4 @@ window.onload = () => {
 </script>
 </body>
 </html>
+

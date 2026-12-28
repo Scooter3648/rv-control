@@ -667,6 +667,7 @@ async function pairBle() {
 async function sendCmd(cmd) {
   if (cmd.startsWith('FUEL:')) fuelMode = cmd.split(':')[1];
   if (cmd.startsWith('M:')) setSecModeUI(parseInt(cmd.split(':')[1]));
+  if (/^R[1-4]:T$/.test(cmd)) document.getElementById('r' + cmd[1] + 'Btn').classList.toggle('on');
   if (cmd === 'PLUG:1' || cmd === 'PLUG:0') {
     const isOn = (cmd === 'PLUG:1');
     document.getElementById('plugOnBtn').classList.toggle('act', isOn);

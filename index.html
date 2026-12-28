@@ -371,6 +371,8 @@ let doorStates = [false, false, false, false];
 const DOOR_NAMES = 'Main Entry,Pass-Thru R,Pass-Thru L,Rear Storage'.split(',');
 const DREO_MODES = 'H-1,H-2,H-3,Eco,Fan Only'.split(',');
 let dreoModeIdx = -1;
+const DREO_TIMERS = '1h,2h,3h,4h,5h,6h,7h,8h,9h,10h,11h,12h,Off'.split(',');
+let dreoTmrIdx = -1;
 
 function toast(msg) {
   const t = document.getElementById('toast');
@@ -650,7 +652,11 @@ async function sendCmd(cmd) {
     } else if (cmd === 'DREO:OSC') {
       document.getElementById('dreoOscBtn').classList.toggle('on');
     } else if (cmd === 'DREO:TMR') {
-      document.getElementById('dreoTmrBtn').classList.toggle('on');
+      dreoTmrIdx = (dreoTmrIdx + 1) % DREO_TIMERS.length;
+      const tb = document.getElementById('dreoTmrBtn');
+      const val = DREO_TIMERS[dreoTmrIdx];
+      tb.textContent = '⏱ ' + val;
+      tb.classList.toggle('on', val !== 'Off');
     } else {
       const map = { 'DREO:UP': 'dreoUpBtn', 'DREO:DN': 'dreoDnBtn' };
       const b = document.getElementById(map[cmd]);

@@ -354,6 +354,279 @@
     <button class="mbtn" onclick="pairBle()">Pair XIAO ESP32-C6 (BLE)</button>
   </div>
 </div>
+<body>
+
+<div id="toast"></div>
+
+<div class="top-card">
+  <div class="hdr">
+    <div class="hdr-title">2025 KEYSTONE CLASSIC PASSPORT</div>
+    <button class="gear-btn" onclick="openModal()">⚙</button>
+  </div>
+  <div class="hdr-pills">
+    <span id="connDot" class="status-pill off">Connecting...</span>
+    <span id="houseBat" class="status-pill">🔋 House 12.8V</span>
+    <span id="boronBat" class="status-pill">⚡ Boron 88%</span>
+  </div>
+</div>
+
+<div class="tabs">
+  <button id="tab1Btn" class="tab-btn act" onclick="switchMenu(1)">Thermostat</button>
+  <button id="tab2Btn" class="tab-btn" onclick="switchMenu(2)">RV Controls</button>
+</div>
+
+<div id="menu1">
+  <div class="card">
+    <div class="sec-hdr">
+      <span class="sec-title">Heat Source</span>
+      <span id="fuelLbl" class="badge org">ELECTRIC</span>
+    </div>
+    <div class="grid3">
+      <button id="fElecBtn" class="pill-btn act" onclick="sendCmd('FUEL:ELEC')">Electric</button>
+      <button id="fPropBtn" class="pill-btn" onclick="sendCmd('FUEL:PROP')">Propane</button>
+      <button id="fAutoBtn" class="pill-btn" onclick="sendCmd('FUEL:AUTO')">Auto</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="dial-stage">
+      <div id="inAmbBox" class="amb-box">
+        <div class="amb-lbl">INSIDE RV</div>
+        <div id="inTempVal" class="amb-val">--.-°F</div>
+        <div id="inHumVal" class="amb-hum">💧 --%</div>
+      </div>
+
+      <div class="nest-wrap">
+        <div id="nestMetal" class="nest-bezel-metal">
+          <div id="nestRing" class="nest-ring">
+            <svg id="nestSvg" class="nest-svg" viewBox="0 0 176 176"></svg>
+            <div id="nestBezel" style="position:absolute;inset:0;border-radius:50%;cursor:grab;"></div>
+            <div class="nest-core">
+              <div id="dialTopIn" class="dial-top-in">--°</div>
+              <div id="dialMode" class="dial-mode">READY</div>
+              <div id="dialCur" class="dial-big">66°</div>
+              <div class="dial-sub"><span id="dialHumVal">💧 --%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="outAmbBox" class="amb-box">
+        <div class="amb-lbl">OUTSIDE</div>
+        <div id="outTempVal" class="amb-val">--.-°F</div>
+        <div id="outHumVal" class="amb-hum">💧 --%</div>
+      </div>
+    </div>
+
+    <div class="grid4" style="margin-bottom:10px;">
+      <button class="pill-btn" onclick="adjTemp(-1)">- 1°</button>
+      <button id="p34Btn" class="pill-btn" onclick="setTempDirect(34)">34°</button>
+      <button id="p66Btn" class="pill-btn" onclick="setTempDirect(66)">66°</button>
+      <button class="pill-btn" onclick="adjTemp(1)">+ 1°</button>
+    </div>
+
+    <div class="grid3">
+      <button id="m0Btn" class="pill-btn grn" onclick="sendCmd('M:0')">🔓 Disarmed</button>
+      <button id="m1Btn" class="pill-btn" onclick="sendCmd('M:1')">🏠 Home</button>
+      <button id="m2Btn" class="pill-btn" onclick="sendCmd('M:2')">🛡️ Away</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-hdr">
+      <span class="sec-title">Dreo Electric Heater (IR)</span>
+      <span id="dreoHdrBadge" class="badge">STANDBY</span>
+    </div>
+    <div class="grid3">
+      <button id="dreoOnBtn" class="pill-btn" onclick="sendCmd('DREO:ON')">⚡ Power</button>
+      <button id="dreoModeBtn" class="pill-btn" onclick="sendCmd('DREO:MODE')">🔥 Mode</button>
+      <button id="dreoOscBtn" class="pill-btn" onclick="sendCmd('DREO:OSC')">🌀 Oscillate</button>
+      <button id="dreoUpBtn" class="pill-btn" onclick="sendCmd('DREO:UP')">+ Temp +</button>
+      <button id="dreoDnBtn" class="pill-btn" onclick="sendCmd('DREO:DN')">- Temp -</button>
+      <button id="dreoTmrBtn" class="pill-btn" onclick="sendCmd('DREO:TMR')">Timer</button>
+    </div>
+  </div>
+</div>
+
+<div id="menu2" style="display:none;">
+  <div class="card">
+    <div class="sec-hdr">
+      <span class="sec-title">12V Zigbee Relays</span>
+      <span class="badge grn">4 CHANNELS</span>
+    </div>
+    <div class="grid3" style="margin-bottom:8px;">
+      <button id="tStepBtn" class="pill-btn grn" onclick="toggleTimerPill(this, 'R1:T')">⏱ Step 5m: ON</button>
+      <button id="tAwnBtn" class="pill-btn grn" onclick="toggleTimerPill(this, 'R2:T')">⏱ Awning 5m: ON</button>
+      <button id="tCapBtn" class="pill-btn grn" onclick="toggleTimerPill(this, 'R3:T')">⏱ Cap 5m: ON</button>
+    </div>
+    <div class="grid2">
+      <button id="r1Btn" class="pill-btn" onclick="sendCmd('R1:T')">Step Lights</button>
+      <button id="r2Btn" class="pill-btn" onclick="sendCmd('R2:T')">Front Cap LEDs</button>
+      <button id="r3Btn" class="pill-btn" onclick="sendCmd('R3:T')">Awning Lights</button>
+      <button id="r4Btn" class="pill-btn" onclick="sendCmd('R4:T')">Rear Backup Cam</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="grid3">
+      <button id="cellBtn" class="pill-btn act" onclick="setGridMode(false)">On-Grid (Cell)</button>
+      <button id="bleBtn" class="pill-btn" onclick="setGridMode(true)">Off-Grid (BLE)</button>
+      <button class="pill-btn" onclick="manualSync()">Sync</button>
+    </div>
+    <div class="sync-strip">
+      <span>LAST SYNCED</span>
+      <span id="syncLbl">Just now</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-hdr">
+      <span class="sec-title">Dual Propane Tanks</span>
+      <span id="autoChgLbl" class="badge org" style="cursor:pointer;" onclick="togglePropMode()">Auto-Changeover: Tank 1</span>
+    </div>
+    <div class="lp-grid">
+      <div class="lp-item" onclick="selectPropTank(1)">
+        <div class="lp-top"><span>Tank 1</span><span id="t1State" class="badge org">ACTIVE</span></div>
+        <div class="lp-body">
+          <svg width="36" height="56" viewBox="0 0 44 60">
+            <rect id="t1Valve" x="18" y="2" width="8" height="5" rx="1" fill="#f97316"/>
+            <path id="t1Collar" d="M13 7 H31 V12 H13 Z" fill="none" stroke="#f97316" stroke-width="2"/>
+            <rect id="t1Bar" x="11" y="21" width="22" height="31" rx="4" fill="#f97316" opacity="0.85"/>
+            <rect id="t1Shell" x="10" y="12" width="24" height="41" rx="7" fill="none" stroke="#f97316" stroke-width="2.2"/>
+            <path id="t1Foot" d="M14 53 H30 V57 H14 Z" fill="none" stroke="#f97316" stroke-width="2"/>
+          </svg>
+          <div>
+            <div id="t1Pct" class="lp-pct">78%</div>
+            <div id="t1Sub" class="lp-sub">Auto-draw</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lp-item" onclick="selectPropTank(2)">
+        <div class="lp-top"><span>Tank 2</span><span id="t2State" class="badge">STANDBY</span></div>
+        <div class="lp-body">
+          <svg width="36" height="56" viewBox="0 0 44 60">
+            <rect id="t2Valve" x="18" y="2" width="8" height="5" rx="1" fill="#64748b"/>
+            <path id="t2Collar" d="M13 7 H31 V12 H13 Z" fill="none" stroke="#64748b" stroke-width="2"/>
+            <rect id="t2Bar" x="11" y="35" width="22" height="17" rx="4" fill="#38bdf8" opacity="0.85"/>
+            <rect id="t2Shell" x="10" y="12" width="24" height="41" rx="7" fill="none" stroke="#64748b" stroke-width="2.2"/>
+            <path id="t2Foot" d="M14 53 H30 V57 H14 Z" fill="none" stroke="#64748b" stroke-width="2"/>
+          </svg>
+          <div>
+            <div id="t2Pct" class="lp-pct">42%</div>
+            <div id="t2Sub" class="lp-sub">Reserve</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-hdr">
+      <span class="sec-title">Zigbee Door Sensors</span>
+      <span id="doorHdrLbl" class="badge grn" style="cursor:pointer;" onclick="openDoorTestModal()">All Secure</span>
+    </div>
+    <div class="grid2">
+      <div id="d1Tile" class="door-row"><span class="door-nm">Main Entry</span><span id="d1St" class="door-st">CLOSED</span></div>
+      <div id="d2Tile" class="door-row"><span class="door-nm">Pass-Thru R</span><span id="d2St" class="door-st">CLOSED</span></div>
+      <div id="d3Tile" class="door-row"><span class="door-nm">Pass-Thru L</span><span id="d3St" class="door-st">CLOSED</span></div>
+      <div id="d4Tile" class="door-row"><span class="door-nm">Rear Storage</span><span id="d4St" class="door-st">CLOSED</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-hdr">
+      <span class="sec-title">Seeed IR Mate Puck</span>
+      <span class="badge">READY</span>
+    </div>
+    <div class="grid2">
+      <button class="pill-btn" onclick="sendCmd('IR:LEARN')">Learn IR Code</button>
+      <button class="pill-btn" onclick="sendCmd('IR:PING')">Ping Puck</button>
+      <button class="pill-btn" onclick="sendCmd('IR:C1')">Custom IR 1</button>
+      <button class="pill-btn" onclick="sendCmd('IR:C2')">Custom IR 2</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-hdr">
+      <span class="sec-title">ThirdReality Zigbee Smart Plug</span>
+      <span id="plugStateBadge" class="badge org">OFF • 15A SAFE</span>
+    </div>
+    <div class="plug-metrics">
+      <div class="pm-box"><div id="plugWatts" class="pm-val">0 W</div><div class="pm-lbl">HEATER LOAD</div></div>
+      <div class="pm-box"><div id="plugVolts" class="pm-val">120.4 V</div><div class="pm-lbl">AC SHORE</div></div>
+      <div class="pm-box"><div id="plugAmps" class="pm-val">0.0 A</div><div class="pm-lbl">CURRENT</div></div>
+    </div>
+    <div class="grid3">
+      <button id="plugOnBtn" class="pill-btn" onclick="sendCmd('PLUG:1')">🔌 Plug ON</button>
+      <button id="plugOffBtn" class="pill-btn red" onclick="sendCmd('PLUG:0')">🛑 Plug OFF</button>
+      <button id="plugSafeBtn" class="pill-btn grn" onclick="sendCmd('PLUG:SAFE:T')">🛡 Fail-Safe: ON</button>
+    </div>
+    <div class="sec-hdr" style="margin-top:11px;margin-bottom:0;">
+      <span style="font-size:10.5px;color:var(--sub);font-weight:700;">Gen3 15A Metering • Auto-Cutout Watchdog</span>
+      <span id="plugKwh" style="font-size:11.5px;font-weight:800;color:var(--acc);cursor:pointer;" onclick="sendCmd('PLUG:RESET_KWH')">0.00 kWh</span>
+    </div>
+  </div>
+</div>
+
+<div id="doorTestModal" class="modal">
+  <div class="mbox">
+    <div class="sec-hdr">
+      <span class="sec-title">Door Sensor Test</span>
+      <button class="gear-btn" onclick="closeDoorTestModal()">✕</button>
+    </div>
+    <div style="font-size:11.5px;color:var(--sub);margin-bottom:10px;">
+      Tap a door below to simulate <b>OPEN / CLOSED</b> on the dashboard &amp; Boron:
+    </div>
+    <div class="grid2" style="margin-bottom:8px;">
+      <button id="dtBtn1" class="pill-btn" onclick="toggleTestDoor(1)">Main Entry: CLOSED</button>
+      <button id="dtBtn2" class="pill-btn" onclick="toggleTestDoor(2)">Pass-Thru R: CLOSED</button>
+      <button id="dtBtn3" class="pill-btn" onclick="toggleTestDoor(3)">Pass-Thru L: CLOSED</button>
+      <button id="dtBtn4" class="pill-btn" onclick="toggleTestDoor(4)">Rear Storage: CLOSED</button>
+    </div>
+    <button class="mbtn" onclick="resetTestDoors()">Reset All Doors (CLOSED)</button>
+    <button class="mbtn act" onclick="closeDoorTestModal()">Done</button>
+  </div>
+</div>
+
+<div id="calModal" class="modal">
+  <div class="mbox">
+    <div class="sec-hdr">
+      <span id="calTitle" class="sec-title">Calibrate Inside RV Sensor</span>
+      <button class="gear-btn" onclick="closeCalModal()">✕</button>
+    </div>
+    <div style="text-align:center;margin:10px 0 14px;">
+      <div style="font-size:11px;color:var(--sub);font-weight:700;letter-spacing:.5px;">CALIBRATED READING</div>
+      <div id="calPreviewVal" style="font-size:32px;font-weight:900;color:#fff;margin:2px 0;">72.1°F</div>
+      <div id="calOffsetLbl" style="font-size:12px;color:#38bdf8;font-weight:700;">Offset: 0.0°F</div>
+    </div>
+    <div class="grid4" style="margin-bottom:10px;">
+      <button class="pill-btn" onclick="nudgeCal(-0.5)">-0.5°</button>
+      <button class="pill-btn" onclick="nudgeCal(-0.1)">-0.1°</button>
+      <button class="pill-btn" onclick="nudgeCal(0.1)">+0.1°</button>
+      <button class="pill-btn" onclick="nudgeCal(0.5)">+0.5°</button>
+    </div>
+    <button class="mbtn act" onclick="saveCal()">Save Calibration</button>
+    <button class="mbtn" onclick="nudgeCal(-calDraft)">Reset Offset (0.0°)</button>
+    <button class="mbtn" onclick="swapSensors()">⇄ Swap Inside / Outside Sensors</button>
+  </div>
+</div>
+
+<div id="cfgModal" class="modal">
+  <div class="mbox">
+    <div class="sec-hdr">
+      <span class="sec-title">Hardware Connection Settings</span>
+      <button class="gear-btn" onclick="closeModal()">✕</button>
+    </div>
+    <label class="lbl">Particle Boron Device ID</label>
+    <input type="text" id="devInp" class="inp" placeholder="24-char Device ID">
+    <label class="lbl">Particle Access Token</label>
+    <input type="password" id="tokInp" class="inp" placeholder="Access Token">
+    <button class="mbtn act" onclick="saveCreds()">Save Credentials</button>
+    <button class="mbtn" onclick="sendCmd('ZBJOIN')">Permit Zigbee Join</button>
+    <button class="mbtn" onclick="pairBle()">Pair XIAO ESP32-C6 (BLE)</button>
+  </div>
+</div>
 <script>
 const API_BASE = ['https:', '', 'api.particle.io', 'v1', 'devices', ''].join('/');
 const SVC_UUID = 0xFE59;
@@ -782,7 +1055,13 @@ function parseStatus(s, online) {
     document.getElementById('plugOnBtn').classList.toggle('grn', isOn);
     document.getElementById('plugOffBtn').classList.toggle('red', !isOn);
   }
-  if (vPw) document.getElementById('
+  if (vPw) document.getElementById('plugWatts').textContent = vPw;
+  if (vPv) document.getElementById('plugVolts').textContent = vPv;
+  if (vPa) document.getElementById('plugAmps').textContent = vPa;
+  if (vPkwh) document.getElementById('plugKwh').textContent = vPkwh;
+  drawDial();
+}
+
 function openModal() { document.getElementById('cfgModal').classList.add('open'); }
 function closeModal() { document.getElementById('cfgModal').classList.remove('open'); }
 function saveCreds() {

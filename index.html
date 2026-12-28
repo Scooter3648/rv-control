@@ -148,7 +148,7 @@
 
   /* Propane Tanks (Side-by-Side Horizontal Layout) */
   .lp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .lp-item { display: flex; flex-direction: column; gap: 8px; }
+  .lp-item { display: flex; flex-direction: column; gap: 8px; cursor: pointer; }
   .lp-top { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 800; }
   .lp-body { display: flex; align-items: center; gap: 11px; }
   .lp-pct { font-size: 20px; font-weight: 900; color: #fff; line-height: 1.1; }
@@ -335,10 +335,10 @@
   <div class="card">
     <div class="sec-hdr">
       <span class="sec-title" style="line-height:1.25;">Dual Propane<br>Tanks</span>
-      <span id="autoChgLbl" style="font-size:11.5px;font-weight:800;color:var(--org);text-align:right;cursor:pointer;" onclick="sendCmd('PROP:SWAP')">Auto-Changeover:<br>Tank 1</span>
+      <span id="autoChgLbl" style="font-size:11.5px;font-weight:800;color:var(--org);text-align:right;cursor:pointer;" onclick="togglePropMode()">Auto-Changeover:<br>Tank 1</span>
     </div>
     <div class="lp-grid">
-      <div class="lp-item">
+      <div class="lp-item" onclick="selectPropTank(1)">
         <div class="lp-top"><span>Tank 1</span><span id="t1State" class="badge org">ACTIVE</span></div>
         <div class="lp-body">
           <svg width="36" height="56" viewBox="0 0 44 60">
@@ -355,7 +355,7 @@
         </div>
       </div>
 
-      <div class="lp-item">
+      <div class="lp-item" onclick="selectPropTank(2)">
         <div class="lp-top"><span>Tank 2</span><span id="t2State" class="badge">STANDBY</span></div>
         <div class="lp-body">
           <svg width="36" height="56" viewBox="0 0 44 60">
@@ -491,6 +491,7 @@ let offGrid = false, bleDev = null, bleBrg = null;
 let curSet = 66, curIn = null, curOut = null, rawIn = null, rawOut = null;
 let heatOn = false, furnOn = false, dreoOn = false, fuelMode = 'ELEC', secMode = 0;
 let calTarget = 'IN', calDraft = 0.0;
+let propAuto = true, propTank = 1, propP1 = 78, propP2 = 42;
 let doorStates = [false, false, false, false];
 const DOOR_NAMES = ['Main Entry', 'Pass-Thru R', 'Pass-Thru L', 'Rear Storage'];
 
@@ -667,7 +668,7 @@ function setTankVisual(idx, pct, active) {
   const col = active ? '#f97316' : '#64748b';
   const fillCol = active ? '#f97316' : '#38bdf8';
   document.getElementById('t' + idx + 'Pct').textContent = p + '%';
-  document.getElementById('t' + idx + 'Sub').textContent = active ? 'Auto-draw' : 'Reserve';
+  document.getElementById('t' + idx + 'Sub').textContent = active ? (propAuto ? 'Auto-draw' : 'Manual') : 'Reserve';
   const st = document.getElementById('t' + idx + 'State');
   st.textContent = active ? 'ACTIVE' : 'STANDBY';
   st.classList.toggle('org', active);
@@ -679,6 +680,25 @@ function setTankVisual(idx, pct, active) {
   bar.setAttribute('y', y);
   bar.setAttribute('height', h);
   bar.setAttribute('fill', fillCol);
+}
+
+function updatePropHeader() {
+  document.getElementById('autoChgLbl').innerHTML = (propAuto ? 'Auto-Changeover:<br>Tank ' : 'Manual:<br>Tank ') + propTank;
+  setTankVisual(1, propP1, propTank === 1);
+  setTankVisual(2, propP2, propTank === 2);
+}
+
+async function togglePropMode() {
+  propAuto = !propAuto;
+  updatePropHeader();
+  await sendCmd(propAuto ? 'PROP:AUTO' : 'PROP:MAN');
+}
+
+async function selectPropTank(t) {
+  propAuto = false;
+  propTank = t;
+  updatePropHeader();
+  await sendCmd('PROP:T' + t);
 }
 
 function drawDial() {
@@ -912,12 +932,12 @@ function parseStatus(s, online) {
   const vP1 = getField(s, 'Prop1:');
   const vP2 = getField(s, 'Prop2:');
   const vPact = getField(s, 'Pact:');
-  const p1 = vP1 ? parseInt(vP1, 10) : 78;
-  const p2 = vP2 ? parseInt(vP2, 10) : 42;
-  const actTank = vPact ? parseInt(vPact, 10) : 1;
-  setTankVisual(1, p1, actTank === 1);
-  setTankVisual(2, p2, actTank === 2);
-  document.getElementById('autoChgLbl').innerHTML = 'Auto-Changeover:<br>Tank ' + actTank;
+  const vPmode = getField(s, 'Pmode:');
+  if (vP1) propP1 = parseInt(vP1, 10);
+  if (vP2) propP2 = parseInt(vP2, 10);
+  if (vPact) propTank = parseInt(vPact, 10);
+  if (vPmode) propAuto = (vPmode === 'AUTO');
+  updatePropHeader();
 
   const vD = getField(s, 'D:');
   if (vD && vD.length >= 4) {

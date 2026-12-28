@@ -28,14 +28,12 @@
   .badge.org { background:rgba(249,115,22,0.16); color:var(--org); border:1px solid rgba(249,115,22,0.35); }
   .badge.grn { background:rgba(16,185,129,0.16); color:#34d399; border:1px solid rgba(16,185,129,0.35); }
   .badge.warn { background:rgba(249,115,22,0.18); color:var(--org); }
-  .dial-stage { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; justify-items:center; gap:6px; margin:4px 0 14px; width:100%; }
-  .amb-box { width:100%; min-width:0; max-width:68px; min-height:112px; display:flex; flex-direction:column; justify-content:center; align-items:center; background:#171d2b; border:1px solid var(--bdr); border-radius:16px; padding:14px 2px; text-align:center; cursor:pointer; }
+  .dial-stage { display:grid; grid-template-columns:84px 1fr 84px; align-items:center; gap:6px; margin:4px 0 14px; }
+  .amb-box { background:#171d2b; border:1px solid var(--bdr); border-radius:14px; padding:11px 4px; text-align:center; cursor:pointer; }
   .amb-box:active { transform:scale(0.98); }
-  .amb-box.off { border-color:var(--red); background:rgba(239,68,68,0.16); }
-  .amb-box.off .amb-val { color:var(--red); }
-  .amb-lbl { font-size:8.5px; font-weight:800; letter-spacing:0.3px; color:var(--sub); line-height:1.2; }
-  .amb-val { font-size:14px; font-weight:900; color:#fff; margin:8px 0; }
-  .amb-hum { font-size:10px; color:var(--acc); font-weight:700; }
+  .amb-lbl { font-size:9.5px; font-weight:800; letter-spacing:0.5px; color:var(--sub); }
+  .amb-val { font-size:16px; font-weight:900; color:#fff; margin:4px 0; }
+  .amb-hum { font-size:10.5px; color:var(--acc); font-weight:700; }
   .nest-wrap { display:flex; justify-content:center; }
   .nest-bezel-metal { position:relative; width:194px; height:194px; border-radius:50%; padding:8px; background:linear-gradient(145deg,#f8fafc 0%,#94a3b8 25%,#334155 50%,#cbd5e1 75%,#475569 100%); box-shadow:0 10px 28px rgba(0,0,0,0.75),inset 0 1px 2px rgba(255,255,255,0.6); display:flex; align-items:center; justify-content:center; }
   .nest-bezel-metal.heating { box-shadow:0 10px 30px rgba(249,115,22,0.32),inset 0 1px 2px rgba(255,255,255,0.6); }
@@ -43,7 +41,6 @@
   .nest-svg { position:absolute; inset:1px; width:176px; height:176px; }
   .nest-core { position:relative; z-index:2; text-align:center; pointer-events:none; }
   .dial-top-in { font-size:12px; font-weight:800; color:var(--sub); margin-bottom:1px; }
-  .dial-top-in.off { color:var(--red); }
   .dial-mode { font-size:9.5px; font-weight:800; letter-spacing:0.8px; color:var(--acc); }
   .dial-mode.heating { color:var(--org); }
   .dial-big { font-size:42px; font-weight:900; line-height:1.05; color:#fff; margin:2px 0; }
@@ -495,32 +492,14 @@ function applyTempDisplays() {
   const calOut = parseFloat(localStorage.getItem('rv_cal_out') || '0') || 0;
   const baseIn = (rawIn !== null) ? rawIn : (hasCreds ? null : 52.0);
   const baseOut = (rawOut !== null) ? rawOut : (hasCreds ? null : 46.0);
-
-  const inLive = (baseIn !== null && !isNaN(baseIn));
-  if (inLive) {
+  if (baseIn !== null && !isNaN(baseIn)) {
     curIn = Math.round((baseIn + calIn) * 10) / 10;
-    localStorage.setItem('rv_last_in', curIn.toFixed(1));
-    document.getElementById('inAmbBox').classList.remove('off');
     document.getElementById('inTempVal').textContent = curIn.toFixed(1) + '°F';
-  } else {
-    curIn = null;
-    const savedIn = localStorage.getItem('rv_last_in');
-    document.getElementById('inAmbBox').classList.add('off');
-    document.getElementById('inTempVal').textContent = savedIn ? (savedIn + '°F') : '--.-°F';
-  }
-
-  const outLive = (baseOut !== null && !isNaN(baseOut));
-  if (outLive) {
+  } else { curIn = null; document.getElementById('inTempVal').textContent = '--.-°F'; }
+  if (baseOut !== null && !isNaN(baseOut)) {
     curOut = Math.round((baseOut + calOut) * 10) / 10;
-    localStorage.setItem('rv_last_out', curOut.toFixed(1));
-    document.getElementById('outAmbBox').classList.remove('off');
     document.getElementById('outTempVal').textContent = curOut.toFixed(1) + '°F';
-  } else {
-    curOut = null;
-    const savedOut = localStorage.getItem('rv_last_out');
-    document.getElementById('outAmbBox').classList.add('off');
-    document.getElementById('outTempVal').textContent = savedOut ? (savedOut + '°F') : '--.-°F';
-  }
+  } else { curOut = null; document.getElementById('outTempVal').textContent = '--.-°F'; }
 }
 
 async function saveCal() {
@@ -604,11 +583,7 @@ function drawDial() {
     html += '<line x1="' + (cx + (r1 - 5) * Math.cos(rad)).toFixed(1) + '" y1="' + (cy + (r1 - 5) * Math.sin(rad)).toFixed(1) + '" x2="' + (cx + (r2 + 3) * Math.cos(rad)).toFixed(1) + '" y2="' + (cy + (r2 + 3) * Math.sin(rad)).toFixed(1) + '" stroke="#10b981" stroke-width="3.0" stroke-linecap="round"/>';
   }
   svg.innerHTML = html;
-  const topInEl = document.getElementById('dialTopIn');
-  const inLive = (curIn !== null && !isNaN(curIn));
-  const savedIn = localStorage.getItem('rv_last_in');
-  topInEl.classList.toggle('off', !inLive);
-  topInEl.textContent = inLive ? (Math.round(curIn) + '°') : (savedIn ? (Math.round(parseFloat(savedIn)) + '°') : '--°');
+  document.getElementById('dialTopIn').textContent = (curIn !== null && !isNaN(curIn)) ? (Math.round(curIn) + '°') : '--°';
   document.getElementById('dialCur').textContent = curSet + '°';
   const modeEl = document.getElementById('dialMode');
   const activeFuel = furnOn ? 'PROPANE' : (dreoOn ? 'ELECTRIC' : (fuelMode === 'PROP' ? 'PROPANE' : (fuelMode === 'ELEC' ? 'ELECTRIC' : 'AUTO')));

@@ -368,8 +368,8 @@ let heatOn = false, furnOn = false, dreoOn = false, fuelMode = 'ELEC', secMode =
 let calTarget = 'IN', calDraft = 0.0;
 let propAuto = true, propTank = 1, propP1 = 78, propP2 = 42;
 let doorStates = [false, false, false, false];
-const DOOR_NAMES = ['Main Entry', 'Pass-Thru R', 'Pass-Thru L', 'Rear Storage'];
-const DREO_MODES = ['H-1', 'H-2', 'H-3', 'Eco', 'Fan Only'];
+const DOOR_NAMES = 'Main Entry,Pass-Thru R,Pass-Thru L,Rear Storage'.split(',');
+const DREO_MODES = 'H-1,H-2,H-3,Eco,Fan Only'.split(',');
 let dreoModeIdx = -1;
 
 function toast(msg) {

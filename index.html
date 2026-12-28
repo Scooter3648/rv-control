@@ -247,6 +247,7 @@
       </div>
     </div>
   </div>
+
   <div class="card">
     <div class="sec-hdr">
       <span class="sec-title">Zigbee Door Sensors</span>
@@ -353,7 +354,6 @@
     <button class="mbtn" onclick="pairBle()">Pair XIAO ESP32-C6 (BLE)</button>
   </div>
 </div>
-
 <script>
 const API_BASE = ['https:', '', 'api.particle.io', 'v1', 'devices', ''].join('/');
 const SVC_UUID = 0xFE59;
@@ -782,9 +782,10 @@ function parseStatus(s, online) {
     document.getElementById('plugOnBtn').classList.toggle('grn', isOn);
     document.getElementById('plugOffBtn').classList.toggle('red', !isOn);
   }
-  if (vPw) document.getElementById('plugWatts').textContent = vPw;
-  if (vPv) document.getElementById('plugVolts').textContent = vPv;
-  function saveCreds() {
+  if (vPw) document.getElementById('
+function openModal() { document.getElementById('cfgModal').classList.add('open'); }
+function closeModal() { document.getElementById('cfgModal').classList.remove('open'); }
+function saveCreds() {
   localStorage.setItem('rv_dev', document.getElementById('devInp').value.trim());
   localStorage.setItem('rv_tok', document.getElementById('tokInp').value.trim());
   toast('Saved!'); closeModal(); fetchStatus();
@@ -803,4 +804,3 @@ window.onload = () => {
 </script>
 </body>
 </html>
-

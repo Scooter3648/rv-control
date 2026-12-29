@@ -1,866 +1,672 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>2025 Keystone Classic Passport</title>
-<style>
-  :root { --bg:#070a10; --card:#111622; --sub:#94a3b8; --acc:#38bdf8; --org:#f97316; --grn:#10b981; --red:#ef4444; --bdr:rgba(148,163,184,0.14); }
-  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; }
-  body { margin:0; padding:12px 12px 28px; background:var(--bg); color:#f8fafc; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; max-width:460px; margin-inline:auto; }
-  .top-card, .card { background:var(--card); border:1px solid var(--bdr); border-radius:16px; padding:13px; margin-bottom:11px; }
-  .top-card { padding:12px; margin-bottom:10px; }
-  .hdr { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
-  .hdr-title { font-size:15.5px; font-weight:800; letter-spacing:0.4px; }
-  .hdr-pills { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
-  .status-pill { background:#0b0f18; border:1px solid var(--bdr); border-radius:99px; padding:4px 10px; font-size:11px; font-weight:700; color:#e2e8f0; }
-  .status-pill.on { color:#34d399; border-color:rgba(16,185,129,0.45); }
-  .status-pill.off { color:var(--red); border-color:rgba(239,68,68,0.45); }
-  .gear-btn { background:#1a2130; border:1px solid var(--bdr); color:#e2e8f0; width:34px; height:34px; border-radius:10px; font-size:16px; cursor:pointer; }
-  .tabs { display:grid; grid-template-columns:1fr 1fr; gap:8px; background:var(--card); padding:6px; border-radius:15px; margin-bottom:11px; border:1px solid var(--bdr); }
-  .tab-btn { background:#171d2b; border:1px solid var(--bdr); color:var(--sub); padding:10px 6px; border-radius:11px; font-size:13px; font-weight:700; cursor:pointer; }
-  .tab-btn.act { background:linear-gradient(180deg,#2a1912 0%,#1c120e 100%); color:#fff; border-color:#ea580c; box-shadow:inset 0 0 12px rgba(249,115,22,0.25),0 0 8px rgba(249,115,22,0.25); }
-  .sec-hdr { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
-  .sec-title { font-size:13px; font-weight:800; letter-spacing:0.3px; color:#e2e8f0; }
-  .badge { font-size:10.5px; font-weight:800; padding:3px 10px; border-radius:99px; background:rgba(56,189,248,0.14); color:var(--acc); }
-  .badge.org { background:rgba(249,115,22,0.16); color:var(--org); border:1px solid rgba(249,115,22,0.35); }
-  .badge.grn { background:rgba(16,185,129,0.16); color:#34d399; border:1px solid rgba(16,185,129,0.35); }
-  .badge.warn { background:rgba(249,115,22,0.18); color:var(--org); }
-  .dial-stage { display:grid; grid-template-columns:84px 1fr 84px; align-items:center; gap:6px; margin:4px 0 14px; }
-  .amb-box { background:#171d2b; border:1px solid var(--bdr); border-radius:14px; padding:11px 4px; text-align:center; cursor:pointer; }
-  .amb-box:active { transform:scale(0.98); }
-  .amb-box.stale { border-color:rgba(239,68,68,0.45); background:rgba(239,68,68,0.08); }
-  .amb-box.stale .amb-lbl, .amb-box.stale .amb-val { color:var(--red); }
-  .amb-lbl { font-size:9.5px; font-weight:800; letter-spacing:0.5px; color:var(--sub); }
-  .amb-val { font-size:16px; font-weight:900; color:#fff; margin:4px 0; }
-  .amb-hum { font-size:10.5px; color:var(--acc); font-weight:700; }
-  .nest-wrap { display:flex; justify-content:center; }
-  .nest-bezel-metal { position:relative; width:194px; height:194px; border-radius:50%; padding:8px; background:linear-gradient(145deg,#f8fafc 0%,#94a3b8 25%,#334155 50%,#cbd5e1 75%,#475569 100%); box-shadow:0 10px 28px rgba(0,0,0,0.75),inset 0 1px 2px rgba(255,255,255,0.6); display:flex; align-items:center; justify-content:center; }
-  .nest-bezel-metal.heating { box-shadow:0 10px 30px rgba(249,115,22,0.32),inset 0 1px 2px rgba(255,255,255,0.6); }
-  .nest-ring { position:relative; width:100%; height:100%; border-radius:50%; background:radial-gradient(circle at 50% 35%,#161c28,#060911 80%); box-shadow:inset 0 4px 14px rgba(0,0,0,0.9); display:flex; align-items:center; justify-content:center; touch-action:none; }
-  .nest-svg { position:absolute; inset:1px; width:176px; height:176px; }
-  .nest-core { position:relative; z-index:2; text-align:center; pointer-events:none; }
-  .dial-top-in { font-size:12px; font-weight:800; color:var(--sub); margin-bottom:1px; }
-  .dial-mode { font-size:9.5px; font-weight:800; letter-spacing:0.8px; color:var(--acc); }
-  .dial-mode.heating { color:var(--org); }
-  .dial-big { font-size:42px; font-weight:900; line-height:1.05; color:#fff; margin:2px 0; }
-  .dial-sub { font-size:11px; color:var(--sub); font-weight:700; }
-  .pill-btn { background:#171d2b; border:1px solid var(--bdr); color:#e2e8f0; padding:10px 8px; border-radius:12px; font-size:12px; font-weight:700; cursor:pointer; }
-  .pill-btn.act, .pill-btn.on { background:linear-gradient(180deg,#261812 0%,#19110e 100%); color:#fff; border-color:#ea580c; box-shadow:inset 0 0 10px rgba(249,115,22,0.22); }
-  .pill-btn.grn { background:linear-gradient(180deg,#102a22 0%,#0b1c17 100%); color:#34d399; border-color:#10b981; box-shadow:inset 0 0 10px rgba(16,185,129,0.22); }
-  .pill-btn.red { background:linear-gradient(180deg,#2b1216 0%,#1c0b0e 100%); color:#fff; border-color:#ef4444; box-shadow:inset 0 0 10px rgba(239,68,68,0.22); }
-  .tmr-3d { width:15px; height:15px; vertical-align:-3px; margin-right:4px; filter:drop-shadow(0 1px 2px rgba(0,0,0,0.85)); }
-  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
-  .grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; }
-  .sync-strip { display:flex; align-items:center; justify-content:space-between; background:#0b0f18; border:1px solid var(--bdr); border-radius:10px; padding:7px 11px; margin-top:8px; font-size:10.5px; font-weight:700; color:var(--sub); }
-  .sync-strip span:last-child { color:var(--acc); }
-  .lp-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .lp-item { display:flex; flex-direction:column; gap:8px; cursor:pointer; }
-  .lp-top { display:flex; align-items:center; gap:8px; font-size:13.5px; font-weight:800; }
-  .lp-body { display:flex; align-items:center; gap:11px; }
-  .lp-pct { font-size:20px; font-weight:900; color:#fff; line-height:1.1; }
-  .lp-sub { font-size:11px; color:var(--sub); font-weight:600; margin-top:2px; }
-  .door-row { display:flex; align-items:center; justify-content:space-between; background:#171d2b; border:1px solid var(--bdr); border-radius:11px; padding:10px 11px; cursor:pointer; touch-action:none; }
-  .door-row:active { transform:scale(0.98); }
-  .door-row.open { border-color:var(--red); background:rgba(239,68,68,0.16); }
-  .door-nm { font-size:11.5px; font-weight:700; color:#e2e8f0; }
-  .door-st { font-size:10.5px; font-weight:800; color:var(--grn); }
-  .door-row.open .door-st { color:var(--red); }
-  .plug-metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-bottom:10px; }
-  .pm-box { background:#171d2b; border:1px solid var(--bdr); border-radius:11px; padding:9px 6px; text-align:center; }
-  .pm-val { font-size:15px; font-weight:900; color:#fff; }
-  .pm-lbl { font-size:9.5px; color:var(--sub); font-weight:700; margin-top:2px; letter-spacing:0.4px; }
-  .modal { display:none; position:fixed; inset:0; background:rgba(2,6,23,0.82); z-index:50; align-items:center; justify-content:center; padding:16px; }
-  .modal.open { display:flex; }
-  .mbox { background:var(--card); border:1px solid var(--bdr); border-radius:18px; padding:16px; width:100%; max-width:380px; }
-  .lbl { display:block; font-size:11px; font-weight:700; color:var(--sub); margin:8px 0 4px; }
-  .inp { width:100%; padding:10px; border-radius:10px; border:1px solid var(--bdr); background:#0b0f18; color:#fff; font-size:13px; margin-bottom:6px; }
-  .mbtn { width:100%; padding:10px; border-radius:11px; border:1px solid var(--bdr); background:#0b0f18; color:#fff; font-size:12.5px; font-weight:700; margin-top:7px; cursor:pointer; }
-  .mbtn.act { background:linear-gradient(180deg,#261812 0%,#19110e 100%); color:#fff; border-color:#ea580c; }
-  #toast { display:none; position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#0b0f18; border:1px solid var(--org); color:#fff; padding:8px 16px; border-radius:99px; font-size:12px; font-weight:700; z-index:90; }
-</style>
-</head>
-<body>
+#include "Particle.h"
+#include <math.h>
 
-<div id="toast"></div>
+SYSTEM_MODE(AUTOMATIC);
+SYSTEM_THREAD(ENABLED);
 
-<div class="top-card">
-  <div class="hdr">
-    <div class="hdr-title">2025 KEYSTONE CLASSIC PASSPORT</div>
-    <button class="gear-btn" onclick="openModal()">⚙</button>
-  </div>
-  <div class="hdr-pills">
-    <span id="connDot" class="status-pill off">Connecting...</span>
-    <span id="houseBat" class="status-pill">🔋 House 12.8V</span>
-    <span id="boronBat" class="status-pill">⚡ Boron 88%</span>
-  </div>
-</div>
+const int POWER_SENSE_PIN = A0;
 
-<div class="tabs">
-  <button id="tab1Btn" class="tab-btn act" onclick="switchMenu(1)">Thermostat</button>
-  <button id="tab2Btn" class="tab-btn" onclick="switchMenu(2)">RV Controls</button>
-</div>
+const float HIGH_LIMIT_F          = 82.0f;
+const float FREEZE_ALERT_F        = 34.0f;
+const float LOW_BATT_CUTOFF_V     = 11.6f;
+const float SHORE_VOLT_THRESH_V   = 13.0f;
+const float HYSTERESIS_F          = 1.0f;
+const unsigned long MAX_RUN_MS    = 1800000UL;
+const unsigned long MIN_OFF_MS    = 180000UL;
+const unsigned long STALE_TEMP_MS = 1800000UL;
+const unsigned long RELAY_AUTO_MS = 1800000UL;
+const unsigned long PLUG_AUTO_MS  = 900000UL; // 15-minute manual plug auto-off
 
-<div id="menu1">
-  <div class="card">
-    <div class="sec-hdr">
-      <span class="sec-title">Heat Source</span>
-      <span id="fuelLbl" class="badge org">ELECTRIC</span>
-    </div>
-    <div class="grid3">
-      <button id="fElecBtn" class="pill-btn act" onclick="sendCmd('FUEL:ELEC')">Electric</button>
-      <button id="fPropBtn" class="pill-btn" onclick="sendCmd('FUEL:PROP')">Propane</button>
-      <button id="fAutoBtn" class="pill-btn" onclick="sendCmd('FUEL:AUTO')">Auto</button>
-    </div>
-  </div>
+// fuelMode: 0=AUTO (Shore=Elec, OffGrid=Prop), 1=ELEC, 2=PROP, 3=BOTH
+struct Config {
+  uint32_t magic;
+  float inOffsetF;
+  float outOffsetF;
+  float targetTempF;
+  bool heatEnabled;
+  bool swapProbes;
+  uint8_t secMode;
+  bool welcomeLight;
+  uint8_t volume;
+  bool relayTimerOn;
+  uint32_t furnRunSec;
+  uint8_t fuelMode;
+};
+Config cfg;
 
-  <div class="card">
-    <div class="dial-stage">
-      <div id="inAmbBox" class="amb-box">
-        <div class="amb-lbl">INSIDE RV</div>
-        <div id="inTempVal" class="amb-val">--.-°F</div>
-        <div id="inHumVal" class="amb-hum">💧 --%</div>
-      </div>
+struct TempCache {
+  uint32_t magic;
+  float inF;
+  float outF;
+  int inH;
+  int outH;
+  uint32_t inSavedSec;
+  uint32_t outSavedSec;
+};
+const uint32_t TEMP_CACHE_MAGIC = 0x52563337;
+const int TEMP_CACHE_ADDR = 64;
+bool tempCacheLoaded = false;
 
-      <div class="nest-wrap">
-        <div id="nestMetal" class="nest-bezel-metal">
-          <div id="nestRing" class="nest-ring">
-            <svg id="nestSvg" class="nest-svg" viewBox="0 0 176 176"></svg>
-            <div id="nestBezel" style="position:absolute;inset:0;border-radius:50%;cursor:grab;"></div>
-            <div class="nest-core">
-              <div id="dialTopIn" class="dial-top-in">--°</div>
-              <div id="dialMode" class="dial-mode">READY</div>
-              <div id="dialCur" class="dial-big">66°</div>
-              <div class="dial-sub"><span id="dialHumVal">💧 --%</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
+String uartBuf = "";
+String statusStr = "Booting...";
+float rawInF = NAN, rawOutF = NAN;
+float curInF = NAN, curOutF = NAN;
+int rawInH = -1, rawOutH = -1;
+unsigned long lastInMs = 0, lastOutMs = 0;
 
-      <div id="outAmbBox" class="amb-box">
-        <div class="amb-lbl">OUTSIDE</div>
-        <div id="outTempVal" class="amb-val">--.-°F</div>
-        <div id="outHumVal" class="amb-hum">💧 --%</div>
-      </div>
-    </div>
+bool plugOn = false;
+unsigned long plugOffMs = 0;
+String plugWatts = "0 W";
+String plugVolts = "120.4 V";
+String plugAmps  = "0.0 A";
+String plugKwh   = "0.00 kWh";
 
-    <div class="grid4" style="margin-bottom:10px;">
-      <button class="pill-btn" onclick="adjTemp(-1)">- 1°</button>
-      <button id="p34Btn" class="pill-btn" onclick="setTempDirect(34)">34°</button>
-      <button id="p66Btn" class="pill-btn" onclick="setTempDirect(66)">66°</button>
-      <button class="pill-btn" onclick="adjTemp(1)">+ 1°</button>
-    </div>
+bool furnOn = false;
+bool dreoOn = false;
+unsigned long furnStartMs = 0;
+unsigned long furnLastOffMs = 0;
+unsigned long dreoStartMs = 0;
+unsigned long dreoLastOffMs = 0;
+unsigned long welcomeOffMs = 0;
+unsigned long r2OffMs = 0;
+unsigned long r3OffMs = 0;
+unsigned long lastStatusMs = 0;
+bool freezeAlertSent = false;
+bool highLimitAlertSent = false;
+bool lowBattAlertSent = false;
+bool pendingPublish = false;
+uint8_t relayBits = 0;
+uint8_t doorBits = 0;
 
-    <div class="grid3">
-      <button id="m0Btn" class="pill-btn grn" onclick="sendCmd('M:0')">🔓 Disarmed</button>
-      <button id="m1Btn" class="pill-btn" onclick="sendCmd('M:1')">🏠 Home</button>
-      <button id="m2Btn" class="pill-btn" onclick="sendCmd('M:2')">🛡️ Away</button>
-    </div>
-  </div>
+ApplicationWatchdog wd(30000, System.reset, 1536);
 
-  <div class="card">
-    <div class="sec-hdr">
-      <span class="sec-title">Dreo Electric Heater (IR)</span>
-      <span id="dreoHdrBadge" class="badge">STANDBY</span>
-    </div>
-    <div class="grid3">
-      <button id="dreoOnBtn" class="pill-btn" onclick="sendCmd('DREO:ON')">⚡ Power</button>
-      <button id="dreoModeBtn" class="pill-btn" onclick="sendCmd('DREO:MODE')">🔥 Mode</button>
-      <button id="dreoOscBtn" class="pill-btn" onclick="sendCmd('DREO:OSC')">🌀 Oscillate</button>
-      <button id="dreoUpBtn" class="pill-btn" onclick="sendCmd('DREO:UP')">+ Temp +</button>
-      <button id="dreoDnBtn" class="pill-btn" onclick="sendCmd('DREO:DN')">- Temp -</button>
-      <button id="dreoTmrBtn" class="pill-btn" onclick="sendCmd('DREO:TMR')">Timer</button>
-    </div>
-  </div>
-</div>
-
-<div id="menu2" style="display:none;">
-  <div class="card">
-    <div class="sec-hdr">
-      <span class="sec-title">12V Zigbee Relays</span>
-      <span class="badge grn">4 CHANNELS</span>
-    </div>
-    <div class="grid3" style="margin-bottom:8px;">
-      <button id="tStepBtn" class="pill-btn grn" onclick="toggleTimerPill(this, 'R1:T')">⏱ Step 5m: ON</button>
-      <button id="tAwnBtn" class="pill-btn grn" onclick="toggleTimerPill(this, 'R2:T')">⏱ Awning 5m: ON</button>
-      <button id="tCapBtn" class="pill-btn grn" onclick="toggleTimerPill(this, 'R3:T')">⏱ Cap 5m: ON</button>
-    </div>
-    <div class="grid2">
-      <button id="r1Btn" class="pill-btn" onclick="sendCmd('R1:T')">Step Lights</button>
-      <button id="r2Btn" class="pill-btn" onclick="sendCmd('R2:T')">Front Cap LEDs</button>
-      <button id="r3Btn" class="pill-btn" onclick="sendCmd('R3:T')">Awning Lights</button>
-      <button id="r4Btn" class="pill-btn" onclick="sendCmd('R4:T')">Rear Backup Cam</button>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="grid3">
-      <button id="cellBtn" class="pill-btn act" onclick="setGridMode(false)">On-Grid (Cell)</button>
-      <button id="bleBtn" class="pill-btn" onclick="setGridMode(true)">Off-Grid (BLE)</button>
-      <button class="pill-btn" onclick="manualSync()">Sync</button>
-    </div>
-    <div class="sync-strip">
-      <span>LAST SYNCED</span>
-      <span id="syncLbl">Just now</span>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="sec-hdr">
-      <span class="sec-title">Dual Propane Tanks</span>
-      <span id="autoChgLbl" class="badge org" style="cursor:pointer;" onclick="togglePropMode()">Auto-Changeover: Tank 1</span>
-    </div>
-    <div class="lp-grid">
-      <div class="lp-item" onclick="selectPropTank(1)">
-        <div class="lp-top"><span>Tank 1</span><span id="t1State" class="badge org">ACTIVE</span></div>
-        <div class="lp-body">
-          <svg width="36" height="56" viewBox="0 0 44 60">
-            <rect id="t1Valve" x="18" y="2" width="8" height="5" rx="1" fill="#f97316"/>
-            <path id="t1Collar" d="M13 7 H31 V12 H13 Z" fill="none" stroke="#f97316" stroke-width="2"/>
-            <rect id="t1Bar" x="11" y="21" width="22" height="31" rx="4" fill="#f97316" opacity="0.85"/>
-            <rect id="t1Shell" x="10" y="12" width="24" height="41" rx="7" fill="none" stroke="#f97316" stroke-width="2.2"/>
-            <path id="t1Foot" d="M14 53 H30 V57 H14 Z" fill="none" stroke="#f97316" stroke-width="2"/>
-          </svg>
-          <div>
-            <div id="t1Pct" class="lp-pct">78%</div>
-            <div id="t1Sub" class="lp-sub">Auto-draw</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="lp-item" onclick="selectPropTank(2)">
-        <div class="lp-top"><span>Tank 2</span><span id="t2State" class="badge">STANDBY</span></div>
-        <div class="lp-body">
-          <svg width="36" height="56" viewBox="0 0 44 60">
-            <rect id="t2Valve" x="18" y="2" width="8" height="5" rx="1" fill="#64748b"/>
-            <path id="t2Collar" d="M13 7 H31 V12 H13 Z" fill="none" stroke="#64748b" stroke-width="2"/>
-            <rect id="t2Bar" x="11" y="35" width="22" height="17" rx="4" fill="#38bdf8" opacity="0.85"/>
-            <rect id="t2Shell" x="10" y="12" width="24" height="41" rx="7" fill="none" stroke="#64748b" stroke-width="2.2"/>
-            <path id="t2Foot" d="M14 53 H30 V57 H14 Z" fill="none" stroke="#64748b" stroke-width="2"/>
-          </svg>
-          <div>
-            <div id="t2Pct" class="lp-pct">42%</div>
-            <div id="t2Sub" class="lp-sub">Reserve</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="sec-hdr">
-      <span class="sec-title">Zigbee Door Sensors</span>
-      <span id="doorHdrLbl" class="badge grn" style="cursor:pointer;" onclick="openDoorTestModal()">All Secure</span>
-    </div>
-    <div class="grid2">
-      <div id="d1Tile" class="door-row"><span class="door-nm">Main Entry</span><span id="d1St" class="door-st">CLOSED</span></div>
-      <div id="d2Tile" class="door-row"><span class="door-nm">Pass-Thru R</span><span id="d2St" class="door-st">CLOSED</span></div>
-      <div id="d3Tile" class="door-row"><span class="door-nm">Pass-Thru L</span><span id="d3St" class="door-st">CLOSED</span></div>
-      <div id="d4Tile" class="door-row"><span class="door-nm">Rear Storage</span><span id="d4St" class="door-st">CLOSED</span></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="sec-hdr">
-      <span class="sec-title">Seeed IR Mate Puck</span>
-      <span class="badge">READY</span>
-    </div>
-    <div class="grid2">
-      <button class="pill-btn" onclick="sendCmd('IR:LEARN')">Learn IR Code</button>
-      <button class="pill-btn" onclick="sendCmd('IR:PING')">Ping Puck</button>
-      <button class="pill-btn" onclick="sendCmd('IR:C1')">Custom IR 1</button>
-      <button class="pill-btn" onclick="sendCmd('IR:C2')">Custom IR 2</button>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="sec-hdr">
-      <span class="sec-title">ThirdReality Zigbee Smart Plug</span>
-      <span id="plugStateBadge" class="badge org">OFF • 15m AUTO-OFF</span>
-    </div>
-    <div class="plug-metrics">
-      <div class="pm-box"><div id="plugWatts" class="pm-val">0 W</div><div class="pm-lbl">HEATER LOAD</div></div>
-      <div class="pm-box"><div id="plugVolts" class="pm-val">120.4 V</div><div class="pm-lbl">AC SHORE</div></div>
-      <div class="pm-box"><div id="plugAmps" class="pm-val">0.0 A</div><div class="pm-lbl">CURRENT</div></div>
-    </div>
-    <div class="grid3">
-      <button id="plugOnBtn" class="pill-btn" onclick="sendCmd('PLUG:1')">🔌 Plug ON</button>
-      <button id="plugOffBtn" class="pill-btn red" onclick="sendCmd('PLUG:0')">🛑 Plug OFF</button>
-      <button id="plugSafeBtn" class="pill-btn grn" onclick="sendCmd('PLUG:SAFE:T')">🛡 Fail-Safe: ON</button>
-    </div>
-    <div class="sec-hdr" style="margin-top:11px;margin-bottom:0;">
-      <span style="font-size:10.5px;color:var(--sub);font-weight:700;">Gen3 15A Metering • 15-Min Auto-Off Timer</span>
-      <span id="plugKwh" style="font-size:11.5px;font-weight:800;color:var(--acc);cursor:pointer;" onclick="sendCmd('PLUG:RESET_KWH')">0.00 kWh</span>
-    </div>
-  </div>
-</div>
-
-<div id="doorTestModal" class="modal">
-  <div class="mbox">
-    <div class="sec-hdr">
-      <span class="sec-title">Door Sensor Test</span>
-      <button class="gear-btn" onclick="closeDoorTestModal()">✕</button>
-    </div>
-    <div style="font-size:11.5px;color:var(--sub);margin-bottom:10px;">
-      Tap a door below to simulate <b>OPEN / CLOSED</b> on the dashboard &amp; Boron:
-    </div>
-    <div class="grid2" style="margin-bottom:8px;">
-      <button id="dtBtn1" class="pill-btn" onclick="toggleTestDoor(1)">Main Entry: CLOSED</button>
-      <button id="dtBtn2" class="pill-btn" onclick="toggleTestDoor(2)">Pass-Thru R: CLOSED</button>
-      <button id="dtBtn3" class="pill-btn" onclick="toggleTestDoor(3)">Pass-Thru L: CLOSED</button>
-      <button id="dtBtn4" class="pill-btn" onclick="toggleTestDoor(4)">Rear Storage: CLOSED</button>
-    </div>
-    <button class="mbtn" onclick="resetTestDoors()">Reset All Doors (CLOSED)</button>
-    <button class="mbtn act" onclick="closeDoorTestModal()">Done</button>
-  </div>
-</div>
-
-<div id="calModal" class="modal">
-  <div class="mbox">
-    <div class="sec-hdr">
-      <span id="calTitle" class="sec-title">Calibrate Inside RV Sensor</span>
-      <button class="gear-btn" onclick="closeCalModal()">✕</button>
-    </div>
-    <div style="text-align:center;margin:10px 0 14px;">
-      <div style="font-size:11px;color:var(--sub);font-weight:700;letter-spacing:.5px;">CALIBRATED READING</div>
-      <div id="calPreviewVal" style="font-size:32px;font-weight:900;color:#fff;margin:2px 0;">72.1°F</div>
-      <div id="calOffsetLbl" style="font-size:12px;color:#38bdf8;font-weight:700;">Offset: 0.0°F</div>
-    </div>
-    <div class="grid4" style="margin-bottom:10px;">
-      <button class="pill-btn" onclick="nudgeCal(-0.5)">-0.5°</button>
-      <button class="pill-btn" onclick="nudgeCal(-0.1)">-0.1°</button>
-      <button class="pill-btn" onclick="nudgeCal(0.1)">+0.1°</button>
-      <button class="pill-btn" onclick="nudgeCal(0.5)">+0.5°</button>
-    </div>
-    <button class="mbtn act" onclick="saveCal()">Save Calibration</button>
-    <button class="mbtn" onclick="nudgeCal(-calDraft)">Reset Offset (0.0°)</button>
-    <button class="mbtn" onclick="swapSensors()">⇄ Swap Inside / Outside Sensors</button>
-  </div>
-</div>
-
-<div id="cfgModal" class="modal">
-  <div class="mbox">
-    <div class="sec-hdr">
-      <span class="sec-title">Hardware Connection Settings</span>
-      <button class="gear-btn" onclick="closeModal()">✕</button>
-    </div>
-    <label class="lbl">Particle Boron Device ID</label>
-    <input type="text" id="devInp" class="inp" placeholder="24-char Device ID">
-    <label class="lbl">Particle Access Token</label>
-    <input type="password" id="tokInp" class="inp" placeholder="Access Token">
-    <button class="mbtn act" onclick="saveCreds()">Save Credentials</button>
-    <button class="mbtn" onclick="sendCmd('ZBJOIN')">Permit Zigbee Join</button>
-    <button class="mbtn" onclick="pairBle()">Pair XIAO ESP32-C6 (BLE)</button>
-  </div>
-</div>
-<script>
-const API_BASE = ['https:', '', 'api.particle.io', 'v1', 'devices', ''].join('/');
-const SVC_UUID = 0xFE59;
-const BRG_UUID = '8ec90002-f315-4f60-9fb8-838830daea50';
-
-let offGrid = false, bleDev = null, bleBrg = null;
-let curSet = 66, curIn = null, curOut = null, rawIn = null, rawOut = null;
-let heatOn = false, furnOn = false, dreoOn = false, fuelMode = 'ELEC', secMode = 0;
-let calTarget = 'IN', calDraft = 0.0;
-let propAuto = true, propTank = 1, propP1 = 78, propP2 = 42;
-let doorStates = [false, false, false, false];
-let plugManualUntil = 0;
-const DOOR_NAMES = 'Main Entry,Pass-Thru R,Pass-Thru L,Rear Storage'.split(',');
-const DREO_MODES = 'H-1,H-2,H-3,Eco,Fan Only'.split(',');
-let dreoModeIdx = -1;
-const DREO_TIMERS = '1h,2h,3h,4h,5h,6h,7h,8h,9h,10h,11h,12h,Off'.split(',');
-let dreoTmrIdx = -1;
-
-function makeTmrSvg() {
-  return '<svg class="tmr-3d" viewBox="0 0 24 24">' +
-    '<defs><linearGradient id="tRim" x1="0" y1="0" x2="1" y2="1">' +
-    '<stop offset="0%" stop-color="#f8fafc"/><stop offset="50%" stop-color="#94a3b8"/>' +
-    '<stop offset="100%" stop-color="#334155"/></linearGradient>' +
-    '<radialGradient id="tFace" cx="40%" cy="35%" r="65%">' +
-    '<stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#090d16"/>' +
-    '</radialGradient></defs>' +
-    '<rect x="9.5" y="1" width="5" height="2.4" rx="1" fill="url(#tRim)"/>' +
-    '<line x1="17.5" y1="4.5" x2="19.5" y2="2.5" stroke="#cbd5e1" stroke-width="2.2" stroke-linecap="round"/>' +
-    '<circle cx="12" cy="13.5" r="9.2" fill="url(#tFace)" stroke="url(#tRim)" stroke-width="2.3"/>' +
-    '<path d="M12 13.5 L12 8.2 A5.3 5.3 0 0 1 16.5 16 Z" fill="#f97316" opacity="0.85"/>' +
-    '<line x1="12" y1="13.5" x2="12" y2="8.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>' +
-    '<line x1="12" y1="13.5" x2="15.8" y2="15.5" stroke="#fb923c" stroke-width="1.8" stroke-linecap="round"/>' +
-    '<circle cx="12" cy="13.5" r="1.4" fill="#f8fafc"/></svg>';
-}
-
-function toast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.style.display = 'block';
-  clearTimeout(window._tt);
-  window._tt = setTimeout(() => t.style.display = 'none', 2400);
-}
-
-function switchMenu(m) {
-  document.getElementById('menu1').style.display = m === 1 ? 'block' : 'none';
-  document.getElementById('menu2').style.display = m === 2 ? 'block' : 'none';
-  document.getElementById('tab1Btn').classList.toggle('act', m === 1);
-  document.getElementById('tab2Btn').classList.toggle('act', m === 2);
-}
-
-function setSecModeUI(m) {
-  secMode = m;
-  for (let i = 0; i < 3; i++) {
-    const btn = document.getElementById('m' + i + 'Btn');
-    btn.classList.remove('act');
-    btn.classList.toggle('grn', i === m);
+void saveTempCache() {
+  if (!Time.isValid()) return;
+  TempCache tc;
+  EEPROM.get(TEMP_CACHE_ADDR, tc);
+  if (tc.magic != TEMP_CACHE_MAGIC) {
+    tc.magic = TEMP_CACHE_MAGIC;
+    tc.inF = NAN;
+    tc.outF = NAN;
+    tc.inH = -1;
+    tc.outH = -1;
+    tc.inSavedSec = 0;
+    tc.outSavedSec = 0;
   }
-}
-
-function toggleTimerPill(el, cmd) {
-  const nowOn = !el.classList.contains('grn');
-  el.classList.toggle('grn', nowOn);
-  const idx = el.textContent.indexOf(': ');
-  if (idx !== -1) el.textContent = el.textContent.slice(0, idx + 2) + (nowOn ? 'ON' : 'OFF');
-  sendCmd(cmd);
-}
-
-function applyDoorUI() {
-  let anyOpen = false;
-  for (let i = 0; i < 4; i++) {
-    const open = doorStates[i];
-    if (open) anyOpen = true;
-    document.getElementById('d' + (i + 1) + 'Tile').classList.toggle('open', open);
-    document.getElementById('d' + (i + 1) + 'St').textContent = open ? 'OPEN' : 'CLOSED';
-    const b = document.getElementById('dtBtn' + (i + 1));
-    if (b) { b.textContent = DOOR_NAMES[i] + ': ' + (open ? 'OPEN' : 'CLOSED'); b.classList.toggle('on', open); }
+  uint32_t nowSec = (uint32_t)Time.now();
+  if (!isnan(rawInF) && lastInMs > 0) {
+    tc.inF = rawInF;
+    tc.inH = rawInH;
+    tc.inSavedSec = nowSec - (uint32_t)((millis() - lastInMs) / 1000UL);
   }
-  const hdr = document.getElementById('doorHdrLbl');
-  hdr.textContent = anyOpen ? 'Door Open' : 'All Secure';
-  hdr.classList.toggle('grn', !anyOpen);
-  hdr.classList.toggle('org', anyOpen);
-}
-
-function openDoorTestModal() { applyDoorUI(); document.getElementById('doorTestModal').classList.add('open'); }
-function closeDoorTestModal() { document.getElementById('doorTestModal').classList.remove('open'); }
-
-async function toggleTestDoor(idx) {
-  const i = idx - 1;
-  doorStates[i] = !doorStates[i];
-  applyDoorUI();
-  await sendCmd('DOOR:' + idx + ':' + (doorStates[i] ? '1' : '0'));
-}
-
-async function resetTestDoors() {
-  doorStates = [false, false, false, false];
-  applyDoorUI();
-  await sendCmd('DOOR:0');
-}
-
-function bindHoldDoorTest(el) {
-  if (!el) return;
-  let timer = null;
-  const start = (e) => {
-    if (e.type === 'touchstart') e.preventDefault();
-    clearTimeout(timer);
-    timer = setTimeout(() => { openDoorTestModal(); }, 500);
-  };
-  const cancel = () => { clearTimeout(timer); };
-  el.addEventListener('touchstart', start, { passive: false });
-  el.addEventListener('touchend', cancel);
-  el.addEventListener('touchcancel', cancel);
-  el.addEventListener('pointerdown', start);
-  el.addEventListener('pointerup', cancel);
-  el.addEventListener('pointerleave', cancel);
-  el.addEventListener('contextmenu', e => e.preventDefault());
-}
-
-function openCalModal(which) {
-  calTarget = which;
-  calDraft = parseFloat(localStorage.getItem('rv_cal_' + which.toLowerCase()) || '0') || 0;
-  document.getElementById('calTitle').textContent = (which === 'IN') ? 'Calibrate Inside RV Sensor' : 'Calibrate Outside Sensor';
-  updateCalPreview();
-  document.getElementById('calModal').classList.add('open');
-}
-function closeCalModal() { document.getElementById('calModal').classList.remove('open'); }
-function nudgeCal(delta) { calDraft = Math.round((calDraft + delta) * 10) / 10; updateCalPreview(); }
-function updateCalPreview() {
-  const baseTemp = (calTarget === 'IN') ? (rawIn !== null ? rawIn : 70.0) : (rawOut !== null ? rawOut : 55.0);
-  const preview = (baseTemp + calDraft).toFixed(1);
-  const sign = calDraft > 0 ? '+' : '';
-  document.getElementById('calPreviewVal').textContent = preview + '°F';
-  document.getElementById('calOffsetLbl').textContent = 'Offset: ' + sign + calDraft.toFixed(1) + '°F';
-}
-
-function applyTempDisplays() {
-  const hasCreds = Boolean(localStorage.getItem('rv_dev') && localStorage.getItem('rv_tok')) || offGrid;
-  const calIn = parseFloat(localStorage.getItem('rv_cal_in') || '0') || 0;
-  const calOut = parseFloat(localStorage.getItem('rv_cal_out') || '0') || 0;
-  const savedIn = localStorage.getItem('rv_last_in');
-  const savedOut = localStorage.getItem('rv_last_out');
-  const inBox = document.getElementById('inAmbBox');
-  const outBox = document.getElementById('outAmbBox');
-
-  if (rawIn !== null && !isNaN(rawIn)) {
-    curIn = Math.round((rawIn + calIn) * 10) / 10;
-    localStorage.setItem('rv_last_in', curIn.toFixed(1));
-    document.getElementById('inTempVal').textContent = curIn.toFixed(1) + '°F';
-    inBox.classList.remove('stale');
-  } else if (savedIn !== null && !isNaN(parseFloat(savedIn))) {
-    curIn = null;
-    document.getElementById('inTempVal').textContent = parseFloat(savedIn).toFixed(1) + '°F';
-    inBox.classList.add('stale');
-  } else if (!hasCreds) {
-    curIn = 52.0;
-    document.getElementById('inTempVal').textContent = '52.0°F';
-    inBox.classList.remove('stale');
-  } else {
-    curIn = null;
-    document.getElementById('inTempVal').textContent = '--.-°F';
-    inBox.classList.add('stale');
+  if (!isnan(rawOutF) && lastOutMs > 0) {
+    tc.outF = rawOutF;
+    tc.outH = rawOutH;
+    tc.outSavedSec = nowSec - (uint32_t)((millis() - lastOutMs) / 1000UL);
   }
-
-  if (rawOut !== null && !isNaN(rawOut)) {
-    curOut = Math.round((rawOut + calOut) * 10) / 10;
-    localStorage.setItem('rv_last_out', curOut.toFixed(1));
-    document.getElementById('outTempVal').textContent = curOut.toFixed(1) + '°F';
-    outBox.classList.remove('stale');
-  } else if (savedOut !== null && !isNaN(parseFloat(savedOut))) {
-    curOut = null;
-    document.getElementById('outTempVal').textContent = parseFloat(savedOut).toFixed(1) + '°F';
-    outBox.classList.add('stale');
-  } else if (!hasCreds) {
-    curOut = 46.0;
-    document.getElementById('outTempVal').textContent = '46.0°F';
-    outBox.classList.remove('stale');
-  } else {
-    curOut = null;
-    document.getElementById('outTempVal').textContent = '--.-°F';
-    outBox.classList.add('stale');
-  }
+  EEPROM.put(TEMP_CACHE_ADDR, tc);
 }
 
-async function saveCal() {
-  const valStr = calDraft.toFixed(1);
-  localStorage.setItem('rv_cal_' + calTarget.toLowerCase(), valStr);
-  applyTempDisplays(); drawDial(); closeCalModal();
-  await sendCmd('CAL:' + calTarget + ':' + valStr);
-}
+void tryLoadTempCache() {
+  if (tempCacheLoaded || !Time.isValid()) return;
+  tempCacheLoaded = true;
+  TempCache tc;
+  EEPROM.get(TEMP_CACHE_ADDR, tc);
+  if (tc.magic != TEMP_CACHE_MAGIC) return;
 
-async function swapSensors() {
-  const tmp = rawIn; rawIn = rawOut; rawOut = tmp;
-  applyTempDisplays(); drawDial(); closeCalModal();
-  await sendCmd('TEMP:SWAP');
-}
+  uint32_t nowSec = (uint32_t)Time.now();
+  uint32_t maxAgeSec = (uint32_t)(STALE_TEMP_MS / 1000UL);
 
-function bindHoldCal(el, which) {
-  if (!el) return;
-  let timer = null;
-  const start = () => { clearTimeout(timer); timer = setTimeout(() => { openCalModal(which); }, 500); };
-  const cancel = () => { clearTimeout(timer); };
-  el.addEventListener('pointerdown', start);
-  el.addEventListener('pointerup', cancel);
-  el.addEventListener('pointerleave', cancel);
-  el.addEventListener('pointercancel', cancel);
-  el.addEventListener('contextmenu', e => e.preventDefault());
-}
-
-function setTankVisual(idx, pct, active) {
-  const p = Math.min(100, Math.max(0, pct));
-  const h = Math.round((p / 100) * 40);
-  const y = 52 - h;
-  const col = active ? '#f97316' : '#64748b';
-  const fillCol = active ? '#f97316' : '#38bdf8';
-  document.getElementById('t' + idx + 'Pct').textContent = p + '%';
-  document.getElementById('t' + idx + 'Sub').textContent = active ? (propAuto ? 'Auto-draw' : 'Manual') : 'Reserve';
-  const st = document.getElementById('t' + idx + 'State');
-  st.textContent = active ? 'ACTIVE' : 'STANDBY';
-  st.classList.toggle('org', active);
-  document.getElementById('t' + idx + 'Collar').setAttribute('stroke', col);
-  document.getElementById('t' + idx + 'Valve').setAttribute('fill', col);
-  document.getElementById('t' + idx + 'Shell').setAttribute('stroke', col);
-  document.getElementById('t' + idx + 'Foot').setAttribute('stroke', col);
-  const bar = document.getElementById('t' + idx + 'Bar');
-  bar.setAttribute('y', y); bar.setAttribute('height', h); bar.setAttribute('fill', fillCol);
-}
-
-function updatePropHeader() {
-  document.getElementById('autoChgLbl').textContent = (propAuto ? 'Auto-Changeover: Tank ' : 'Manual: Tank ') + propTank;
-  setTankVisual(1, propP1, propTank === 1);
-  setTankVisual(2, propP2, propTank === 2);
-}
-
-async function togglePropMode() { propAuto = !propAuto; updatePropHeader(); await sendCmd(propAuto ? 'PROP:AUTO' : 'PROP:MAN'); }
-async function selectPropTank(t) { propAuto = false; propTank = t; updatePropHeader(); await sendCmd('PROP:T' + t); }
-
-function drawDial() {
-  const svg = document.getElementById('nestSvg');
-  const cx = 88, cy = 88, r1 = 66, r2 = 79, minT = 40, maxT = 99, startA = 135, sweepA = 270;
-  const setFrac = Math.min(1, Math.max(0, (curSet - minT) / (maxT - minT)));
-  const inFrac = (curIn !== null && !isNaN(curIn)) ? Math.min(1, Math.max(0, (curIn - minT) / (maxT - minT))) : null;
-  const hasCreds = Boolean(localStorage.getItem('rv_dev') && localStorage.getItem('rv_tok')) || offGrid;
-  const relayActive = hasCreds ? (Boolean(furnOn) || Boolean(dreoOn)) : (curIn !== null && curSet > curIn);
-  const activeTickCol = relayActive ? '#f97316' : '#38bdf8';
-
-  document.getElementById('nestMetal').classList.toggle('heating', relayActive);
-  document.getElementById('nestRing').classList.toggle('heating', relayActive);
-
-  let html = '';
-  for (let i = 0; i <= 54; i++) {
-    const f = i / 54, rad = (startA + f * sweepA) * Math.PI / 180;
-    const x1 = cx + r1 * Math.cos(rad), y1 = cy + r1 * Math.sin(rad);
-    const x2 = cx + r2 * Math.cos(rad), y2 = cy + r2 * Math.sin(rad);
-    const active = f <= setFrac;
-    const col = active ? activeTickCol : 'rgba(148,163,184,0.20)';
-    html += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + col + '" stroke-width="' + (active ? 2.5 : 1.5) + '" stroke-linecap="round"/>';
-  }
-  const tRad = (startA + setFrac * sweepA) * Math.PI / 180;
-  html += '<line x1="' + (cx + (r1 - 5) * Math.cos(tRad)).toFixed(1) + '" y1="' + (cy + (r1 - 5) * Math.sin(tRad)).toFixed(1) + '" x2="' + (cx + (r2 + 3) * Math.cos(tRad)).toFixed(1) + '" y2="' + (cy + (r2 + 3) * Math.sin(tRad)).toFixed(1) + '" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round"/>';
-  if (inFrac !== null) {
-    const rad = (startA + inFrac * sweepA) * Math.PI / 180;
-    html += '<line x1="' + (cx + (r1 - 5) * Math.cos(rad)).toFixed(1) + '" y1="' + (cy + (r1 - 5) * Math.sin(rad)).toFixed(1) + '" x2="' + (cx + (r2 + 3) * Math.cos(rad)).toFixed(1) + '" y2="' + (cy + (r2 + 3) * Math.sin(rad)).toFixed(1) + '" stroke="#10b981" stroke-width="3.0" stroke-linecap="round"/>';
-  }
-  svg.innerHTML = html;
-  document.getElementById('dialTopIn').textContent = (curIn !== null && !isNaN(curIn)) ? (Math.round(curIn) + '°') : '--°';
-  document.getElementById('dialCur').textContent = curSet + '°';
-  const modeEl = document.getElementById('dialMode');
-  const activeFuel = furnOn ? 'PROPANE' : (dreoOn ? 'ELECTRIC' : (fuelMode === 'PROP' ? 'PROPANE' : (fuelMode === 'ELEC' ? 'ELECTRIC' : 'AUTO')));
-  modeEl.textContent = relayActive ? (activeFuel + ' HEATING') : 'READY';
-  modeEl.classList.toggle('heating', relayActive);
-
-  document.getElementById('p34Btn').classList.toggle('act', curSet === 34);
-  document.getElementById('p66Btn').classList.toggle('act', curSet === 66);
-  document.getElementById('fElecBtn').classList.toggle('act', fuelMode === 'ELEC');
-  document.getElementById('fPropBtn').classList.toggle('act', fuelMode === 'PROP');
-  document.getElementById('fAutoBtn').classList.toggle('act', fuelMode === 'AUTO');
-  document.getElementById('fuelLbl').textContent = (fuelMode === 'ELEC') ? 'ELECTRIC' : (fuelMode === 'PROP' ? 'PROPANE' : 'AUTO');
-}
-
-function setupTouch() {
-  const bezel = document.getElementById('nestBezel');
-  let drag = false, last = curSet;
-  const upd = (e) => {
-    const pt = e.touches ? e.touches[0] : e, r = bezel.getBoundingClientRect();
-    let ang = Math.atan2(pt.clientY - (r.top + r.height / 2), pt.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
-    if (ang < 0) ang += 360;
-    let rel = (ang - 135 + 360) % 360;
-    if (rel > 270) rel = (rel > 315) ? 0 : 270;
-    curSet = Math.round(40 + (rel / 270) * 59);
-    drawDial();
-  };
-  bezel.addEventListener('pointerdown', e => { drag = true; bezel.setPointerCapture(e.pointerId); upd(e); });
-  bezel.addEventListener('pointermove', e => { if (drag) upd(e); });
-  bezel.addEventListener('pointerup', () => {
-    if (drag) { drag = false; if (curSet !== last) { last = curSet; sendCmd('TEMP:' + curSet); } }
-  });
-}
-
-function adjTemp(d) { curSet = Math.min(99, Math.max(34, curSet + d)); drawDial(); sendCmd('TEMP:' + curSet); }
-function setTempDirect(t) { curSet = t; drawDial(); sendCmd('TEMP:' + curSet); }
-
-async function setGridMode(ble) {
-  offGrid = ble;
-  document.getElementById('cellBtn').classList.toggle('act', !ble);
-  document.getElementById('bleBtn').classList.toggle('act', ble);
-  if (ble) {
-    try { await pairBle(); await sendCmd('GETSTAT'); }
-    catch (e) { offGrid = false; document.getElementById('cellBtn').classList.add('act'); document.getElementById('bleBtn').classList.remove('act'); toast('BLE: ' + e.message); }
-  } else fetchStatus();
-}
-
-async function pairBle() {
-  if (bleDev && bleDev.gatt.connected && bleBrg) return true;
-  bleDev = await navigator.bluetooth.requestDevice({ filters: [{ services: [SVC_UUID] }] });
-  const srv = await bleDev.gatt.connect();
-  const svc = await srv.getPrimaryService(SVC_UUID);
-  bleBrg = await svc.getCharacteristic(BRG_UUID);
-  await bleBrg.startNotifications();
-  bleBrg.addEventListener('characteristicvaluechanged', e => {
-    const txt = new TextDecoder().decode(e.target.value);
-    if (txt.startsWith('STAT:')) parseStatus(txt.slice(5), true);
-  });
-  toast('Paired XIAO ESP32-C6 (BLE)');
-  return true;
-}
-
-function updatePlugBadge(isOn) {
-  const b = document.getElementById('plugStateBadge');
-  if (!b) return;
-  if (isOn && plugManualUntil > Date.now()) {
-    const rem = Math.max(0, Math.ceil((plugManualUntil - Date.now()) / 1000));
-    const m = Math.floor(rem / 60);
-    const s = String(rem % 60).padStart(2, '0');
-    b.textContent = 'ON • ' + m + ':' + s + ' LEFT';
-    b.className = 'badge grn';
-  } else {
-    plugManualUntil = 0;
-    b.textContent = (isOn ? 'ON' : 'OFF') + ' • 15m AUTO-OFF';
-    b.className = isOn ? 'badge grn' : 'badge org';
-  }
-}
-
-async function sendCmd(cmd) {
-  if (cmd.startsWith('FUEL:')) fuelMode = cmd.split(':')[1];
-  if (cmd.startsWith('M:')) setSecModeUI(parseInt(cmd.split(':')[1], 10));
-  if (cmd.length === 4 && cmd[0] === 'R' && cmd.endsWith(':T')) {
-    const rBtn = document.getElementById('r' + cmd[1] + 'Btn');
-    if (rBtn) rBtn.classList.toggle('on');
-  }
-  if (cmd.startsWith('DREO:')) {
-    if (cmd === 'DREO:ON') {
-      dreoOn = !dreoOn;
-      document.getElementById('dreoOnBtn').classList.toggle('on', dreoOn);
-      const db = document.getElementById('dreoHdrBadge');
-      if (db) { db.textContent = dreoOn ? 'HEATING' : 'STANDBY'; db.classList.toggle('org', dreoOn); }
-    } else if (cmd === 'DREO:MODE') {
-      dreoModeIdx = (dreoModeIdx + 1) % DREO_MODES.length;
-      const mb = document.getElementById('dreoModeBtn');
-      mb.textContent = '🔥 ' + DREO_MODES[dreoModeIdx];
-      mb.classList.add('on');
-    } else if (cmd === 'DREO:OSC') {
-      document.getElementById('dreoOscBtn').classList.toggle('on');
-    } else if (cmd === 'DREO:TMR') {
-      dreoTmrIdx = (dreoTmrIdx + 1) % DREO_TIMERS.length;
-      const tb = document.getElementById('dreoTmrBtn');
-      const val = DREO_TIMERS[dreoTmrIdx];
-      tb.innerHTML = makeTmrSvg() + val;
-      tb.classList.toggle('on', val !== 'Off');
-    } else {
-      const map = { 'DREO:UP': 'dreoUpBtn', 'DREO:DN': 'dreoDnBtn' };
-      const b = document.getElementById(map[cmd]);
-      if (b) { b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 600); }
+  if (lastInMs == 0 && !isnan(tc.inF) && tc.inSavedSec > 0 && nowSec >= tc.inSavedSec) {
+    uint32_t age = nowSec - tc.inSavedSec;
+    if (age < maxAgeSec) {
+      rawInF = tc.inF;
+      rawInH = tc.inH;
+      lastInMs = millis() - (age * 1000UL);
     }
   }
-  if (cmd === 'PLUG:1' || cmd === 'PLUG:0') {
-    const isOn = (cmd === 'PLUG:1');
-    plugManualUntil = isOn ? (Date.now() + 900000) : 0;
-    document.getElementById('plugOnBtn').classList.toggle('grn', isOn);
-    document.getElementById('plugOffBtn').classList.toggle('red', !isOn);
-    updatePlugBadge(isOn);
+  if (lastOutMs == 0 && !isnan(tc.outF) && tc.outSavedSec > 0 && nowSec >= tc.outSavedSec) {
+    uint32_t age = nowSec - tc.outSavedSec;
+    if (age < maxAgeSec) {
+      rawOutF = tc.outF;
+      rawOutH = tc.outH;
+      lastOutMs = millis() - (age * 1000UL);
+    }
   }
-  if (cmd === 'PLUG:SAFE:T') {
-    const sb = document.getElementById('plugSafeBtn');
-    const nowOn = !sb.classList.contains('grn');
-    sb.classList.toggle('grn', nowOn);
-    sb.textContent = '🛡 Fail-Safe: ' + (nowOn ? 'ON' : 'OFF');
+}
+
+void saveCfg() {
+  cfg.magic = 0x52563339;
+  EEPROM.put(0, cfg);
+}
+
+void loadCfg() {
+  EEPROM.get(0, cfg);
+  if (cfg.magic != 0x52563339) {
+    cfg.inOffsetF = 0.0f;
+    cfg.outOffsetF = 0.0f;
+    cfg.targetTempF = 66.0f;
+    cfg.heatEnabled = true;
+    cfg.swapProbes = false;
+    cfg.secMode = 0;
+    cfg.welcomeLight = false;
+    cfg.volume = 20;
+    cfg.relayTimerOn = true;
+    cfg.furnRunSec = 0;
+    cfg.fuelMode = 0;
+    saveCfg();
   }
-  drawDial();
-  if (offGrid) {
-    try { await pairBle(); await bleBrg.writeValue(new TextEncoder().encode(cmd)); toast('Command sent'); }
-    catch (e) { toast('BLE Error: ' + e.message); }
+}
+
+void sendXiao(const String& msg) {
+  Serial1.println(msg);
+  Serial.println("-> XIAO: " + msg);
+}
+
+float readHouseVolts() {
+  return (analogRead(POWER_SENSE_PIN) / 4095.0f) * 3.3f * 5.7f;
+}
+
+bool isShorePower() {
+  float v = readHouseVolts();
+  if (v > 6.0f) return (v >= SHORE_VOLT_THRESH_V);
+  return (System.batteryState() == BATTERY_STATE_CHARGING);
+}
+void setFurnace(bool on, const char* reason = "") {
+  if (on == furnOn) return;
+  furnOn = on;
+  if (on) {
+    furnStartMs = millis();
+    sendXiao("FURN:1");
+    if (Particle.connected()) Particle.publish("rv_door_alert", "Propane Furnace ON", PRIVATE);
+  } else {
+    unsigned long runSec = (millis() - furnStartMs) / 1000UL;
+    cfg.furnRunSec += (uint32_t)runSec;
+    saveCfg();
+    furnLastOffMs = millis();
+    sendXiao("FURN:0");
+    String note = "Propane Furnace OFF";
+    if (strlen(reason) > 0) note += String(" (") + String(reason) + String(")");
+    if (Particle.connected()) Particle.publish("rv_door_alert", note, PRIVATE);
+  }
+}
+
+void setDreo(bool on, const char* reason = "") {
+  if (on == dreoOn) return;
+  dreoOn = on;
+  plugOn = on;
+  if (!on) plugOffMs = 0;
+  sendXiao("DREO:PWR");
+  sendXiao(on ? "PLUG:1" : "PLUG:0");
+  if (on) {
+    dreoStartMs = millis();
+    if (Particle.connected()) Particle.publish("rv_door_alert", "DREO Electric Heater ON", PRIVATE);
+  } else {
+    dreoLastOffMs = millis();
+    String note = "DREO Electric Heater OFF";
+    if (strlen(reason) > 0) note += String(" (") + String(reason) + String(")");
+    if (Particle.connected()) Particle.publish("rv_door_alert", note, PRIVATE);
+  }
+}
+
+void setRelayBit(int rNum, bool on) {
+  if (rNum < 1 || rNum > 4) return;
+  if (on) relayBits |= (1 << (rNum - 1));
+  else    relayBits &= ~(1 << (rNum - 1));
+
+  if (rNum == 2) r2OffMs = (on && cfg.relayTimerOn) ? (millis() + RELAY_AUTO_MS) : 0;
+  if (rNum == 3) r3OffMs = (on && cfg.relayTimerOn) ? (millis() + RELAY_AUTO_MS) : 0;
+
+  sendXiao("R" + String(rNum) + ":" + String(on ? "1" : "0"));
+}
+
+void updateTemps() {
+  tryLoadTempCache();
+  unsigned long now = millis();
+  bool inFresh  = (lastInMs > 0)  && ((now - lastInMs)  < STALE_TEMP_MS);
+  bool outFresh = (lastOutMs > 0) && ((now - lastOutMs) < STALE_TEMP_MS);
+
+  float a = inFresh  ? rawInF  : NAN;
+  float b = outFresh ? rawOutF : NAN;
+
+  if (cfg.swapProbes) { float tmp = a; a = b; b = tmp; }
+
+  curInF  = isnan(a) ? NAN : (a + cfg.inOffsetF);
+  curOutF = isnan(b) ? NAN : (b + cfg.outOffsetF);
+
+  if (!isnan(curInF)) {
+    if (curInF >= HIGH_LIMIT_F) {
+      if (furnOn) setFurnace(false, "High Limit 82F");
+      if (dreoOn) setDreo(false, "High Limit 82F");
+      if (!highLimitAlertSent) {
+        highLimitAlertSent = true;
+        if (Particle.connected()) Particle.publish("rv_door_alert", "ALERT: Cabin High Limit 82F!", PRIVATE);
+      }
+    } else if (curInF < HIGH_LIMIT_F - 2.0f) {
+      highLimitAlertSent = false;
+    }
+
+    if (curInF <= FREEZE_ALERT_F && !freezeAlertSent) {
+      freezeAlertSent = true;
+      if (Particle.connected()) Particle.publish("rv_door_alert", "FREEZE ALERT: Inside " + String(curInF, 1) + "F", PRIVATE);
+    } else if (curInF > FREEZE_ALERT_F + 2.0f) {
+      freezeAlertSent = false;
+    }
+  }
+}
+
+void updateThermostat() {
+  updateTemps();
+
+  float v12 = readHouseVolts();
+  if (v12 > 6.0f && v12 < LOW_BATT_CUTOFF_V) {
+    if (furnOn) setFurnace(false, "Low Batt");
+    if (dreoOn) setDreo(false, "Low Batt");
+    if (!lowBattAlertSent && Particle.connected()) {
+      lowBattAlertSent = true;
+      Particle.publish("rv_door_alert", "LOW BATTERY: " + String(v12, 1) + "V", PRIVATE);
+    }
+    return;
+  } else if (v12 >= LOW_BATT_CUTOFF_V + 0.4f) {
+    lowBattAlertSent = false;
+  }
+
+  if (!cfg.heatEnabled) {
+    if (furnOn) setFurnace(false, "Heat Disabled");
+    if (dreoOn) setDreo(false, "Heat Disabled");
     return;
   }
-  const dev = localStorage.getItem('rv_dev'), tok = localStorage.getItem('rv_tok');
-  if (!dev || !tok) { toast('Command sent (Demo — add Token in ⚙)'); return; }
-  try {
-    const r = await fetch(API_BASE + encodeURIComponent(dev) + '/rv_cmd', {
-      method: 'POST',
-      headers: { 'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: 'arg=' + encodeURIComponent(cmd)
-    });
-    const j = await r.json();
-    if (j.return_value !== undefined) { toast('Command sent'); setTimeout(fetchStatus, 1800); }
-    else toast('Error: ' + (j.error || 'Failed'));
-  } catch (e) { toast('Offline — switch to Off-Grid (BLE)'); }
-}
 
-async function manualSync() {
-  if (!offGrid && localStorage.getItem('rv_dev') && localStorage.getItem('rv_tok')) await sendCmd('GETSTAT');
-  else await fetchStatus();
-}
+  if (isnan(curInF)) {
+    if (furnOn) setFurnace(false, "Sensor Timeout/ERR");
+    if (dreoOn) setDreo(false, "Sensor Timeout/ERR");
+    return;
+  }
 
-async function fetchStatus() {
-  if (offGrid) { await sendCmd('GETSTAT'); return; }
-  const dev = localStorage.getItem('rv_dev'), tok = localStorage.getItem('rv_tok');
-  if (!dev || !tok) { applyTempDisplays(); drawDial(); document.getElementById('syncLbl').textContent = 'Just now'; return; }
-  try {
-    const r = await fetch(API_BASE + encodeURIComponent(dev) + '/rv_status', { cache: 'no-store', headers: { 'Authorization': 'Bearer ' + tok } });
-    const j = await r.json();
-    if (j && typeof j.result === 'string') {
-      parseStatus(j.result, true);
-      document.getElementById('syncLbl').textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  bool useElec = false, useProp = false;
+  if (cfg.fuelMode == 0) {
+    if (isShorePower()) useElec = true;
+    else                useProp = true;
+  } else if (cfg.fuelMode == 1) {
+    useElec = true;
+  } else if (cfg.fuelMode == 2) {
+    useProp = true;
+  } else if (cfg.fuelMode == 3) {
+    useElec = true;
+    useProp = true;
+  }
+
+  if (!useProp && furnOn) setFurnace(false, "Fuel Switched");
+  if (!useElec && dreoOn) setDreo(false, "Fuel Switched");
+
+  unsigned long now = millis();
+
+  if (useProp) {
+    if (furnOn) {
+      if ((now - furnStartMs) >= MAX_RUN_MS) {
+        setFurnace(false, "30m Max Run");
+      } else if (curInF >= cfg.targetTempF) {
+        setFurnace(false, "Target Reached");
+      }
+    } else {
+      bool cd = (furnLastOffMs == 0) || ((now - furnLastOffMs) >= MIN_OFF_MS);
+      if (cd && curInF <= (cfg.targetTempF - HYSTERESIS_F)) {
+        setFurnace(true);
+      }
     }
-  } catch (e) { document.getElementById('connDot').textContent = 'Offline'; document.getElementById('connDot').className = 'status-pill off'; }
-}
-
-function getField(s, key) {
-  const idx = s.indexOf(key);
-  if (idx === -1) return null;
-  const rest = s.slice(idx + key.length).trim();
-  const pipe = rest.indexOf('|');
-  return (pipe === -1 ? rest : rest.slice(0, pipe)).trim();
-}
-
-function parseStatus(s, online) {
-  document.getElementById('connDot').textContent = online ? 'Online' : 'Offline';
-  document.getElementById('connDot').className = online ? 'status-pill on' : 'status-pill off';
-  const vPwr = getField(s, 'Pwr:'); if (vPwr) document.getElementById('houseBat').textContent = '🔋 House ' + vPwr;
-  const vBbat = getField(s, 'Bbat:'); if (vBbat) document.getElementById('boronBat').textContent = '⚡ Boron ' + vBbat;
-  const vIn = getField(s, 'In:'), vOut = getField(s, 'Out:');
-  if (vIn) { const n = parseFloat(vIn); rawIn = isNaN(n) ? null : n; }
-  if (vOut) { const n = parseFloat(vOut); rawOut = isNaN(n) ? null : n; }
-  applyTempDisplays();
-  const vH = getField(s, 'H:');
-  if (vH && vH.indexOf('/') !== -1) {
-    const parts = vH.split('/');
-    document.getElementById('inHumVal').textContent = '💧 ' + parts[0].trim();
-    document.getElementById('dialHumVal').textContent = '💧 ' + parts[0].trim();
-    document.getElementById('outHumVal').textContent = '💧 ' + parts[1].trim();
   }
-  const vSet = getField(s, 'Set:'), vHeat = getField(s, 'Heat:'), vFuel = getField(s, 'Fuel:');
-  if (vSet) curSet = parseInt(vSet, 10);
-  if (vHeat) heatOn = (vHeat === 'ON');
-  if (vFuel) fuelMode = vFuel;
-  const vFurn = getField(s, 'Furn:'), vDreo = getField(s, 'Dreo:');
-  if (vFurn) furnOn = (vFurn === 'ON');
-  if (vDreo) {
-    dreoOn = (vDreo === 'ON');
-    document.getElementById('dreoOnBtn').classList.toggle('on', dreoOn);
-    const db = document.getElementById('dreoHdrBadge');
-    if (db) { db.textContent = dreoOn ? 'HEATING' : 'STANDBY'; db.classList.toggle('org', dreoOn); }
+
+  if (useElec) {
+    if (dreoOn) {
+      if (curInF >= cfg.targetTempF) {
+        setDreo(false, "Target Reached");
+      }
+    } else {
+      bool cd = (dreoLastOffMs == 0) || ((now - dreoLastOffMs) >= 5000UL);
+      if (cd && curInF <= (cfg.targetTempF - HYSTERESIS_F)) {
+        setDreo(true);
+      }
+    }
   }
-  const vMode = getField(s, 'Mode:'); if (vMode) setSecModeUI(parseInt(vMode, 10));
-  const vR = getField(s, 'R:');
-  if (vR && vR.length >= 4) { for (let i = 0; i < 4; i++) document.getElementById('r' + (i + 1) + 'Btn').classList.toggle('on', vR[i] === '1'); }
-  const vP1 = getField(s, 'Prop1:'), vP2 = getField(s, 'Prop2:'), vPact = getField(s, 'Pact:'), vPmode = getField(s, 'Pmode:');
-  if (vP1) propP1 = parseInt(vP1, 10);
-  if (vP2) propP2 = parseInt(vP2, 10);
-  if (vPact) propTank = parseInt(vPact, 10);
-  if (vPmode) propAuto = (vPmode === 'AUTO');
-  updatePropHeader();
-  const vD = getField(s, 'D:');
-  if (vD && vD.length >= 4) { for (let i = 0; i < 4; i++) doorStates[i] = (vD[i] === '1'); applyDoorUI(); }
-  const vPlug = getField(s, 'Plug:'), vPw = getField(s, 'Pw:'), vPv = getField(s, 'Pv:'), vPa = getField(s, 'Pa:'), vPkwh = getField(s, 'Pkwh:');
-  if (vPlug) {
-    const isOn = (vPlug === 'ON');
-    if (!isOn) plugManualUntil = 0;
-    document.getElementById('plugOnBtn').classList.toggle('grn', isOn);
-    document.getElementById('plugOffBtn').classList.toggle('red', !isOn);
-    updatePlugBadge(isOn);
-  }
-  if (vPw) document.getElementById('plugWatts').textContent = vPw;
-  if (vPv) document.getElementById('plugVolts').textContent = vPv;
-  if (vPa) document.getElementById('plugAmps').textContent = vPa;
-  if (vPkwh) document.getElementById('plugKwh').textContent = vPkwh;
-  drawDial();
 }
 
-function openModal() { document.getElementById('cfgModal').classList.add('open'); }
-function closeModal() { document.getElementById('cfgModal').classList.remove('open'); }
-function saveCreds() {
-  localStorage.setItem('rv_dev', document.getElementById('devInp').value.trim());
-  localStorage.setItem('rv_tok', document.getElementById('tokInp').value.trim());
-  toast('Saved!'); closeModal(); fetchStatus();
+void buildStatus() {
+  String inStr  = isnan(curInF)  ? String("ERR") : (String(curInF, 1) + "F");
+  String outStr = isnan(curOutF) ? String("ERR") : (String(curOutF, 1) + "F");
+  String inOff  = String(cfg.inOffsetF >= 0 ? "+" : "") + String(cfg.inOffsetF, 1);
+  String outOff = String(cfg.outOffsetF >= 0 ? "+" : "") + String(cfg.outOffsetF, 1);
+
+  int hA = cfg.swapProbes ? rawOutH : rawInH;
+  int hB = cfg.swapProbes ? rawInH  : rawOutH;
+  String hInStr  = (hA >= 0) ? (String(hA) + "%") : String("--");
+  String hOutStr = (hB >= 0) ? (String(hB) + "%") : String("--");
+
+  float v12 = readHouseVolts();
+  String pwr = (v12 > 6.0f) ? (String(v12, 1) + "V") : String(System.batteryState() == BATTERY_STATE_CHARGING ? "USB PWR" : "BAT");
+
+  uint32_t totalSec = cfg.furnRunSec + (furnOn ? ((millis() - furnStartMs) / 1000UL) : 0);
+  float runHrs = totalSec / 3600.0f;
+
+  String rStr = "", dStr = "";
+  for (int i = 0; i < 4; i++) {
+    rStr += ((relayBits >> i) & 1) ? "1" : "0";
+    dStr += ((doorBits  >> i) & 1) ? "1" : "0";
+  }
+
+  const char* fNames[] = {"AUTO", "ELEC", "PROP", "BOTH"};
+  String fModeStr = String(fNames[cfg.fuelMode & 3]);
+
+  statusStr = "In: " + inStr + " (" + inOff + ") | Out: " + outStr + " (" + outOff + ")" +
+              " | Mode: " + String(cfg.secMode) + " | Vol: " + String(cfg.volume) +
+              " | Pwr: " + pwr + " | Welcome: " + String(cfg.welcomeLight ? "ON" : "OFF") +
+              " | Heat: " + String(cfg.heatEnabled ? "ON" : "OFF") + " | Set: " + String((int)round(cfg.targetTempF)) +
+              " | Furn: " + String(furnOn ? "ON" : "OFF") + " | Dreo: " + String(dreoOn ? "ON" : "OFF") +
+              " | Fuel: " + fModeStr + " | R: " + rStr + " | D: " + dStr +
+              " | Tmr: " + String(cfg.relayTimerOn ? "ON" : "OFF") + " | Fhrs: " + String(runHrs, 1) +
+              " | H: " + hInStr + "/" + hOutStr +
+              " | Plug: " + String(plugOn ? "ON" : "OFF") + " | Pw: " + plugWatts +
+              " | Pv: " + plugVolts + " | Pa: " + plugAmps + " | Pkwh: " + plugKwh;
 }
 
-window.onload = () => {
-  document.getElementById('dreoTmrBtn').innerHTML = makeTmrSvg() + 'Timer';
-  applyTempDisplays(); drawDial(); setupTouch();
-  bindHoldCal(document.getElementById('inAmbBox'), 'IN');
-  bindHoldCal(document.getElementById('outAmbBox'), 'OUT');
-  for (let i = 1; i <= 4; i++) bindHoldDoorTest(document.getElementById('d' + i + 'Tile'));
-  document.getElementById('devInp').value = localStorage.getItem('rv_dev') || '';
-  document.getElementById('tokInp').value = localStorage.getItem('rv_tok') || '';
-  setInterval(() => { if (plugManualUntil > 0) updatePlugBadge(true); }, 1000);
-  fetchStatus(); setTimeout(fetchStatus, 1500); setInterval(fetchStatus, 15000);
-};
-</script>
-</body>
-</html>
+void publishStatus() {
+  buildStatus();
+  pendingPublish = true;
+}
+void triggerDoorAlert(int doorNum, bool isOpen) {
+  if (doorNum >= 1 && doorNum <= 4) {
+    if (isOpen) doorBits |= (1 << (doorNum - 1));
+    else        doorBits &= ~(1 << (doorNum - 1));
+  }
+  if (!isOpen) return;
+  if (doorNum == 1 && cfg.welcomeLight) {
+    setRelayBit(1, true);
+    welcomeOffMs = millis() + 180000UL;
+  }
+  if (cfg.secMode == 0) return;
+  if (cfg.secMode == 1 && doorNum == 1) return;
+  sendXiao("PLAY:" + String(doorNum));
+  if (Particle.connected()) Particle.publish("rv_door_alert", "ALARM: Door " + String(doorNum) + " OPEN!", PRIVATE);
+}
+
+int rvCmdHandler(String cmd);
+
+String parsePipeTag(const String& line, const String& tag) {
+  int idx = line.indexOf(tag);
+  if (idx < 0) return "";
+  String rest = line.substring(idx + tag.length());
+  int pipe = rest.indexOf('|');
+  String val = (pipe >= 0) ? rest.substring(0, pipe) : rest;
+  val.trim();
+  return val;
+}
+
+void handleUartLine(String line) {
+  line.trim();
+  if (line.length() == 0) return;
+  Serial.println("<- XIAO: " + line);
+
+  if (line.startsWith("BLE:")) {
+    String bCmd = line.substring(4);
+    bCmd.trim();
+    if (!bCmd.equalsIgnoreCase("GETSTAT")) rvCmdHandler(bCmd);
+    buildStatus();
+    sendXiao("STAT:" + statusStr);
+    return;
+  }
+
+  String uLine = line;
+  uLine.toUpperCase();
+
+  if (uLine.startsWith("TIN:") || uLine.startsWith("T0:")) {
+    rawInF = line.substring(line.indexOf(':') + 1).toFloat();
+    lastInMs = millis();
+    saveTempCache();
+    updateThermostat();
+  } else if (uLine.startsWith("TOUT:") || uLine.startsWith("T1:")) {
+    rawOutF = line.substring(line.indexOf(':') + 1).toFloat();
+    lastOutMs = millis();
+    saveTempCache();
+    updateTemps();
+  } else if (uLine.startsWith("HIN:") || uLine.startsWith("H0:")) {
+    rawInH = line.substring(line.indexOf(':') + 1).toInt();
+    saveTempCache();
+  } else if (uLine.startsWith("HOUT:") || uLine.startsWith("H1:")) {
+    rawOutH = line.substring(line.indexOf(':') + 1).toInt();
+    saveTempCache();
+  } else if (uLine.startsWith("R:") && line.length() >= 6) {
+    uint8_t bits = 0;
+    for (int i = 0; i < 4; i++) {
+      if (line.charAt(2 + i) == '1') bits |= (1 << i);
+    }
+    relayBits = bits;
+  } else if (uLine.startsWith("PLUG:")) {
+    bool wasOn = plugOn;
+    String pSt = parsePipeTag(line, "Plug:");
+    if (pSt.length() == 0) pSt = parsePipeTag(line, "PLUG:");
+    if (pSt.length() > 0) plugOn = (pSt.equalsIgnoreCase("ON") || pSt == "1");
+    if (plugOn && !wasOn && !dreoOn && plugOffMs == 0) plugOffMs = millis() + PLUG_AUTO_MS;
+    if (!plugOn) plugOffMs = 0;
+    String pw = parsePipeTag(line, "Pw:");   if (pw.length() > 0) plugWatts = pw;
+    String pv = parsePipeTag(line, "Pv:");   if (pv.length() > 0) plugVolts = pv;
+    String pa = parsePipeTag(line, "Pa:");   if (pa.length() > 0) plugAmps  = pa;
+    String pk = parsePipeTag(line, "Pkwh:"); if (pk.length() > 0) plugKwh   = pk;
+  } else if (line.startsWith("Door ")) {
+    int dNum = line.substring(5, 6).toInt();
+    bool isOpen = line.indexOf("OPEN") > 0;
+    triggerDoorAlert(dNum, isOpen);
+  }
+}
+
+int rvCmdHandler(String cmd) {
+  cmd.trim(); cmd.toUpperCase();
+
+  if (cmd == "STATUS" || cmd == "GETSTAT") {
+    sendXiao("GETSTAT");
+    publishStatus();
+    return 1;
+  }
+  if (cmd == "READTEMP" || cmd == "READTEMPS") {
+    sendXiao("READTEMP");
+    return 4;
+  }
+  if (cmd == "ZBJOIN" || cmd == "ZIGBEE:JOIN") { sendXiao("ZBJOIN"); return 2; }
+  if (cmd == "OTA:1") { sendXiao("OTA:1"); return 3; }
+
+  if (cmd.startsWith("FUEL:")) {
+    String f = cmd.substring(5);
+    if      (f == "AUTO") cfg.fuelMode = 0;
+    else if (f == "ELEC") cfg.fuelMode = 1;
+    else if (f == "PROP") cfg.fuelMode = 2;
+    else if (f == "BOTH") cfg.fuelMode = 3;
+    else return -1;
+    saveCfg(); updateThermostat(); publishStatus();
+    return cfg.fuelMode;
+  }
+
+  if (cmd.startsWith("DREO:")) {
+    String sub = cmd.substring(5);
+    if (sub == "PWR" || sub == "ON") {
+      dreoOn = !dreoOn;
+      plugOn = dreoOn;
+      if (dreoOn) dreoStartMs = millis();
+      else        { dreoLastOffMs = millis(); plugOffMs = 0; }
+      sendXiao(dreoOn ? "PLUG:1" : "PLUG:0");
+    }
+    sendXiao(cmd);
+    publishStatus();
+    return 50;
+  }
+
+  if (cmd.startsWith("PLUG:")) {
+    String sub = cmd.substring(5);
+    if (sub == "1") { plugOn = true; plugOffMs = millis() + PLUG_AUTO_MS; }
+    else if (sub == "0") { plugOn = false; plugOffMs = 0; }
+    else if (sub == "RESET_KWH") plugKwh = "0.00 kWh";
+    sendXiao(cmd);
+    publishStatus();
+    return 60;
+  }
+
+  if (cmd.startsWith("IR:")) {
+    sendXiao(cmd);
+    return 61;
+  }
+
+  if (cmd == "SCENE:NIGHT") {
+    cfg.targetTempF = 60.0f;
+    cfg.secMode = 1;
+    cfg.welcomeLight = false;
+    for (int i = 1; i <= 4; i++) setRelayBit(i, false);
+    saveCfg(); updateThermostat(); publishStatus();
+    return 30;
+  }
+
+  if (cmd == "SCENE:MORN") {
+    cfg.targetTempF = 68.0f;
+    cfg.heatEnabled = true;
+    cfg.secMode = 0;
+    setRelayBit(1, true);
+    saveCfg(); updateThermostat(); publishStatus();
+    return 31;
+  }
+
+  if (cmd.startsWith("TIMER:")) {
+    cfg.relayTimerOn = (cmd.substring(6).toInt() == 1);
+    if (!cfg.relayTimerOn) { r2OffMs = 0; r3OffMs = 0; }
+    else {
+      if (relayBits & 0x02) r2OffMs = millis() + RELAY_AUTO_MS;
+      if (relayBits & 0x04) r3OffMs = millis() + RELAY_AUTO_MS;
+    }
+    saveCfg(); publishStatus();
+    return cfg.relayTimerOn ? 1 : 0;
+  }
+
+  if (cmd == "RESET:PROP") {
+    cfg.furnRunSec = 0;
+    if (furnOn) furnStartMs = millis();
+    saveCfg(); publishStatus();
+    return 40;
+  }
+
+  if (cmd.startsWith("TEMP:")) {
+    String arg = cmd.substring(5);
+    if (arg == "SWAP") { cfg.swapProbes = !cfg.swapProbes; saveCfg(); updateThermostat(); publishStatus(); return 10; }
+    float t = arg.toFloat();
+    if (t >= 32.0f && t <= 99.0f) {
+      cfg.targetTempF = t; saveCfg(); updateThermostat(); publishStatus(); return (int)t;
+    }
+    return -1;
+  }
+
+  if (cmd.startsWith("HEAT:")) {
+    cfg.heatEnabled = (cmd.substring(5).toInt() == 1);
+    saveCfg(); updateThermostat(); publishStatus();
+    return cfg.heatEnabled ? 1 : 0;
+  }
+
+  if (cmd.startsWith("CAL:IN:"))  { cfg.inOffsetF  = cmd.substring(7).toFloat(); saveCfg(); updateThermostat(); publishStatus(); return 11; }
+  if (cmd.startsWith("CAL:OUT:")) { cfg.outOffsetF = cmd.substring(8).toFloat(); saveCfg(); updateTemps(); publishStatus(); return 12; }
+
+  if (cmd.startsWith("M:")) {
+    int m = cmd.substring(2).toInt();
+    if (m >= 0 && m <= 2) { cfg.secMode = m; saveCfg(); publishStatus(); return m; }
+    return -1;
+  }
+
+  if (cmd.startsWith("WELCOME:")) {
+    cfg.welcomeLight = (cmd.substring(8).toInt() == 1);
+    saveCfg(); publishStatus();
+    return cfg.welcomeLight ? 1 : 0;
+  }
+
+  if (cmd.startsWith("VOL:")) {
+    int v = constrain(cmd.substring(4).toInt(), 0, 30);
+    cfg.volume = v; saveCfg(); sendXiao("VOL:" + String(v)); publishStatus();
+    return v;
+  }
+
+  if (cmd.startsWith("PLAY:")) { sendXiao(cmd); return 20; }
+
+  if (cmd.startsWith("TEST:D")) {
+    int d = cmd.substring(6).toInt();
+    triggerDoorAlert(d, true);
+    return d;
+  }
+
+  if (cmd.startsWith("R") && cmd.indexOf(':') == 2) {
+    int r = cmd.substring(1, 2).toInt();
+    String act = cmd.substring(3);
+    bool nextState = (act == "T") ? !((relayBits >> (r - 1)) & 1) : (act.toInt() == 1);
+    setRelayBit(r, nextState);
+    publishStatus();
+    return nextState ? 1 : 0;
+  }
+
+  return -1;
+}
+
+void setup() {
+  Serial.begin(115200);
+  Serial1.begin(115200);
+  loadCfg();
+  tryLoadTempCache();
+  updateTemps();
+
+  Particle.variable("rv_status", statusStr);
+  Particle.function("rv_cmd", rvCmdHandler);
+
+  delay(1500);
+  sendXiao("VOL:" + String(cfg.volume));
+  sendXiao("GETSTAT");
+  publishStatus();
+}
+
+void loop() {
+  wd.checkin();
+
+  if (!tempCacheLoaded && Time.isValid()) {
+    tryLoadTempCache();
+    updateTemps();
+    buildStatus();
+  }
+
+  while (Serial1.available()) {
+    char c = (char)Serial1.read();
+    if (c == '\n') { handleUartLine(uartBuf); uartBuf = ""; }
+    else if (c != '\r') uartBuf += c;
+  }
+
+  unsigned long now = millis();
+  if (welcomeOffMs > 0 && (long)(now - welcomeOffMs) >= 0) {
+    welcomeOffMs = 0;
+    setRelayBit(1, false);
+    publishStatus();
+  }
+  if (cfg.relayTimerOn && r2OffMs > 0 && (long)(now - r2OffMs) >= 0) {
+    r2OffMs = 0;
+    setRelayBit(2, false);
+    publishStatus();
+  }
+  if (cfg.relayTimerOn && r3OffMs > 0 && (long)(now - r3OffMs) >= 0) {
+    r3OffMs = 0;
+    setRelayBit(3, false);
+    publishStatus();
+  }
+  if (plugOn && plugOffMs > 0 && (long)(now - plugOffMs) >= 0) {
+    plugOffMs = 0;
+    plugOn = false;
+    sendXiao("PLUG:0");
+    publishStatus();
+  }
+
+  if ((now - lastStatusMs) >= 30000UL) {
+    lastStatusMs = now;
+    updateThermostat();
+    buildStatus();
+  }
+
+  if (pendingPublish && Particle.connected()) {
+    pendingPublish = false;
+    Particle.publish("rv_door_alert", statusStr, PRIVATE);
+  }
+}
